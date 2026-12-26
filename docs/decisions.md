@@ -19,10 +19,15 @@ Important choices, with the date and the reason. Newest last.
 - **Crops.** Both come from the same detection: a square 1.3 times the face box for VGGFace2, and LVFace's own five-point
   alignment for LVFace.
 - **Finding duplicates.** Two perceptual hashes and general ImageNet features of the whole photo. No face model was used,
-  because its similarities would hint at the test results. The user judges the 100 most alike pairs out of 6,328, and
-  every pair within one student.
+  because its similarities would hint at the test results. The review page offered the 100
+  most alike pairs out of 6,328 and every pair within one student.
+- **How the photos were checked.** The user looked at all the photos and reported no problems overall, without answering
+  each item. At the user's request, another Claude session filled in the answer file from that statement, and a note in the
+  file says so. The user was then asked about the most alike pair, S15_P3 and S15_P4, and said that it is the same shot.
+  How many occasions the photos come from is unknown.
 - **Who looks at photos.** Only the user. The coding assistant is an online service, so it sees counts and IDs only.
-- **Splits.** Rules and tests were written before the user's review answers were read. Folds use seed 42. A photo without a
+- **Splits.** The rules and their tests were written before the review answers were read; a way to enter later corrections
+  was added after. Folds use seed 42. A photo without a
   usable face stays in the splits as an error but is never counted as a training photo.
 - **LVFace-B fine-tuning.** Five blocks, because this matches SENet50's last stage in both share of blocks and number of
   trained parameters. Backbones stay in evaluation mode during training, for the reasons in the evaluation plan.

@@ -9,10 +9,12 @@ runs on a clip.
 On photos of 25 enrolled students, how does VGGFace2 SENet50 (model A) compare with LVFace-B (model B) when both are
 trained and tested in the same way? Every tested person is an enrolled student, so this says nothing about strangers.
 
-- **Photos:** every row of `splits/photos_v1.csv`. Only corrupt photos and photos of the wrong student are left out.
+- **Photos:** all 113 rows of `splits/photos_v1.csv`. No photo was left out. See `docs/data_report.md`.
 - **Detection failures:** if no face was found, or the wrong one was chosen, the photo cannot be used for training and
-  counts as an error for both models when tested.
-- **Folds:** 5. Near-duplicates share a fold, and a student's other photos are in different folds. Each photo is tested once.
+  counts as an error for both models when tested. A face was found in all 113 photos and none was reported as wrong, so
+  accuracy on all photos and on detected faces will be the same here.
+- **Folds:** 5. Known near-duplicates share a fold, and a student's other photos are in different folds. Each photo is
+  tested once.
 
 ## Models
 
@@ -176,9 +178,12 @@ already trained with seed 42, without retraining or retuning.
 
 ## Known weaknesses
 
-- About 113 photos is few. McNemar needs at least 6 disagreements, all one way, to reach p < 0.05. If both models are close
+- 113 photos is few. McNemar needs at least 6 disagreements, all one way, to reach p < 0.05. If both models are close
   to 100%, the comparison cannot separate them.
-- Test photos may come from the same occasion as training photos, so accuracy may be higher than on a new day.
+- The number of occasions is unknown. Test photos may come from the same occasion as training photos, so accuracy may be
+  higher than on a new day.
+- One person checked the photos and reported no problems overall, without a recorded answer for each. A near-duplicate or
+  a wrong label could have been missed.
 - With only 25 students, bootstrap intervals tend to be somewhat too narrow.
 - The head's scale of 30, the learning rates and the augmentation were set by judgement, without tests on these data. They
   may suit one model better than the other. The equal budget limits this but does not remove it.

@@ -110,4 +110,8 @@ $py = "$w\envs\main\Scripts\python.exe"
 & $py scripts/detect_faces.py
 & $py scripts/find_duplicates.py
 & $py scripts/build_review.py
+# After the review, with answers.csv in private/review/:
+& $py scripts/make_splits.py
+& $py tests/test_splits.py
+& $py scripts/data_report.py
 ```

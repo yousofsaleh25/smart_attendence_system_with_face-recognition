@@ -1,0 +1,68 @@
+{
+  "photos": 113,
+  "usable_photos": 113,
+  "students": 25,
+  "students_by_photo_count": {
+    "5": 15,
+    "4": 8,
+    "3": 2
+  },
+  "status": {
+    "ok": 113
+  },
+  "photos_with_several_faces": 16,
+  "face_longer_side_px": {
+    "min": 39,
+    "median": 168,
+    "max": 455
+  },
+  "photos_with_face_at_least_px": {
+    "64": 109,
+    "32": 113,
+    "24": 113,
+    "16": 113
+  },
+  "duplicate_pairs": 1,
+  "folds": [
+    {
+      "fold": 1,
+      "test_photos": 22,
+      "test_students": 21,
+      "training_photos": 91,
+      "training_photos_per_student": "2 to 4"
+    },
+    {
+      "fold": 2,
+      "test_photos": 23,
+      "test_students": 23,
+      "training_photos": 90,
+      "training_photos_per_student": "2 to 4"
+    },
+    {
+      "fold": 3,
+      "test_photos": 23,
+      "test_students": 23,
+      "training_photos": 90,
+      "training_photos_per_student": "2 to 5"
+    },
+    {
+      "fold": 4,
+      "test_photos": 23,
+      "test_students": 23,
+      "training_photos": 90,
+      "training_photos_per_student": "2 to 4"
+    },
+    {
+      "fold": 5,
+      "test_photos": 22,
+      "test_students": 22,
+      "training_photos": 91,
+      "training_photos_per_student": "3 to 4"
+    }
+  ],
+  "inner_training_photos_per_student": {
+    "min": 1,
+    "max": 4
+  },
+  "photos_kept_in_inner_training": 0
+}

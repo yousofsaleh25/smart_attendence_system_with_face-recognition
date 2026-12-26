@@ -1,6 +1,7 @@
 """Turn the user's review answers into the final list of usable photos and their folds.
 
-Reads private/review/answers.csv. Writes splits/photos_v1.csv (one row per usable photo) and
+Reads private/review/answers.csv and, if it exists, corrections.csv beside it, which holds later answers about
+single pairs (photo_a, photo_b, same_shot, source) and wins over answers.csv. Writes splits/photos_v1.csv (one row per usable photo) and
 splits/photo_status_v1.csv (all photos, with the reason for each exclusion or detection failure).
 Stops without writing anything if an answer is missing or a rule cannot be met.
 """
@@ -56,6 +57,18 @@ def decide(answers, page):
     return status, sorted(pair for pair, answer in judged.items() if answer == "yes")
 
 
+def correct(answers, corrections):
+    """Apply later answers about single pairs to every place where the pair was asked."""
+    answers = dict(answers)
+    for row in corrections:
+        pair = {row["photo_a"], row["photo_b"]}
+        keys = [k for k in answers if k[0] in ("pair", "within") and set(k[1].split("|")) == pair]
+        if not keys or row["same_shot"] not in ("yes", "no"):
+            raise ValueError("a correction names an unknown pair or has no yes or no answer")
+        answers.update(dict.fromkeys(keys, row["same_shot"]))
+    return answers
+
+
 def build(status, duplicates):
     """Return the rows of the split file, or stop if a student has too few photos."""
     students = {photo: photo.split("_")[0] for photo in status}
@@ -88,6 +101,9 @@ def main():
     if not path.exists():
         raise ValueError("private/review/answers.csv does not exist yet")
     answers = read_answers(read_csv(path), page)
+    corrections = PRIVATE / "review/corrections.csv"
+    if corrections.exists():
+        answers = correct(answers, read_csv(corrections))
     status, duplicates = decide(answers, page)
     if set(status) != {p["photo_id"] for p in load_photo_map()}:
         raise ValueError("the review page does not cover every photo")

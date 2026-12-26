@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
 from attendance.splits import FOLDS, assign_folds, find_problems, group_duplicates, inner_splits
-from make_splits import SEED, build, decide, read_answers
+from make_splits import SEED, build, correct, decide, read_answers
 
 SPLITS, STATUS = ROOT / "splits/photos_v1.csv", ROOT / "splits/photo_status_v1.csv"
 COUNTS = [5] * 15 + [4] * 8 + [3] * 2
@@ -131,6 +131,15 @@ class AnswersTest(unittest.TestCase):
         status, duplicates = self.run_with()
         self.assertEqual(status, {"S01_P1": "ok", "S01_P2": "no_face", "S02_P1": "wrong_face"})
         self.assertEqual(duplicates, [("S01_P1", "S01_P2")])
+
+    def test_a_correction_changes_every_copy_of_the_answer(self):
+        rows = [dict(zip(("type", "item", "question", "answer"), line.strip().split(","))) for line in self.LINES.splitlines()]
+        answers = read_answers(rows, self.PAGE)
+        change = {"photo_a": "S01_P2", "photo_b": "S01_P1", "same_shot": "no"}
+        self.assertEqual(decide(correct(answers, [change]), self.PAGE)[1], [])
+        for bad in ({"photo_a": "S09_P1"}, {"same_shot": "maybe"}):
+            with self.assertRaisesRegex(ValueError, "a correction names an unknown pair"):
+                correct(answers, [change | bad])
 
     def test_incomplete_or_conflicting_answers_stop(self):
         for old, new, message in (("P2,duplicate,yes\n        photo", "P2,duplicate,unanswered\n        photo", "missing"),

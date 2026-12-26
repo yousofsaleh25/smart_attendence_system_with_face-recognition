@@ -24,7 +24,7 @@ Checked on 2026-12-26. **Every check passes.** The scripts below can be run agai
 | Photo counts | Counted per student | 25 students: 15 with 5 photos, 8 with 4, 2 with 3 |
 | Photo details | File headers | All RGB JPEG, 20 image sizes, shorter side 344 to 1090 pixels, no EXIF |
 | Dates in filenames | Counted | 91 photos on 2022-03-23, 22 on 2022-04-01, no student has both |
-| Identical files | SHA-256 | None. Near-duplicates are checked in phase 2 |
+| Identical files | SHA-256 | None. For near-duplicates, see `docs/data_report.md` |
 | `test.mp4` | Every frame decoded | 724 of 724 frames, 352x640, 30 fps, 24.13 s |
 | `test2.mp4` | Every frame decoded | 748 of 748 frames, 352x640, 30 fps, 24.93 s |
 
