@@ -26,3 +26,9 @@ Important choices, with the date and the reason. Newest last.
   usable face stays in the splits as an error but is never counted as a training photo.
 - **LVFace-B fine-tuning.** Five blocks, because this matches SENet50's last stage in both share of blocks and number of
   trained parameters. Backbones stay in evaluation mode during training, for the reasons in the evaluation plan.
+- **Public repository.** The user decided that the GitHub repository is public and stays public. A pre-push hook checks
+  every commit. The user approves each push, and accuracy results need separate approval.
+- **Hidden scores.** Both models' test predictions are saved unscored, and scored together in phase 5. Validation totals are
+  hidden too, because validation photos of one fold are test photos of another.
+- **Two descriptive results added to the plan:** accuracy without training, and accuracy on shrunken faces. They were added
+  before any face recognition model ran on the photos.

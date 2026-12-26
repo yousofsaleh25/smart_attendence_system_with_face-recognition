@@ -1,7 +1,8 @@
 # Evaluation plan for the photo comparison
 
-Status: **draft of 2026-12-26, waiting for the user's approval.** No face recognition model has run on any student photo.
-The video pilot has its own plan, `docs/video_protocol.md`, written later and before any model runs on a clip.
+Status: **draft of 2026-12-26, waiting for the user's approval.** In this study, no face recognition model has yet
+run on any student photo. The video pilot has its own plan, `docs/video_protocol.md`, written later and before any model
+runs on a clip.
 
 ## Question and data
 
@@ -27,7 +28,8 @@ These differences come from the weights. Everything below is the same for both.
 
 - **Head:** the embedding is scaled to length 1 and multiplied by 25 weight vectors, also of length 1, with no bias. The
   result is multiplied by a fixed 30 and trained with cross-entropy, without label smoothing or class weights. Each weight
-  vector starts as the mean embedding of that student's training photos, without augmentation.
+  vector starts as that student's mean training embedding: the embeddings of the training photos, without augmentation,
+  are scaled to length 1, averaged, and scaled to length 1 again.
 - **Frozen mode:** only the head is trained.
 - **Fine-tuned mode:** the head and the last blocks are trained. SENet50's last stage is 3 of 16 blocks (19%). Five LVFace-B
   blocks are 21% of its blocks and nearly the same number of parameters. LVFace-B's final normalisation and output
@@ -69,6 +71,18 @@ For each test fold:
 Settings and mode are chosen separately for each test fold. Choosing them once from all folds would let test photos
 influence the choice. Choices are saved before the test predictions are made.
 
+## Keeping the scores hidden until both models are finished
+
+Model A is trained in phase 3 and model B in phase 4. Neither is scored until both are finished, so that A's results
+cannot influence the work on B.
+
+- Test predictions are saved outside the repository, in `D:\attendance_work\`, and are not opened. The scripts print only
+  how many were saved. The SHA-256 of each file is committed at once, so a later change would be noticed.
+- The same holds for validation totals, because a photo that validates in one fold is a test photo in another. The
+  scripts use them to choose settings, but save them without showing them until phase 5.
+- Training may show the training loss and technical checks, but no accuracy.
+- In phase 5, one script checks the SHA-256 values and scores both models together.
+
 ## Results to report
 
 - **Primary:** top-1 accuracy over all usable photos, with detection failures as errors, seed 42.
@@ -86,6 +100,28 @@ influence the choice. Choices are saved before the test predictions are made.
 A difference is claimed only if McNemar gives p < 0.05 **and** the bootstrap interval of the difference excludes zero.
 Otherwise the paper says that these data cannot separate the models. That is not evidence that they are equal.
 
+## Two further descriptive results
+
+Neither changes the primary metric, the main comparison or the choice of settings, and neither gets a significance test.
+
+**No training.** Both models are scored with the head's starting weights and the original backbone, using all four training
+folds. Nothing is tuned and no seed is involved. This shows whether training helps.
+
+**Smaller faces.** This shows how recognition changes as faces get smaller. It uses the models of the main comparison,
+already trained with seed 42, without retraining or retuning.
+
+1. Shrink the whole test photo so that the longer side of the face box is 64, 32, 24 or 16 pixels, with OpenCV's
+   `INTER_AREA`. The new width and height are rounded to whole pixels.
+2. Move the original face box and landmarks with it: `new = (old + 0.5) * ratio - 0.5`, where the ratio is new size over
+   old size for that axis. The detector does not run again, so this measures recognition and not detection.
+3. Make both crops from this one shrunken photo with the normal cropping, which enlarges them with linear interpolation.
+
+- A photo is left out of a size if its face is already smaller than that size. Photos without a usable face are left out
+  of all sizes. The number that remain is reported for each size.
+- For each size, accuracy on the same photos before shrinking is reported beside it, because the photos differ by size.
+- Shrinking imitates distance only. It does not imitate motion blur, pose or lighting, so it does not predict accuracy on
+  classroom video.
+
 ## Known weaknesses
 
 - About 113 photos is few. McNemar needs at least 6 disagreements, all one way, to reach p < 0.05. If both models are close
@@ -94,9 +130,9 @@ Otherwise the paper says that these data cannot separate the models. That is not
 - With only 25 students, bootstrap intervals tend to be somewhat too narrow.
 - The head's scale of 30, the learning rates and the augmentation were set by judgement, without tests on these data. They
   may suit one model better than the other. The equal budget limits this but does not remove it.
-- Model A's test results will exist before model B is trained. Model B's settings are therefore fixed here in advance.
+- Hiding the scores depends on nobody opening the saved files early. The recorded SHA-256 values show changes, not reading.
 
 ## Changes
 
-Before the first test score exists, this plan may change only to fix an error or a technical obstacle, with a dated note
-here. After that, nothing changes without the user's approval and a dated note, and the paper reports the change.
+Before the first test predictions are saved, this plan may change only to fix an error or a technical obstacle, with a
+dated note here. After that, nothing changes without the user's approval and a dated note, and the paper reports it.

@@ -1,0 +1,6 @@
+#!/bin/sh
+# Checks every commit about to be published. If the check fails or cannot run, nothing is pushed.
+if command -v py >/dev/null 2>&1; then
+    exec py -3.11 -I -B -X utf8 scripts/check_private.py --push
+fi
+exec python3 -I -B -X utf8 scripts/check_private.py --push

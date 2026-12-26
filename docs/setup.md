@@ -13,9 +13,20 @@ git config core.hooksPath scripts/hooks
 py -3.11 tests/test_check_private.py
 ```
 
-The hooks block a commit if a file, a path or the commit message contains a student's name, or if a file is an image,
-video, archive, database, model or embedding. `git commit --no-verify` skips them, so never use it here. The hooks need
-the private photo folders, and block every commit if they cannot read the names. Without our data, leave them off.
+Before a commit, the hooks block student names, personal folder paths, the account name, and images, videos, archives,
+databases, models and embeddings. Before a push, they check every new commit again, including its message, author and
+committer. They also block force-pushes, deleted branches and annotated tags. If a check cannot run, it blocks.
+
+Commits must use the anonymous identity, and the tests must pass, before the first push from a new clone:
+
+```powershell
+git config user.name attendance-research
+git config user.email authors@example.invalid
+py -3.11 scripts/check_private.py --history
+```
+
+`--no-verify` skips the hooks, so never use it here. They need the private photo folders, and block everything if they
+cannot read the names. Without our data, leave them off.
 
 ## 2. Folders and caches
 
