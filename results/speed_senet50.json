@@ -1,0 +1,19 @@
+{
+  "photos": "students",
+  "model": "senet50",
+  "gpu": "NVIDIA RTX A3000 Laptop GPU",
+  "different_photos": 25,
+  "warm_up_runs": 20,
+  "detection_on": "cpu",
+  "detection": {
+    "median_ms": 103.55,
+    "p95_ms": 236.24,
+    "runs": 200
+  },
+  "recognition": {
+    "median_ms": 17.52,
+    "p95_ms": 28.76,
+    "runs": 200
+  },
+  "test_peak_memory_mb": 160
+}
