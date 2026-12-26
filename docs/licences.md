@@ -7,6 +7,7 @@ Read on 2026-12-26. Quotes are exact. This is a record of what the sources say, 
 | LVFace | MIT | Non-commercial research (README) or MIT (model card) | No, the sources disagree |
 | AdaFace | MIT | Non-commercial research | Yes |
 | keras-vggface | MIT | Refers to the Oxford web page | No, that page has no weights licence |
+| facenet-pytorch (MTCNN) | MIT | No separate licence stated | Mostly |
 | VGGFace2 | none found | No licence found for the models; the dataset has two conflicting ones | No |
 
 What this means for the paper: research use of both model families is supported by what the sources say, but
@@ -108,9 +109,22 @@ The 2020 page also carries a caution that belongs in the paper's limitations:
 > human population. Please be careful of unintended societal, gender, racial and other biases when training or deploying
 > models trained on this data.
 
-## MIT text shared by LVFace, AdaFace and keras-vggface
+## facenet-pytorch
 
-The wording after the copyright line is identical in all three files.
+We use only its MTCNN face detector, with the weights inside the package.
+
+Code, [`LICENSE.md`](https://github.com/timesler/facenet-pytorch/blob/787da06156087cd6b616fe6608213722bddc30cd/LICENSE.md):
+
+> MIT License
+>
+> Copyright (c) 2019 Timothy Esler
+
+The rest is the MIT text given at the end of this file. The project states no separate licence for the detector weights,
+which it says were ported from David Sandberg's facenet project.
+
+## MIT text shared by LVFace, AdaFace, keras-vggface and facenet-pytorch
+
+The wording after the copyright line is identical in all four files.
 
 > Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
 > documentation files (the "Software"), to deal in the Software without restriction, including without limitation the

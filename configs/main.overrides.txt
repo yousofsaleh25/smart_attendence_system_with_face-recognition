@@ -1,0 +1,5 @@
+# facenet-pytorch 2.6.0 asks for older versions of these. We keep ours and test that its MTCNN detector works.
+torch==2.6.0
+torchvision==0.21.0
+numpy>=2
+pillow>=12

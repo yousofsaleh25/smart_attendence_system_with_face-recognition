@@ -1,0 +1,30 @@
+# Face detection and cropping, fixed before the detector ran on any student photo.
+# One detection is used for both models, so a detector mistake affects both in the same way.
+# Do not change these values to rescue a photo: a missed face counts as an error in the results.
+
+detector:
+  package: facenet-pytorch 2.6.0 (MTCNN with five landmarks)
+  # The library's own defaults, so that no value was chosen by looking at our photos.
+  min_face_size: 20
+  thresholds: [0.6, 0.7, 0.7]
+  factor: 0.709
+  # The CPU gives the same result on every run and every machine more reliably than the GPU.
+  device: cpu
+  # If there are several faces, take the one with the largest box.
+  select: largest_box
+
+crops:
+  # Both crops are saved as RGB PNG. Each model applies its own channel order and normalisation later.
+  outside_image: black
+  vggface2_224:
+    size: 224
+    # A square centred on the box, with sides 1.3 times the longer side of the box. VGGFace2 was also
+    # prepared with boxes extended by 0.3, and the old system used the same factor.
+    box_scale: 1.3
+    interpolation: area when shrinking, linear when enlarging
+  lvface_112:
+    size: 112
+    # Similarity transform from the five landmarks to the template in LVFace's onnx_ijbc.py, with the
+    # same linear interpolation. The points are: left eye, right eye, nose, left and right mouth corner,
+    # as seen in the image.
+    template: [[38.2946, 51.6963], [73.5318, 51.5014], [56.0252, 71.7366], [41.5493, 92.3655], [70.7299, 92.2041]]
