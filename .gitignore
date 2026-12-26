@@ -1,0 +1,85 @@
+# Private data. Nothing here may ever be committed. scripts/check_private.py enforces
+# the same rules at commit time, because `git add -f` can bypass this file.
+
+# Whole folders: the old system (photos, videos, trained models, notebook, attendance records,
+# database) and everything that links an ID to a person.
+/Smart_Attendence_System/
+/private/
+
+# Local working notes with machine paths.
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+
+# Images and video
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.bmp
+*.tif
+*.tiff
+*.webp
+*.heic
+*.svg
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+
+# Models, embeddings and arrays
+*.h5
+*.hdf5
+*.keras
+*.pb
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+*.tflite
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.joblib
+*.mat
+*.parquet
+*.feather
+*.bin
+
+# Archives and databases
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+*.bz2
+*.xz
+*.db
+*.sqlite
+*.sqlite3
+
+# Attendance records and notebooks (notebooks store image output)
+Machine_Learning.csv
+*.ipynb
+.ipynb_checkpoints/
+
+# Secrets and tool output
+.env
+.env.*
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+.idea/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/*.pdf

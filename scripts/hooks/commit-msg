@@ -1,0 +1,6 @@
+#!/bin/sh
+# Blocks a commit message that contains a student name.
+if command -v py >/dev/null 2>&1; then
+    exec py -3.11 -I -B -X utf8 scripts/check_private.py --message "$1"
+fi
+exec python3 -I -B -X utf8 scripts/check_private.py --message "$1"
