@@ -133,3 +133,19 @@ Important choices, with the date and the reason. Newest last.
     collector is asked to look at the photo. Until then nothing changes.
   - S14_P1 is not doubtful by the rule, but neither of its faces resembles the student: 0.03 for both.
   - In the other 14 photos the chosen face is clearly the closest.
+- **New answers for two photos.** The user looked at S15_P5 and S14_P1 again. These answers replace the earlier one for these
+  two photos. They were given after the user had seen the scores and the similarity check, and the data collector has not
+  confirmed them yet. The answers for the other 14 photos stay the same.
+  - **S15_P5:** the photo shows one person, and the student's face is in the other box. The chosen box is wrong. This
+    contradicts the user's earlier answer.
+  - **S14_P1:** the chosen box is partly on the student's face. It is the right student, but the box is badly placed.
+- **Rules for the correction,** set by the user before the corrected run:
+  - S15_P5 gets the status `wrong_face`. As the evaluation plan says for a wrongly chosen face, it is not used for training
+    and counts as an error for both models. It is never counted as correct because the other face would have matched.
+  - S14_P1 does not change. It is reported as a badly placed face box.
+  - The original result stays the main result. The corrected one is reported beside it, whether it is better or worse.
+  - The rule for choosing a face stays "largest box". Changing it now would be tuning on the test photos.
+- **Another rule for choosing a face, compared but not used.** In the 16 photos with several faces, "highest detector score"
+  would choose another face in two. In S15_P5 it would choose the student's face (similarity 0.59 instead of -0.07). In S02_P1
+  it would choose a wrong one (0.01 instead of 0.59). In the other 14 both rules choose the same face.
+- **Smaller faces:** this result is descriptive. SCface was planned before it was known.
