@@ -1,6 +1,6 @@
 # Evaluation plan for the photo comparison
 
-Status: **draft of 2026-12-26, waiting for the user's approval.** In this study, no face recognition model has yet
+Status: **approved by the user on 2026-12-26,** together with `splits/photos_v1.csv`. In this study, no face recognition model has yet
 run on any student photo. The video pilot has its own plan, `docs/video_protocol.md`, written later and before any model
 runs on a clip.
 
