@@ -89,3 +89,6 @@ Important choices, with the date and the reason. Newest last.
     the lower rate and 3.49 at the higher rate, the same jump as on the public photos.
   - Peak GPU memory is 428 MB, below 5 GB. The full run is estimated at about 12 minutes, below 2 hours, from the practice run
     with the same number of photos.
+- **Model A is trained, and the evaluation plan is frozen.** The run used the public commit `f73d9a6`, took 11.7 minutes and was
+  not interrupted. Its predictions are saved unscored, and their SHA-256 values are in `results/predictions_senet50.json`.
+  At 64 pixels, 4 photos are left out of the smaller-faces test, because their faces are already smaller.
