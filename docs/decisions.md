@@ -32,5 +32,6 @@ Important choices, with the date and the reason. Newest last.
   hidden too, because validation photos of one fold are test photos of another.
 - **Two descriptive results added to the plan:** accuracy without training, and accuracy on shrunken faces. They were added
   before any face recognition model ran on the photos.
-- **Practice run.** Added at the user's request, to find bugs on public faces before a model runs on student photos. FEI is
-  recommended because its terms allow research use and its people are not celebrities. The user has not approved it yet.
+- **Practice run.** Added at the user's request, to find bugs on public faces before a model runs on student photos. The user
+  approved FEI: its terms allow research use and its people are not celebrities. Only frontal or nearly frontal photos are
+  used, chosen by number before downloading.

@@ -134,7 +134,7 @@ Used only to look for duplicate photos, never to recognise faces. The code is un
 We found no separate licence for these weights, could not retrieve ImageNet's terms on 2026-12-26, and do not
 redistribute the weights.
 
-## FEI Face Database (recommended for the practice run, not downloaded)
+## FEI Face Database (for the practice run, downloaded in phase 3)
 
 The [dataset page](https://fei.edu.br/~cet/facedatabase.html), read on 2026-12-26, says:
 

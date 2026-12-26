@@ -27,7 +27,7 @@ label { display:inline-flex; gap:7px; align-items:center; margin:4px 18px 4px 0;
 figure label { display:flex; } input { width:18px; height:18px; accent-color:var(--go); }
 button { font:inherit; padding:8px 16px; border-radius:6px; border:1px solid var(--go); background:var(--card); color:var(--go); cursor:pointer; }
 button.primary { background:var(--go); color:#fff; } :focus-visible { outline:3px solid #6aa7ff; outline-offset:2px; }
-a { color:var(--go); }
+a { color:var(--go); } #message { flex-basis:100%; } #message:empty { display:none; } #message.bad { color:var(--mark); }
 </style>
 </head>
 <body>
@@ -36,8 +36,10 @@ a { color:var(--go); }
   <span id="progress" role="status"></span>
   <button id="next">Go to next unanswered</button>
   <button id="load">Load saved answers</button>
+  <button id="copy">Copy answers</button>
   <button id="save" class="primary">Save answers</button>
   <input id="file" type="file" accept=".csv" hidden>
+  <strong id="message" role="alert"></strong>
 </header>
 <main>
   <h1>Photo review</h1>
@@ -144,11 +146,23 @@ function csv() {
   return rows.map(r => (open.has(r.slice(0, 3).join(",")) ? [...r.slice(0, 3), "unanswered"] : r).join(",")).join("\r\n") + "\r\n";
 }
 document.getElementById("next").addEventListener("click", goNext);
+function report(done) {
+  const open = cards.filter(c => !answered(c)).length, message = document.getElementById("message");
+  message.className = open ? "bad" : "";
+  message.textContent = done + (open ? ` NOT FINISHED: ${open} items are unanswered. Click "Go to next unanswered".` : " All items are answered.");
+}
+// Always writes a file, so that a click never does nothing. An unfinished copy has a different name.
 document.getElementById("save").addEventListener("click", () => {
-  const open = cards.filter(c => !answered(c)).length;
-  if (open && !confirm(`${open} items are still unanswered. Save an unfinished copy?`)) { goNext(); return; }
-  const link = el("a", { href: URL.createObjectURL(new Blob([csv()], { type: "text/csv" })), download: "answers.csv" });
-  link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  const name = cards.every(answered) ? "answers.csv" : "answers_unfinished.csv";
+  const link = el("a", { href: URL.createObjectURL(new Blob([csv()], { type: "text/csv" })), download: name });
+  link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+  report(`Saved as ${name}. Look in your Downloads folder.`);
+});
+document.getElementById("copy").addEventListener("click", () => {
+  const box = el("textarea", { value: csv() });
+  document.body.append(box); box.select();
+  const ok = document.execCommand("copy"); box.remove();
+  report(ok ? "Copied. Paste it into a new file." : "Copying did not work.");
 });
 document.getElementById("load").addEventListener("click", () => document.getElementById("file").click());
 document.getElementById("file").addEventListener("change", async event => {

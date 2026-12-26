@@ -112,10 +112,19 @@ from detection to scoring. The PyTorch port of model A is also checked on public
 - **Shape:** 25 people and 113 photos, as in our data: 15 people with 5 photos, 8 with 4 and 2 with 3. The same split code,
   configurations and seed are used.
 
-**Recommended dataset: the FEI Face Database** (https://fei.edu.br/~cet/facedatabase.html), not downloaded yet.
+**Dataset: the FEI Face Database** (https://fei.edu.br/~cet/facedatabase.html), approved by the user on 2026-12-26. It is
+downloaded in phase 3, not before.
 
 - It has 14 colour photos of each of 200 people, mostly students and staff, taken in a laboratory in Brazil in 2005 and 2006.
-  We would use people 1 to 25. The photo numbers, frontal or nearly so, are fixed before any model runs.
+- **Side views are left out.** The set includes full profiles, and a low score on those would look like a bug. FEI's 2006
+  report (`iniciacaocientifica_LeoOliveira_2006.pdf` on its site) lists photo 11 as frontal and not smiling, 12 as frontal
+  and smiling, and 5 and 6 as turned 10 degrees to each side. It describes four frontal photos, two of them with
+  changed lighting. We take those two to be 13 and 14, which the report does not state.
+- **Rule for people and photos,** fixed before downloading: people 1 to 25 by number. People 1 to 15 use photos 11, 12, 5, 6
+  and 13; people 16 to 23 use 11, 12, 5 and 6; people 24 and 25 use 11, 12 and 5. No photo is replaced because of its score.
+- **Check before any model runs:** in each photo, the nose landmark must lie between the eyes, at 25% to 75% of the
+  distance from one to the other. If more than 5% fail, or photo 13 is not frontal, the numbering above is wrong: stop
+  and ask the user.
 - Its terms allow research use, but not distribution or reproduction. The images therefore stay in
   `D:\attendance_work\practice\`, and are never committed or sent to an online service.
 - The pretrained models have probably not seen these people. VGGFace2 was collected from web searches, mainly for
