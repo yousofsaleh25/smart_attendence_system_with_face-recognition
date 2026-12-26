@@ -1,8 +1,9 @@
 # Protocol for the classroom video pilot
 
-**Status: draft, waiting for the user's approval.** No recognition model has run on either clip. Once approved, this file is
-frozen: later changes are dated and listed at the end. Every rule below comes from the photos, the evaluation plan and the
-user's targets. None comes from the content of the clips.
+**Status, 2026-12-26: not approved and not carried out.** The user decided to leave the video pilot out of the study. See
+[`decisions.md`](decisions.md#phase-6-2026-12-26-the-video-pilot-is-left-out). The rest of this file is kept as a record of the
+draft. `configs/video.yaml`, `scripts/video_tracks.py`, `scripts/label_page.html` and `tests/test_labels.py` are not used
+for any result.
 
 ## Question and data
 

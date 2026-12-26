@@ -165,3 +165,12 @@ Important choices, with the date and the reason. Newest last.
 - The face detector ran on both clips before the tracking settings were committed, although the plan was to commit them first. The
   settings were not changed after it ran.
 - "Cannot tell" was added to the labels, so that an unclear face is not called unknown.
+
+## Phase 6, 2026-12-26: the video pilot is left out
+
+- The user decided to leave the classroom video pilot out of this study. The clips were not labelled.
+- In this study, no recognition model had run on either clip, so no result was seen or hidden.
+- Only the face detector had run on them. The coding assistant had also seen 20 frames, and how many students the old system
+  had marked present.
+- `docs/evaluation_plan.md` mentions a video pilot. That plan is frozen and stays unedited. This entry replaces that part.
+- The study therefore has no evidence from classroom video, and it does not test the rejection of unknown people.

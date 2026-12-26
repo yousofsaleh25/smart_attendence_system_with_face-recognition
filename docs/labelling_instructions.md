@@ -1,3 +1,5 @@
+**Not used:** the video pilot was left out of the study, and no labels were made. See [`decisions.md`](decisions.md).
+
 # How to label the faces
 
 You will say who appears in two short clips. Please finish before you look at any result of a face recognition system for these clips.

@@ -4,10 +4,10 @@ This repository holds the code and plans for a research paper. It asks:
 
 1. On our data, how does an older face recognition model compare with a current one, when both are trained and tested in the
    same way?
-2. What does a small pilot on classroom video show about real use, and what evidence would still be needed?
+2. What can a photo study of this size show, and what evidence would still be needed before real use?
 
-The data are 113 photos of 25 university students and two short video clips. That is too little to show whether such a
-system is accurate enough for real use, and this study does not claim that it is.
+The study uses 113 photos of 25 university students. Two short video clips were also collected but not analysed. The photos
+are too few to show whether such a system is accurate enough for real use, and this study does not claim that it is.
 
 ## Models
 
@@ -18,24 +18,28 @@ system is accurate enough for real use, and this study does not claim that it is
 
 ## Status
 
-**Both models have been trained and scored on the photos.** The main result, with seed 42:
+**Both models have been trained and scored on the photos.** The original result is the main result, with seed 42:
 
-| Model | Correct | Accuracy | 95% interval, whole students resampled | 95% interval, exact binomial |
-|---|---|---|---|---|
-| A: SENet50 | 109 of 113 | 96.5% | 92.9 to 99.1% | 91.2 to 99.0% |
-| B: LVFace-B | 111 of 113 | 98.2% | 95.6 to 100.0% | 93.8 to 99.8% |
+| Result | Model | Correct | Accuracy | 95% interval, whole students resampled | 95% interval, exact binomial |
+|---|---|---|---|---|---|
+| **Original** | A: SENet50 | 109 of 113 | 96.5% | 92.9 to 99.1% | 91.2 to 99.0% |
+| **Original** | B: LVFace-B | 111 of 113 | 98.2% | 95.6 to 100.0% | 93.8 to 99.8% |
+| Corrected | A: SENet50 | 109 of 113 | 96.5% | 92.9 to 99.1% | 91.2 to 99.0% |
+| Corrected | B: LVFace-B | 111 of 113 | 98.2% | 95.6 to 100.0% | 93.8 to 99.8% |
 
-The exact McNemar test gives p = 0.50. The scoring script writes the conclusion itself, by rules fixed before any score existed:
+For both results, the exact McNemar test gives p = 0.50 and the conclusion is the same. The scoring script writes the conclusion itself, by rules fixed before any score existed:
 
 > These data cannot separate the two models (exact McNemar p = 0.5000, difference B minus A = +1.8 points, 95% bootstrap
 > interval +0.0 to +4.5 points). Only 2 photos were recognised by one model and not by the other, and at least 6 are
 > needed for p < 0.05. This does not show that the models are equal.
 
 - These photos show 25 students from one group. The result does not show that either model is ready for real use.
-- **A correction is in progress.** In one photo, S15_P5, the system chose a wrong face. This was found after scoring. The result
-  above stays, and the corrected one will be reported beside it. See [`docs/decisions.md`](docs/decisions.md).
+- **Why there is a corrected result.** In one photo, S15_P5, the system chose a wrong face. This was found after scoring. Both
+  models were then trained and scored again without using that photo for training. It is still an error for both models, and
+  the conclusion did not change. See [`docs/decisions.md`](docs/decisions.md).
 
-All numbers are in [`results/comparison.json`](results/comparison.json).
+All numbers are in [`results/comparison.json`](results/comparison.json) (original) and
+[`results/comparison_v2.json`](results/comparison_v2.json) (corrected).
 
 ## Where to start
 
