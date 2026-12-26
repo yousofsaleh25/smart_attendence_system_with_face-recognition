@@ -1,0 +1,94 @@
+{
+  "random_inputs": 4,
+  "face_crops": 24,
+  "limit": 0.9999,
+  "reference": "Keras, TensorFlow 2.10.1, Ubuntu, CPU",
+  "parameters": 26039024,
+  "passed": true,
+  "devices": {
+    "cpu": {
+      "lowest_cosine_random": 0.9999999999996948,
+      "lowest_cosine_faces": 0.9999999999995597,
+      "stages": {
+        "pool1": {
+          "largest_difference": 1.430511474609375e-06,
+          "largest_value": 8.087074279785156,
+          "largest_relative_difference": 6.096227765454149e-08,
+          "lowest_cosine": 0.9999999999999529
+        },
+        "stage2": {
+          "largest_difference": 1.1920928955078125e-05,
+          "largest_value": 10.886507034301758,
+          "largest_relative_difference": 7.642289352550484e-07,
+          "lowest_cosine": 0.9999999999996056
+        },
+        "stage3": {
+          "largest_difference": 1.919269561767578e-05,
+          "largest_value": 14.124581336975098,
+          "largest_relative_difference": 9.434241179867166e-07,
+          "lowest_cosine": 0.9999999999995084
+        },
+        "stage4": {
+          "largest_difference": 9.34600830078125e-05,
+          "largest_value": 45.433868408203125,
+          "largest_relative_difference": 1.8802799311352129e-06,
+          "lowest_cosine": 0.9999999999983844
+        },
+        "stage5": {
+          "largest_difference": 7.2479248046875e-05,
+          "largest_value": 56.421424865722656,
+          "largest_relative_difference": 1.2841091866497128e-06,
+          "lowest_cosine": 0.999999999999203
+        },
+        "embedding": {
+          "largest_difference": 2.7179718017578125e-05,
+          "largest_value": 33.3028450012207,
+          "largest_relative_difference": 1.0632602268542816e-06,
+          "lowest_cosine": 0.9999999999995597
+        }
+      }
+    },
+    "cuda": {
+      "lowest_cosine_random": 0.999999999999447,
+      "lowest_cosine_faces": 0.9999999999986685,
+      "stages": {
+        "pool1": {
+          "largest_difference": 5.245208740234375e-06,
+          "largest_value": 8.087074279785156,
+          "largest_relative_difference": 1.9067023795859858e-07,
+          "lowest_cosine": 0.9999999999999432
+        },
+        "stage2": {
+          "largest_difference": 1.4066696166992188e-05,
+          "largest_value": 10.886507034301758,
+          "largest_relative_difference": 1.023851233675631e-06,
+          "lowest_cosine": 0.9999999999993883
+        },
+        "stage3": {
+          "largest_difference": 2.008676528930664e-05,
+          "largest_value": 14.124581336975098,
+          "largest_relative_difference": 1.1434783338195198e-06,
+          "lowest_cosine": 0.9999999999992951
+        },
+        "stage4": {
+          "largest_difference": 7.62939453125e-05,
+          "largest_value": 45.433868408203125,
+          "largest_relative_difference": 1.7503506694668758e-06,
+          "lowest_cosine": 0.9999999999985527
+        },
+        "stage5": {
+          "largest_difference": 0.00022745132446289062,
+          "largest_value": 56.421424865722656,
+          "largest_relative_difference": 2.761494061469544e-06,
+          "lowest_cosine": 0.9999999999961969
+        },
+        "embedding": {
+          "largest_difference": 4.100799560546875e-05,
+          "largest_value": 33.3028450012207,
+          "largest_relative_difference": 1.632726995142612e-06,
+          "lowest_cosine": 0.9999999999986685
+        }
+      }
+    }
+  }
+}

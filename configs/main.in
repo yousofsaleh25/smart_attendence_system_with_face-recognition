@@ -7,3 +7,4 @@ pillow
 opencv-python-headless
 facenet-pytorch==2.6.0
 pyyaml
+h5py

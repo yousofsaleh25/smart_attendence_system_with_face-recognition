@@ -1,0 +1,165 @@
+{
+  "model_b": "LVFace-B",
+  "code_commit": "80bd20c8bb78e56eb708941180d800a27c396a6b",
+  "passed": true,
+  "data": "random input and public practice photos (FEI); no accuracy was calculated",
+  "gpu_memory_mb": 6144,
+  "batch_fits_without_accumulation": true,
+  "precision": {
+    "chosen": "32-bit for both models, set in src/attendance/lvface.py; the pinned repository is not edited",
+    "types_in_linear_layers": {
+      "original": [
+        "torch.float16",
+        "torch.float32"
+      ],
+      "ours": [
+        "torch.float32"
+      ]
+    },
+    "random_inputs": 8,
+    "face_crops": 24,
+    "limit": 0.9999,
+    "lowest_cosine_random": 0.9999984969635141,
+    "lowest_cosine_faces": 0.9999662913019155,
+    "largest_difference": 0.0016134120523929596,
+    "largest_value": 0.24427929520606995
+  },
+  "one_training_step": {
+    "senet50": {
+      "trainable_backbone_parameters": 16521600,
+      "frozen_0": {
+        "settings": {
+          "head_lr": 0.0001,
+          "backbone_lr": null
+        },
+        "photos_in_step": 16,
+        "loss": 2.6525945913063048e-05,
+        "seconds": 1.16,
+        "peak_memory_mb": 344,
+        "peak_reserved_mb": 402,
+        "head_changed": true,
+        "tensors_meant_to_train": 0,
+        "of_these_changed": 0,
+        "frozen_tensors": 382,
+        "of_these_changed_by_mistake": 0
+      },
+      "frozen_1": {
+        "settings": {
+          "head_lr": 0.001,
+          "backbone_lr": null
+        },
+        "photos_in_step": 16,
+        "loss": 2.6525945913063048e-05,
+        "seconds": 0.12,
+        "peak_memory_mb": 167,
+        "peak_reserved_mb": 254,
+        "head_changed": true,
+        "tensors_meant_to_train": 0,
+        "of_these_changed": 0,
+        "frozen_tensors": 382,
+        "of_these_changed_by_mistake": 0
+      },
+      "fine_tuned_0": {
+        "settings": {
+          "head_lr": 0.001,
+          "backbone_lr": 1e-05
+        },
+        "photos_in_step": 16,
+        "loss": 2.6525945913063048e-05,
+        "seconds": 0.25,
+        "peak_memory_mb": 422,
+        "peak_reserved_mb": 468,
+        "head_changed": true,
+        "tensors_meant_to_train": 22,
+        "of_these_changed": 22,
+        "frozen_tensors": 360,
+        "of_these_changed_by_mistake": 0
+      },
+      "fine_tuned_1": {
+        "settings": {
+          "head_lr": 0.001,
+          "backbone_lr": 0.0001
+        },
+        "photos_in_step": 16,
+        "loss": 2.6525945913063048e-05,
+        "seconds": 0.15,
+        "peak_memory_mb": 422,
+        "peak_reserved_mb": 468,
+        "head_changed": true,
+        "tensors_meant_to_train": 22,
+        "of_these_changed": 22,
+        "frozen_tensors": 360,
+        "of_these_changed_by_mistake": 0
+      },
+      "passed": true
+    },
+    "lvface_b": {
+      "trainable_backbone_parameters": 15754240,
+      "frozen_0": {
+        "settings": {
+          "head_lr": 0.0001,
+          "backbone_lr": null
+        },
+        "photos_in_step": 16,
+        "loss": 1.3977930616804675e-07,
+        "seconds": 1.07,
+        "peak_memory_mb": 554,
+        "peak_reserved_mb": 624,
+        "head_changed": true,
+        "tensors_meant_to_train": 0,
+        "of_these_changed": 0,
+        "frozen_tensors": 282,
+        "of_these_changed_by_mistake": 0
+      },
+      "frozen_1": {
+        "settings": {
+          "head_lr": 0.001,
+          "backbone_lr": null
+        },
+        "photos_in_step": 16,
+        "loss": 1.3977930616804675e-07,
+        "seconds": 0.33,
+        "peak_memory_mb": 504,
+        "peak_reserved_mb": 532,
+        "head_changed": true,
+        "tensors_meant_to_train": 0,
+        "of_these_changed": 0,
+        "frozen_tensors": 282,
+        "of_these_changed_by_mistake": 0
+      },
+      "fine_tuned_0": {
+        "settings": {
+          "head_lr": 0.001,
+          "backbone_lr": 1e-05
+        },
+        "photos_in_step": 16,
+        "loss": 1.3977930616804675e-07,
+        "seconds": 0.39,
+        "peak_memory_mb": 955,
+        "peak_reserved_mb": 1048,
+        "head_changed": true,
+        "tensors_meant_to_train": 55,
+        "of_these_changed": 55,
+        "frozen_tensors": 227,
+        "of_these_changed_by_mistake": 0
+      },
+      "fine_tuned_1": {
+        "settings": {
+          "head_lr": 0.001,
+          "backbone_lr": 0.0001
+        },
+        "photos_in_step": 16,
+        "loss": 1.3977930616804675e-07,
+        "seconds": 0.41,
+        "peak_memory_mb": 953,
+        "peak_reserved_mb": 1054,
+        "head_changed": true,
+        "tensors_meant_to_train": 55,
+        "of_these_changed": 55,
+        "frozen_tensors": 227,
+        "of_these_changed_by_mistake": 0
+      },
+      "passed": true
+    }
+  }
+}

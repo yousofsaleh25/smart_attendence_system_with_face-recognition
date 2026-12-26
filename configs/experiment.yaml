@@ -1,0 +1,29 @@
+# Settings of docs/evaluation_plan.md, the same for both models. The plan decides; this file only repeats it.
+seeds: {main: 42, extra: [43, 44, 45, 46]}
+
+head: {scale: 30.0}
+
+training:
+  optimizer: AdamW  # PyTorch's default betas and epsilon
+  weight_decay: 0.0
+  batch: 16
+  micro_batch: 16  # Photos on the GPU at once. If smaller than batch, gradients are accumulated.
+
+augmentation:  # Each value is drawn evenly from its range, once per photo and epoch.
+  flip_probability: 0.5
+  rotation_degrees: [-5.0, 5.0]
+  scale: [0.95, 1.05]
+  shift_fraction: [-0.04, 0.04]
+  brightness: [0.8, 1.2]
+  contrast: [0.8, 1.2]
+
+epochs: [5, 10, 20, 40]
+modes:
+  frozen:
+    - {head_lr: 0.0001, backbone_lr: null}
+    - {head_lr: 0.001, backbone_lr: null}
+  fine_tuned:
+    - {head_lr: 0.001, backbone_lr: 0.00001}
+    - {head_lr: 0.001, backbone_lr: 0.0001}
+
+smaller_faces: [64, 32, 24, 16]  # Longer side of the face box, in pixels.
