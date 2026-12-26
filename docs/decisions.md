@@ -92,3 +92,27 @@ Important choices, with the date and the reason. Newest last.
 - **Model A is trained, and the evaluation plan is frozen.** The run used the public commit `f73d9a6`, took 11.7 minutes and was
   not interrupted. Its predictions are saved unscored, and their SHA-256 values are in `results/predictions_senet50.json`.
   At 64 pixels, 4 photos are left out of the smaller-faces test, because their faces are already smaller.
+
+## Phase 4, 2026-12-26
+
+- **Model B is trained** with the same code, settings and splits as model A, from the public commit `9453030`. The run took
+  21.1 minutes and was not interrupted. Before it, a one-epoch smoke run passed the limits set by the user: finite losses,
+  frozen losses of 0.0002 and 0.0003 (limit 3.2), and a peak of 1,077 MB (limit 5 GB).
+- **Both records agree:** the same conditions, photo counts and code digest. All 110 files of each model match their SHA-256.
+- **Speed:** median detection time was 104 ms with model A and 96 ms with model B. The detector is the same, and the
+  difference is within the limit of 20% set by the user, so neither was measured again.
+
+- **The scoring script was written while the student scores were still hidden** (`scripts/compare.py`). It was tested with
+  hand-calculated answers, invented data and the public practice photos. It writes the conclusion itself, and only two
+  conclusions are possible. `src/attendance/scoring.py` did not change.
+- **SciPy has its own environment.** Adding it to the main one would have changed the lock file, and model B must run with
+  exactly the code and packages of model A.
+- **Details that the plan does not state,** chosen before any student score existed and waiting for the user's approval:
+  - The accuracy of a bootstrap sample is all right photos of the drawn students divided by all their photos. Students
+    with more photos count more, as in the primary metric.
+  - Differences are model B minus model A. An interval that ends exactly at zero does not exclude zero.
+  - The exact binomial interval is Clopper-Pearson. It is always given, not only for a model without errors.
+  - Percentiles use NumPy's linear interpolation, and samples come from its default random generator with seed 42.
+  - "Before shrinking" uses the main predictions: seed 42, in the mode chosen for each test fold.
+  - For the five seeds, results are given for both modes and for the mode chosen with seed 42.
+  - Peak training memory is measured in a one-epoch run with full batches, not during the full run.

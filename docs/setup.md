@@ -148,3 +148,28 @@ command. No accuracy is shown.
 & $py scripts/record_run.py students senet50               # checks and SHA-256, results/predictions_senet50.json
 & $py scripts/measure_speed.py students senet50            # results/speed_senet50.json
 ```
+
+## 8. Scoring both models
+
+`scripts/compare.py` scores both models together. The practice photos may be scored at any time:
+
+```powershell
+& $py tests/test_compare.py
+& $py scripts/compare.py practice    # results/practice/, not a result of the study
+```
+
+SciPy is used only to check the statistics a second way. It has its own small environment, so that the main one stays as it
+was when the models were trained:
+
+```powershell
+uv venv "$w\envs\stats_check" --python $py
+uv pip sync configs/stats_check.lock.txt --python "$w\envs\stats_check\Scripts\python.exe" --require-hashes
+& "$w\envs\stats_check\Scripts\python.exe" -B tests/check_statistics.py
+```
+
+Student photos are scored in phase 5 only. The script refuses unless everything is committed and public, both SHA-256
+records are committed, both models ran with exactly this code, and every saved file matches its record.
+
+```powershell
+& $py scripts/compare.py students --score-students    # results/comparison.json, per_photo.csv, per_student.csv
+```

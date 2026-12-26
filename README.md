@@ -18,9 +18,8 @@ system is accurate enough for real use, and this study does not claim that it is
 
 ## Status
 
-**The training code is written and tested on public photos. There are no results yet.** Model A's
-predictions on the photos in this study are saved but not scored. Model B has not been run on them. Scores stay hidden, also
-from the authors, until both models are finished.
+**The training code is written and tested on public photos. There are no results yet.** Both
+models have been trained, and their predictions on the photos in this study are saved but not scored.
 
 ## Where to start
 
