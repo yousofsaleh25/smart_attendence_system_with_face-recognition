@@ -149,3 +149,12 @@ Important choices, with the date and the reason. Newest last.
   would choose another face in two. In S15_P5 it would choose the student's face (similarity 0.59 instead of -0.07). In S02_P1
   it would choose a wrong one (0.01 instead of 0.59). In the other 14 both rules choose the same face.
 - **Smaller faces:** this result is descriptive. SCface was planned before it was known.
+- **The corrected run** used version 2 of the photo status, from the public commit `8240c4c`. Before it, the changed code with
+  version 1 reproduced all 110 files of model A's original run exactly. The SHA-256 records were committed before scoring, and
+  both models were scored together once, into the files with `_v2` in their names.
+  - The main comparison did not change: 109 and 111 of 113 correct, the same four counts and the same conclusion. The only main
+    predictions that changed are those of S15_P5, which has none now and counts as an error for both models.
+  - The most visible change in the settings: in test fold 5, model A's validation data now prefers the fine-tuned mode, 88 to
+    87. In the original run frozen was preferred in all five folds. LVFace-B stays frozen in all five.
+  - To score a student run, `HEAD` must be public. For version 2 it may be ahead of the public commit by the two SHA-256
+    records and by nothing else.
