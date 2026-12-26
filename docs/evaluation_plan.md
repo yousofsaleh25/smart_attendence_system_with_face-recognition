@@ -1,8 +1,8 @@
 # Evaluation plan for the photo comparison
 
-Status: **approved by the user on 2026-12-26,** together with `splits/photos_v1.csv`. In this study, no face recognition model has yet
-run on any student photo. The video pilot has its own plan, `docs/video_protocol.md`, written later and before any model
-runs on a clip.
+Status: **approved by the user on 2026-12-26,** together with `splits/photos_v1.csv`. Later changes are listed at the end.
+When this was approved, no face recognition model had run on any student photo in this study. The video pilot has its own
+plan, `docs/video_protocol.md`, written later and before any model runs on a clip.
 
 ## Question and data
 
@@ -50,7 +50,9 @@ These differences come from the weights. Everything below is the same for both.
   probability 0.5; rotation up to 5 degrees; scale 0.95 to 1.05; shift up to 4% of the width and height; brightness factor
   0.8 to 1.2; contrast factor 0.8 to 1.2. Each value is drawn evenly from its range. Empty areas are black.
 - **Testing** uses one crop, with no flip or augmentation.
-- **Seeds:** 42 is the main seed, and only its results count. Seeds 43, 44, 45 and 46 only show spread.
+- **Seeds:** 42 is the main seed, and only its results count. Seeds 43, 44, 45 and 46 only show spread. They reuse the
+  settings chosen with seed 42 and repeat only the final training, so they show how much training varies, not how much
+  the choice of settings varies.
 
 ## Choosing settings
 
@@ -69,6 +71,9 @@ For each test fold:
    learning rate.
 3. Choose the mode the same way, by comparing the best totals of the two modes. Ties go to frozen.
 4. Train on all four folds with the chosen settings and test once on the held-out fold.
+
+Because the learning rate is constant, one 40-epoch run is saved at epochs 5, 10, 20 and 40 instead of training four times.
+A test shows that this gives the same result as separate runs.
 
 Settings and mode are chosen separately for each test fold. Choosing them once from all folds would let test photos
 influence the choice. Choices are saved before the test predictions are made.
@@ -104,9 +109,9 @@ Otherwise the paper says that these data cannot separate the models. That is not
 
 ## Practice run on public faces, before any student photo is used
 
-Student scores stay hidden until phase 5, so a bug could go unnoticed until it is too late to fix it cleanly. Before a
-model runs on student photos, in phase 3 for model A and phase 4 for model B, the complete pipeline runs on public photos,
-from detection to scoring. The PyTorch port of model A is also checked on public faces.
+Student scores stay hidden until phase 5, so a bug could go unnoticed until it is too late to fix it cleanly. In phase 3,
+before either model runs on student photos, the complete pipeline runs on public photos for both models, from detection to
+scoring. The PyTorch port of model A is also checked on public faces.
 
 - **Purpose:** to find bugs only. It does not change the settings, the tuning lists or the choice of models. If it shows a
   problem that is not a bug, work stops and the user decides.
@@ -193,3 +198,11 @@ already trained with seed 42, without retraining or retuning.
 
 Before the first test predictions are saved, this plan may change only to fix an error or a technical obstacle, with a
 dated note here. After that, nothing changes without the user's approval and a dated note, and the paper reports it.
+
+**2026-12-26, approved by the user before any face recognition model ran on student photos:**
+
+- **Practice run for both models in phase 3,** not model B in phase 4. Reason: the models share the training code, and a
+  bug found in phase 4 would come after this plan is frozen.
+- **Extra seeds** reuse the settings chosen with seed 42. Reason: the plan did not say this. Choosing again for each seed
+  would mix two kinds of variation and take five times as long.
+- **Epochs** are saved from one 40-epoch run. Reason: with a constant learning rate the result is the same, in less time.
