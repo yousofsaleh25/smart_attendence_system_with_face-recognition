@@ -100,6 +100,49 @@ cannot influence the work on B.
 A difference is claimed only if McNemar gives p < 0.05 **and** the bootstrap interval of the difference excludes zero.
 Otherwise the paper says that these data cannot separate the models. That is not evidence that they are equal.
 
+## Practice run on public faces, before any student photo is used
+
+Student scores stay hidden until phase 5, so a bug could go unnoticed until it is too late to fix it cleanly. Before a
+model runs on student photos, in phase 3 for model A and phase 4 for model B, the complete pipeline runs on public photos,
+from detection to scoring. The PyTorch port of model A is also checked on public faces.
+
+- **Purpose:** to find bugs only. It does not change the settings, the tuning lists or the choice of models. If it shows a
+  problem that is not a bug, work stops and the user decides.
+- **Scores** may be viewed freely. They are not reported in the paper, because they are not results of this study.
+- **Shape:** 25 people and 113 photos, as in our data: 15 people with 5 photos, 8 with 4 and 2 with 3. The same split code,
+  configurations and seed are used.
+
+**Recommended dataset: the FEI Face Database** (https://fei.edu.br/~cet/facedatabase.html), not downloaded yet.
+
+- It has 14 colour photos of each of 200 people, mostly students and staff, taken in a laboratory in Brazil in 2005 and 2006.
+  We would use people 1 to 25. The photo numbers, frontal or nearly so, are fixed before any model runs.
+- Its terms allow research use, but not distribution or reproduction. The images therefore stay in
+  `D:\attendance_work\practice\`, and are never committed or sent to an online service.
+- The pretrained models have probably not seen these people. VGGFace2 was collected from web searches, mainly for
+  celebrities, and Glint360K was merged from MS-Celeb-1M and Celeb-500K. We cannot rule out an overlap.
+- Its plain background and even lighting make it easier than our photos. High accuracy there predicts nothing about ours.
+- Not chosen: Georgia Tech (no licence stated), Caltech Faces 1999 (its page names no identity labels), and LFW (news photos
+  of public figures, whom the models have probably seen).
+
+**What would suggest a bug,** fixed in advance. The limits of 90%, 5% and 10 points are judgements.
+
+| Check | Suggests a bug if |
+|---|---|
+| Training labels shuffled, 5 shuffles, each model and mode | mean accuracy is above 8% (chance is 4%) |
+| Correct labels, each model and mode | accuracy on detected faces is below 90% |
+| Fine-tuned against frozen | fine-tuned is more than 10 points lower |
+| Face detection | no face is found in more than 5% of photos |
+| Embeddings before training | photos of one person are not more alike, on average, than photos of different people |
+| Layers | a trainable tensor does not change, a frozen one does, or the training loss does not fall |
+| Same seed twice | the predictions differ |
+| Scoring | made-up predictions, with some failed detections, do not give the scores worked out by hand |
+| Smaller faces | the box or landmarks do not land on the same facial points after shrinking |
+
+High accuracy alone does not prove that the input is right, because these models can tolerate some mistakes. So these
+are also checked directly, on a test image with known colours and points: channel order, value range, crop position, and
+the match with LVFace's own alignment code. Swapped channels, a shifted crop and labels moved by one are then introduced on
+purpose, to show that the checks notice them.
+
 ## Two further descriptive results
 
 Neither changes the primary metric, the main comparison or the choice of settings, and neither gets a significance test.

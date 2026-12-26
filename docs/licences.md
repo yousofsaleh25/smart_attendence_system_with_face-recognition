@@ -134,6 +134,15 @@ Used only to look for duplicate photos, never to recognise faces. The code is un
 We found no separate licence for these weights, could not retrieve ImageNet's terms on 2026-12-26, and do not
 redistribute the weights.
 
+## FEI Face Database (recommended for the practice run, not downloaded)
+
+The [dataset page](https://fei.edu.br/~cet/facedatabase.html), read on 2026-12-26, says:
+
+> The FEI face database is available for research purposes only. Permission to use but not distribute or reproduce this
+> database is granted to all researchers.
+
+It asks users to cite C. E. Thomaz and G. A. Giraldi, Image and Vision Computing, 28(6), 902-913, 2010.
+
 ## MIT text shared by LVFace, AdaFace, keras-vggface and facenet-pytorch
 
 The wording after the copyright line is identical in all four files.
