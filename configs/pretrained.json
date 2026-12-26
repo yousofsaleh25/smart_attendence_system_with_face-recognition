@@ -1,0 +1,22 @@
+{
+  "lvface_b": {
+    "file": "LVFace-B_Glint360K.pt",
+    "bytes": 455445494,
+    "sha256": "143ded01bf5794aafff91fcd1e3f3408bfbf6b890fc8482274f1c97a82fa7542",
+    "source": "https://huggingface.co/bytedance-research/LVFace/resolve/b12702ab1f5c721748e054a66dc90e1edd1f0724/LVFace-B_Glint360K/LVFace-B_Glint360K.pt",
+    "published_sha256": "143ded01bf5794aafff91fcd1e3f3408bfbf6b890fc8482274f1c97a82fa7542",
+    "published_sha256_source": "Hugging Face file record at the same revision",
+    "architecture": "vit_b_dp005_mask_005",
+    "code": "https://github.com/bytedance/LVFace",
+    "code_commit": "80bd20c8bb78e56eb708941180d800a27c396a6b"
+  },
+  "senet50": {
+    "file": "rcmalli_vggface_tf_notop_senet50.h5",
+    "bytes": 104944616,
+    "sha256": "522a06c141d740a59598dfc35ea43bdd020f6ed7510132c72039159fdd14f592",
+    "source": "https://github.com/rcmalli/keras-vggface/releases/download/v2.0/rcmalli_vggface_tf_notop_senet50.h5",
+    "published_sha256": null,
+    "published_sha256_source": "none: the release lists the size but no hash",
+    "architecture": "SENet50 without its classifier, average pooling"
+  }
+}

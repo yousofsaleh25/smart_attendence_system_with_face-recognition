@@ -1,0 +1,7 @@
+# Reference environment for the old Keras model: Python 3.10, CPU only. Compiled to keras_ref.lock.txt.
+tensorflow-cpu==2.10.1
+keras==2.10.0
+keras-applications==1.0.8
+numpy<1.24
+protobuf<3.20
+h5py<3.9

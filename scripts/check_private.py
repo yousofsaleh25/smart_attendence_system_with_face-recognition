@@ -70,6 +70,8 @@ EMBEDDED_IMAGE = re.compile(r"data:image/|\"image/(png|jpe?g|gif|webp|svg)", re.
 ESCAPE = re.compile(r"\\u([0-9a-fA-F]{4})")
 CAMEL = re.compile(r"(?<=[a-z])(?=[A-Z])")
 WORD = re.compile(r"[^\W\d_]+")
+# A SHA-1, SHA-256 or SHA-512 value. Its digits split it into short runs that can match a name by chance.
+HASH = re.compile(r"(?<![0-9A-Za-z])(?:[0-9a-f]{128}|[0-9a-f]{64}|[0-9a-f]{40})(?![0-9A-Za-z])")
 ARABIC_FOLD = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ى": "ي", "ة": "ه", "ؤ": "و", "ئ": "ي", "ـ": None})
 
 
@@ -79,6 +81,7 @@ class CheckError(Exception):
 
 def words(text):
     """Split text into comparable words, ignoring case, accents and Arabic spelling variants."""
+    text = HASH.sub(" ", text)
     text = ESCAPE.sub(lambda m: chr(int(m.group(1), 16)), text)
     if "%" in text:
         text = unquote(text, errors="replace")

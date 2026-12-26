@@ -1,0 +1,7 @@
+# Training environment: Python 3.11. Compiled to main.lock.txt; see docs/setup.md.
+torch==2.6.0
+torchvision==0.21.0
+timm==1.0.26
+numpy
+pillow
+opencv-python-headless

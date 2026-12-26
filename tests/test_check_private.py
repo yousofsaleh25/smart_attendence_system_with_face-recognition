@@ -13,9 +13,10 @@ import unittest
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parents[1]
-# Invented words, not real names.
-ENGLISH = ["Zorbek Quilnor Vastrim", "Pludra Ximvel"]
+# Invented words, not real names. "Fedbac" uses only letters that also occur in hashes.
+ENGLISH = ["Zorbek Quilnor Vastrim", "Pludra Fedbac Ximvel"]
 ARABIC = ["زربكط قلنورض فسطرمظ", "بلدرغ خمفلث"]
+HASH = "0fedbac1" * 8
 
 
 class CheckPrivateTest(unittest.TestCase):
@@ -78,6 +79,15 @@ class CheckPrivateTest(unittest.TestCase):
         for label, text in forms.items():
             with self.subTest(label):
                 self.assertBlocked("notes.txt", f"first line\n{text}\n", "notes.txt:2: student name")
+
+    def test_only_a_complete_hash_is_ignored(self):
+        ok, output = self.commit("lock.txt", f"--hash=sha256:{HASH}\n")
+        self.assertTrue(ok, output)
+        for text in (f"{HASH} Fedbac", HASH[:-1], "id 0fedbac1"):
+            with self.subTest(text):
+                ok, output = self.commit("lock.txt", text + "\n")
+                self.assertFalse(ok)
+                self.assertIn("lock.txt:1: student name", output)
 
     def test_name_in_path_is_blocked_and_hidden(self):
         self.assertBlocked("data/Pludra Ximvel/list.txt", "x\n", "student name in the path")

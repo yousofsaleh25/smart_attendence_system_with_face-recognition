@@ -1,0 +1,70 @@
+{
+  "checks": {
+    "photos: students": true,
+    "photos: photos": true,
+    "photos: students_by_photo_count": true,
+    "photos: photos_with_exif": true,
+    "photos: photos_by_filename_date": true,
+    "photos: students_by_filename_date": true,
+    "photos: students_with_both_dates": true,
+    "photos: all decode fully": true,
+    "photos: no identical files": true,
+    "test.mp4: every declared frame decodes": true,
+    "test.mp4: size, rate and length": true,
+    "test2.mp4: every declared frame decodes": true,
+    "test2.mp4: size, rate and length": true
+  },
+  "photos": {
+    "students": 25,
+    "photos": 113,
+    "students_by_photo_count": {
+      "3": 2,
+      "4": 8,
+      "5": 15
+    },
+    "photos_with_exif": 0,
+    "photos_by_filename_date": {
+      "2022-03-23": 91,
+      "2022-04-01": 22
+    },
+    "students_by_filename_date": {
+      "2022-03-23": 20,
+      "2022-04-01": 5
+    },
+    "students_with_both_dates": 0,
+    "errors": {},
+    "distinct_image_sizes": 20,
+    "formats": {
+      "JPEG": 113
+    },
+    "modes": {
+      "RGB": 113
+    },
+    "shorter_side_px": {
+      "min": 344,
+      "max": 1090
+    }
+  },
+  "videos": {
+    "test.mp4": {
+      "sha256": "f7bedb17c0c7b8b623fe6a6fdb0786be3fe9dc169faa6032faf7ceda6fe3a5d3",
+      "frames_declared": 724,
+      "frames_decoded": 724,
+      "frame_sizes": {
+        "352x640": 724
+      },
+      "fps": 30.0,
+      "seconds": 24.13
+    },
+    "test2.mp4": {
+      "sha256": "7a2d1a1daf6b07dc0733d68cdf97afcdb7cb9d5a76a7ea877474d57a17183412",
+      "frames_declared": 748,
+      "frames_decoded": 748,
+      "frame_sizes": {
+        "352x640": 748
+      },
+      "fps": 30.0,
+      "seconds": 24.93
+    }
+  }
+}

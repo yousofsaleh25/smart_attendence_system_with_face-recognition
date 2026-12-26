@@ -1,0 +1,126 @@
+# Licences
+
+Read on 2026-12-26. Quotes are exact. This is a record of what the sources say, not legal advice.
+
+| Item | Code | Weights | Clear? |
+|---|---|---|---|
+| LVFace | MIT | Non-commercial research (README) or MIT (model card) | No, the sources disagree |
+| AdaFace | MIT | Non-commercial research | Yes |
+| keras-vggface | MIT | Refers to the Oxford web page | No, that page has no weights licence |
+| VGGFace2 | none found | No licence found for the models; the dataset has two conflicting ones | No |
+
+What this means for the paper: research use of both model families is supported by what the sources say, but
+neither LVFace nor AdaFace weights are clearly free for a university to deploy, and the VGGFace2 weights have no
+licence of their own that we could find.
+
+## LVFace
+
+Code, [`LICENSE_CODE.txt`](https://github.com/bytedance/LVFace/blob/80bd20c8bb78e56eb708941180d800a27c396a6b/LICENSE_CODE.txt)
+at the pinned commit. The copy on Hugging Face is the same.
+
+> MIT License
+>
+> Copyright (c) 2025 ByteDance Ltd. and/or its affiliates
+
+The rest is the MIT text given at the end of this file.
+
+Weights, [`README.md`](https://github.com/bytedance/LVFace/blob/80bd20c8bb78e56eb708941180d800a27c396a6b/README.md)
+at the same commit:
+
+> The code of LVFace is released under the MIT License. There is no limitation for both academic and commercial usage.
+>
+> The models downloaded from our repo follow the above license policy (which is for non-commercial research purposes only).
+
+**The sources disagree.** The second sentence contradicts the first, and the
+[model card](https://huggingface.co/bytedance-research/LVFace/blob/b12702ab1f5c721748e054a66dc90e1edd1f0724/README.md)
+that hosts the weights declares `license: mit` while repeating the same README text. We follow the stricter
+reading: the weights are for non-commercial research only.
+
+## AdaFace
+
+[`LICENSE`](https://github.com/mk-minchul/AdaFace/blob/e4c9042d4e144dc7f48596697e0894be42fa6bc1/LICENSE), which covers
+both parts:
+
+> Pretrained models
+>
+> The pretrained AdaFace models are free to use for non-commercial research.
+>
+> Commercial use of the models requires a license from Michigan State University.
+
+> Code
+>
+> The source code in this repository is released under the MIT License below.
+>
+> MIT License
+>
+> Copyright (c) 2022 Minchul Kim
+
+The rest is the MIT text given at the end of this file. The README says the same about the weights.
+
+## keras-vggface
+
+This project published the Keras SENet50 weights that the old system uses.
+
+Code, [`LICENSE.txt`](https://github.com/rcmalli/keras-vggface/blob/bee35376e76e35d00aeec503f2f242611a97b38a/LICENSE.txt):
+
+> MIT License
+>
+> Copyright (c) 2016 Refikcanmalli
+
+The rest is the MIT text given at the end of this file.
+
+Weights, [`README.md`](https://github.com/rcmalli/keras-vggface/blob/bee35376e76e35d00aeec503f2f242611a97b38a/README.md):
+
+> Check Oxford Webpage for the license of the original models.
+>
+> The code that provided in this project is under MIT License.
+
+The release page that hosts the weight files gives no licence for them.
+
+## VGGFace2
+
+**Models: no licence found.** We checked the current
+[Oxford page](https://www.robots.ox.ac.uk/~vgg/data/vgg_face2/), its archived 2018 and 2020 versions, and the
+[ox-vgg/vgg_face2](https://github.com/ox-vgg/vgg_face2/tree/921df0a400f599d0b1a201fbfbb9117e6d794e0d) repository, which
+has no licence file. None states terms for the trained models.
+
+**Dataset: the sources disagree.** The
+[2020 page](http://web.archive.org/web/20200815200244/http://www.robots.ox.ac.uk/~vgg/data/vgg_face2/) says
+ShareAlike:
+
+> The VGGFace2 dataset is available to download for commercial/research purposes under a Creative Commons
+> Attribution-ShareAlike 4.0 International License. The copyright remains with the original owners of the image.
+
+The [licence file](http://web.archive.org/web/20191017051555/http://www.robots.ox.ac.uk/~vgg/data/vgg_face2/files/licence_vggface2.txt)
+from the same site, archived in 2019, does not:
+
+> The dataset is covered under a Creative Commons Attribution 4.0 International license.
+
+The current page has no licence text and says:
+
+> The download links for the VGGFace2 dataset are no longer available from this website.
+
+Whether a dataset licence extends to a model trained on it is not stated by any of these sources.
+
+The 2020 page also carries a caution that belongs in the paper's limitations:
+
+> Caution: We note that the distribution of identities in the VGGFace2 dataset may not be representative of the global
+> human population. Please be careful of unintended societal, gender, racial and other biases when training or deploying
+> models trained on this data.
+
+## MIT text shared by LVFace, AdaFace and keras-vggface
+
+The wording after the copyright line is identical in all three files.
+
+> Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+> documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+> rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+> persons to whom the Software is furnished to do so, subject to the following conditions:
+>
+> The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+> Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+> WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+> COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+> OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
