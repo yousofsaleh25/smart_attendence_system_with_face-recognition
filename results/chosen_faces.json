@@ -1,0 +1,298 @@
+{
+  "what": "LVFace without training; similarity to the mean embedding of the student's other photos; descriptive, after scoring",
+  "rule": "doubtful if another face is closer than the chosen face and at least as close as the lowest correctly recognised photo",
+  "correctly_recognised_photos": 111,
+  "lowest_similarity_of_these": {
+    "photo_id": "S23_P3",
+    "similarity": 0.4355
+  },
+  "median_similarity_of_these": 0.6199,
+  "photos_with_several_faces": 16,
+  "doubtful": [
+    "S15_P5"
+  ],
+  "photos": [
+    {
+      "photo_id": "S01_P3",
+      "recognised_by_lvface": true,
+      "chosen_face": {
+        "similarity": 0.6125,
+        "longer_side_px": 149,
+        "detector_score": 1.0
+      },
+      "other_faces": [
+        {
+          "similarity": -0.0027,
+          "longer_side_px": 46,
+          "detector_score": 0.7582
+        }
+      ],
+      "doubtful": false
+    },
+    {
+      "photo_id": "S02_P1",
+      "recognised_by_lvface": true,
+      "chosen_face": {
+        "similarity": 0.5888,
+        "longer_side_px": 162,
+        "detector_score": 0.999
+      },
+      "other_faces": [
+        {
+          "similarity": -0.0541,
+          "longer_side_px": 120,
+          "detector_score": 0.9998
+        },
+        {
+          "similarity": 0.0056,
+          "longer_side_px": 112,
+          "detector_score": 1.0
+        }
+      ],
+      "doubtful": false
+    },
+    {
+      "photo_id": "S03_P3",
+      "recognised_by_lvface": true,
+      "chosen_face": {
+        "similarity": 0.4888,
+        "longer_side_px": 92,
+        "detector_score": 1.0
+      },
+      "other_faces": [
+        {
+          "similarity": 0.0354,
+          "longer_side_px": 45,
+          "detector_score": 0.7092
+        }
+      ],
+      "doubtful": false
+    },
+    {
+      "photo_id": "S04_P2",
+      "recognised_by_lvface": true,
+      "chosen_face": {
+        "similarity": 0.558,
+        "longer_side_px": 198,
+        "detector_score": 0.9999
+      },
+      "other_faces": [
+        {
+          "similarity": 0.0426,
+          "longer_side_px": 109,
+          "detector_score": 0.8039
+        }
+      ],
+      "doubtful": false
+    },
+    {
+      "photo_id": "S05_P3",
+      "recognised_by_lvface": true,
+      "chosen_face": {
+        "similarity": 0.6142,
+        "longer_side_px": 166,
+        "detector_score": 1.0
+      },
+      "other_faces": [
+        {
+          "similarity": -0.0025,
+          "longer_side_px": 41,
+          "detector_score": 0.8617
+        }
+      ],
+      "doubtful": false
+    },
+    {
+      "photo_id": "S06_P1",
+      "recognised_by_lvface": true,
+      "chosen_face": {
+        "similarity": 0.6174,
+        "longer_side_px": 214,
+        "detector_score": 0.9999
+      },
+      "other_faces": [
+        {
+          "similarity": 0.1179,
+          "longer_side_px": 130,
+          "detector_score": 0.9991
+        }
+      ],
+      "doubtful": false
+    },
+    {
+      "photo_id": "S11_P1",
+      "recognised_by_lvface": true,
+      "chosen_face": {
+        "similarity": 0.696,
+        "longer_side_px": 214,
+        "detector_score": 0.9999
+      },
+      "other_faces": [
+        {
+          "similarity": 0.0774,
+          "longer_side_px": 107,
+          "detector_score": 0.9548
+        }
+      ],
+      "doubtful": false
+    },
+    {
+      "photo_id": "S11_P3",
+      "recognised_by_lvface": true,
+      "chosen_face": {
+        "similarity": 0.6666,
+        "longer_side_px": 186,
+        "detector_score": 1.0
+      },
+      "other_faces": [
+        {
+          "similarity": -0.025,
+          "longer_side_px": 36,
+          "detector_score": 0.804
+        }
+      ],
+      "doubtful": false
+    },
+    {
+      "photo_id": "S13_P2",
+      "recognised_by_lvface": true,
+      "chosen_face": {
+        "similarity": 0.6496,
+        "longer_side_px": 146,
+        "detector_score": 1.0
+      },
+      "other_faces": [
+        {
+          "similarity": -0.0751,
+          "longer_side_px": 37,
+          "detector_score": 0.999
+        }
+      ],
+      "doubtful": false
+    },
+    {
+      "photo_id": "S14_P1",
+      "recognised_by_lvface": false,
+      "chosen_face": {
+        "similarity": 0.0304,
+        "longer_side_px": 61,
+        "detector_score": 0.9871
+      },
+      "other_faces": [
+        {
+          "similarity": 0.0337,
+          "longer_side_px": 34,
+          "detector_score": 0.7416
+        }
+      ],
+      "doubtful": false
+    },
+    {
+      "photo_id": "S15_P5",
+      "recognised_by_lvface": false,
+      "chosen_face": {
+        "similarity": -0.0692,
+        "longer_side_px": 91,
+        "detector_score": 0.8162
+      },
+      "other_faces": [
+        {
+          "similarity": 0.5855,
+          "longer_side_px": 94,
+          "detector_score": 0.9999
+        }
+      ],
+      "doubtful": true
+    },
+    {
+      "photo_id": "S16_P1",
+      "recognised_by_lvface": true,
+      "chosen_face": {
+        "similarity": 0.7073,
+        "longer_side_px": 101,
+        "detector_score": 1.0
+      },
+      "other_faces": [
+        {
+          "similarity": 0.0142,
+          "longer_side_px": 22,
+          "detector_score": 0.9812
+        }
+      ],
+      "doubtful": false
+    },
+    {
+      "photo_id": "S17_P3",
+      "recognised_by_lvface": true,
+      "chosen_face": {
+        "similarity": 0.6175,
+        "longer_side_px": 293,
+        "detector_score": 1.0
+      },
+      "other_faces": [
+        {
+          "similarity": 0.0605,
+          "longer_side_px": 38,
+          "detector_score": 0.8829
+        }
+      ],
+      "doubtful": false
+    },
+    {
+      "photo_id": "S19_P1",
+      "recognised_by_lvface": true,
+      "chosen_face": {
+        "similarity": 0.67,
+        "longer_side_px": 107,
+        "detector_score": 0.9695
+      },
+      "other_faces": [
+        {
+          "similarity": 0.0345,
+          "longer_side_px": 70,
+          "detector_score": 0.7876
+        }
+      ],
+      "doubtful": false
+    },
+    {
+      "photo_id": "S21_P4",
+      "recognised_by_lvface": true,
+      "chosen_face": {
+        "similarity": 0.5696,
+        "longer_side_px": 455,
+        "detector_score": 1.0
+      },
+      "other_faces": [
+        {
+          "similarity": 0.0162,
+          "longer_side_px": 95,
+          "detector_score": 0.9413
+        }
+      ],
+      "doubtful": false
+    },
+    {
+      "photo_id": "S22_P1",
+      "recognised_by_lvface": true,
+      "chosen_face": {
+        "similarity": 0.6762,
+        "longer_side_px": 198,
+        "detector_score": 1.0
+      },
+      "other_faces": [
+        {
+          "similarity": 0.1062,
+          "longer_side_px": 102,
+          "detector_score": 0.9998
+        },
+        {
+          "similarity": 0.0181,
+          "longer_side_px": 94,
+          "detector_score": 0.9831
+        }
+      ],
+      "doubtful": false
+    }
+  ]
+}

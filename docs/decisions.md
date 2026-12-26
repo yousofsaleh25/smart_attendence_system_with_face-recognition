@@ -116,3 +116,20 @@ Important choices, with the date and the reason. Newest last.
   - "Before shrinking" uses the main predictions: seed 42, in the mode chosen for each test fold.
   - For the five seeds, results are given for both modes and for the mode chosen with seed 42.
   - Peak training memory is measured in a one-epoch run with full batches, not during the full run.
+
+## Phase 5, 2026-12-26
+
+- **Both models were scored once,** from the public commit `a4946c8`. The results are in `results/comparison.json`, and
+  `tests/check_results.py` recalculates them without the scoring script.
+- **Photos with more than one detected face, checked after the scores were known.** Both models got S14_P1 and S15_P5 wrong,
+  and both photos have two detected faces. The user then looked at the chosen face in all 16 such photos and answered that
+  it is the right student in all of them. This was one answer for all 16, not a record for each photo. The first review of
+  the photos was also one overall answer. No label, photo, prediction or score was changed.
+- **The same photos, checked with numbers** (`scripts/check_chosen_faces.py`, `results/chosen_faces.json`). LVFace without
+  training compared every detected face with the student's other photos. The user fixed the rule for a doubtful photo
+  before the check ran.
+  - One photo is doubtful: **S15_P5**. The chosen face has a similarity of -0.07 to the student, and the other face 0.59. The
+    lowest value of the 111 correctly recognised photos is 0.44. This disagrees with the user's answer, and the data
+    collector is asked to look at the photo. Until then nothing changes.
+  - S14_P1 is not doubtful by the rule, but neither of its faces resembles the student: 0.03 for both.
+  - In the other 14 photos the chosen face is clearly the closest.
