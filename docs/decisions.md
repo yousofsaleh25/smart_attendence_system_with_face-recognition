@@ -107,7 +107,7 @@ Important choices, with the date and the reason. Newest last.
   conclusions are possible. `src/attendance/scoring.py` did not change.
 - **SciPy has its own environment.** Adding it to the main one would have changed the lock file, and model B must run with
   exactly the code and packages of model A.
-- **Details that the plan does not state,** chosen before any student score existed and waiting for the user's approval:
+- **Details that the plan does not state,** approved by the user on 2026-12-26, before any student score existed:
   - The accuracy of a bootstrap sample is all right photos of the drawn students divided by all their photos. Students
     with more photos count more, as in the primary metric.
   - Differences are model B minus model A. An interval that ends exactly at zero does not exclude zero.
