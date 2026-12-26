@@ -1,6 +1,7 @@
 """Recalculate results/comparison.json from per_photo.csv alone, and check the published files. Does not use compare.py.
 
-    python tests/check_results.py
+    python tests/check_results.py        the original result
+    python tests/check_results.py v2     the corrected result
 """
 
 import csv
@@ -25,8 +26,9 @@ def read(path):
         return list(csv.DictReader(stream))
 
 
-report = json.loads((ROOT / "results/comparison.json").read_text("utf-8"))
-photos, people = read(ROOT / "results/per_photo.csv"), read(ROOT / "results/per_student.csv")
+V = "_v2" if "v2" in sys.argv[1:] else ""
+report = json.loads((ROOT / f"results/comparison{V}.json").read_text("utf-8"))
+photos, people = read(ROOT / f"results/per_photo{V}.csv"), read(ROOT / f"results/per_student{V}.csv")
 ids = [r["student_id"] for r in people]
 draws = np.random.default_rng(42).integers(0, len(ids), (10_000, len(ids)))
 problems, checked = [], 0
@@ -117,11 +119,11 @@ if {(r["photo_id"], r["student_id"], r["fold"]) for r in photos} != splits or le
     problems.append("the photos differ from the splits")
 matched = 0
 for model in ("senet50", "lvface_b"):
-    for name, digest in json.loads((ROOT / f"results/predictions_{model}.json").read_text("utf-8"))["sha256"].items():
-        matched += hashlib.sha256((WORK / "runs/students" / model / name).read_bytes()).hexdigest() == digest
+    for name, digest in json.loads((ROOT / f"results/predictions{V}_{model}.json").read_text("utf-8"))["sha256"].items():
+        matched += hashlib.sha256((WORK / f"runs/students{V}" / model / name).read_bytes()).hexdigest() == digest
 if matched != 220:
     problems.append("a saved file differs from its SHA-256")
-for name in ("per_photo.csv", "per_student.csv"):
+for name in (f"per_photo{V}.csv", f"per_student{V}.csv"):
     rows = list(csv.reader(open(ROOT / "results" / name, newline="", encoding="utf-8")))
     strange = [v for row in rows[1:] for v in row if not re.fullmatch(r"S\d\d(_P\d+)?|\d+|yes|no|", v)]
     if strange:

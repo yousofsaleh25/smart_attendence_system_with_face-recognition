@@ -17,14 +17,14 @@ from attendance.dataset import open_photos
 from attendance.experiment import Experiment, check_predictions, read_scores
 from attendance.photos import ROOT, WORK, run_safely
 from attendance.splits import FOLDS
-from run_experiment import code_digest
+from run_experiment import code_digest, record_file
 
 
 def main():
     name, model = sys.argv[1:3]
     photos = open_photos(name)
     digest = code_digest(photos)
-    folder = WORK / "runs" / name / (model if name == "students" else f"{model}_{digest[:12]}")
+    folder = WORK / "runs" / name / (model if name != "practice" else f"{model}_{digest[:12]}")
     run = json.loads((folder / "run.json").read_text("utf-8"))
     if run["code_sha256"] != digest:
         raise ValueError("the code or settings changed since this run")
@@ -46,8 +46,8 @@ def main():
         raise ValueError(f"files are missing or unexpected: {found} instead of {expected}")
     report = {**run, "scores": "not calculated; hidden until phase 5", "people": len(photos.people), "photos_per_condition": counts, "files": found,
               "sha256": {f.relative_to(folder).as_posix(): hashlib.sha256(f.read_bytes()).hexdigest() for f in files}}
-    if name == "students":
-        target = ROOT / f"results/predictions_{model}.json"
+    if name != "practice":
+        target = ROOT / record_file(name, model)
         if target.exists() and json.loads(target.read_text("utf-8")) != report:
             raise ValueError("this run was recorded before with other files")
         target.write_text(json.dumps(report, indent=2) + "\n", "utf-8", newline="\n")

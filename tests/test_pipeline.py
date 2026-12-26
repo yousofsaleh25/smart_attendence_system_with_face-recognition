@@ -16,7 +16,7 @@ import numpy as np
 import torch
 import yaml
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / d) for d in ("src", "scripts")]
 from attendance import augment
 from attendance.backbones import BACKBONES, Backbone
 from attendance.dataset import PRACTICE, open_photos
@@ -26,6 +26,7 @@ from attendance.photos import ROOT
 from attendance.scoring import ScoresHidden, score
 from attendance.splits import assign_folds, inner_splits, outer_split
 from attendance.training import Trainer
+from run_experiment import code_digest
 
 CONFIG = yaml.safe_load((ROOT / "configs/experiment.yaml").read_text("utf-8"))
 CROPS = yaml.safe_load((ROOT / "configs/detection.yaml").read_text("utf-8"))["crops"]
@@ -360,6 +361,18 @@ class ScoringTest(unittest.TestCase):
         with self.assertRaises(ScoresHidden):
             score(students, {p: [0.0] * 25 for p in students.detected})
         self.assertFalse(open_photos("practice").scores_hidden)
+
+    def test_version_2_differs_only_in_one_wrongly_chosen_face(self):
+        first, second = open_photos("students"), open_photos("students_v2")
+        self.assertEqual((first.rows, first.label), (second.rows, second.label))
+        self.assertEqual(first.detected - second.detected, {"S15_P5"})
+        self.assertFalse(second.detected - first.detected)
+        self.assertTrue(second.scores_hidden)
+        self.assertNotEqual(code_digest(first), code_digest(second))
+        for t in range(1, 6):  # The photo is still tested, so that it counts as an error, and no student loses all training photos.
+            self.assertEqual(outer_split(first.rows, t), outer_split(second.rows, t))
+            for _, train, _ in inner_splits(second.rows, t, second.detected):
+                self.assertEqual({second.label[p] for p in train if p in second.detected}, set(range(25)))
 
 
 class ShrinkTest(unittest.TestCase):

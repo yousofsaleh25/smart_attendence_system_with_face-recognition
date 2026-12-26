@@ -32,24 +32,37 @@ def git(*args):
     return done.stdout.strip()
 
 
+def record_file(photos, model):
+    """Where the SHA-256 record of a student run is, for each version of the photo status."""
+    return f"results/predictions{photos.removeprefix('students')}_{model}.json"
+
+
 def code_digest(photos):
-    """SHA-256 of everything that can change a prediction: code, settings, packages and splits."""
+    """SHA-256 of everything that can change a prediction: code, settings, packages, splits and usable faces."""
     digest = hashlib.sha256()
     for item in CODE:
         path = ROOT / item
         for file in sorted(path.glob("*.py")) if path.is_dir() else [path]:
             digest.update(file.name.encode() + b"\0" + file.read_bytes().replace(b"\r\n", b"\n") + b"\0")
-    digest.update(json.dumps(photos.rows, sort_keys=True).encode())
+    digest.update(json.dumps([photos.rows, sorted(photos.detected)], sort_keys=True).encode())
     return digest.hexdigest()
 
 
 def published_commit():
+    """The public commit whose code runs. HEAD may be ahead of it only by the SHA-256 records of version 2."""
     if git("status", "--porcelain"):
         raise ValueError("there are uncommitted changes, and a student run needs a clean commit")
     commit = git("rev-parse", "HEAD")
-    if git("ls-remote", "origin", "refs/heads/main").split()[:1] != [commit]:
-        raise ValueError("this commit is not on the public repository yet")
-    return commit
+    public = git("ls-remote", "origin", "refs/heads/main").split()[:1]
+    if public == [commit]:
+        return commit
+    records = {record_file("students_v2", model) for model in ("senet50", "lvface_b")}
+    if public:
+        git("merge-base", "--is-ancestor", public[0], commit)
+        changed = set(git("diff", "--name-only", public[0], commit).splitlines())
+        if changed and changed <= records:
+            return public[0]
+    raise ValueError("this commit is not on the public repository yet")
 
 
 def prepare(name, model):
@@ -83,33 +96,34 @@ def smoke(trainer):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("photos", choices=["practice", "students"])
+    parser.add_argument("photos", choices=["practice", "students", "students_v2"])
     parser.add_argument("model", choices=["senet50", "lvface_b"])
     parser.add_argument("--smoke", action="store_true")
     args = parser.parse_args()
     from attendance.experiment import Experiment, write_whole
 
-    if args.photos == "students" and not args.smoke:
+    students = args.photos != "practice"
+    if students and not args.smoke:
         commit = published_commit()
     trainer, crops = prepare(args.photos, args.model)
     if args.smoke:
         smoke(trainer)
         return 0
     digest = code_digest(trainer.photos)
-    if args.photos == "students" and args.model == "lvface_b":
-        # Phase 4: only after model A is finished, and with exactly the code and settings that A used.
-        first = WORK / "runs/students/senet50/run.json"
-        if not (ROOT / "results/predictions_senet50.json").exists() or json.loads(first.read_text("utf-8"))["code_sha256"] != digest:
+    if students and args.model == "lvface_b":
+        # Only after model A is finished, and with exactly the code and settings that A used.
+        first = WORK / "runs" / args.photos / "senet50/run.json"
+        if not (ROOT / record_file(args.photos, "senet50")).exists() or json.loads(first.read_text("utf-8"))["code_sha256"] != digest:
             raise ValueError("model B needs a finished run of model A with the same code and settings")
     # Practice runs of changed code get a new folder. A student run has one folder and refuses changed code.
-    folder = WORK / "runs" / args.photos / (args.model if args.photos == "students" else f"{args.model}_{digest[:12]}")
+    folder = WORK / "runs" / args.photos / (args.model if students else f"{args.model}_{digest[:12]}")
     record = folder / "run.json"
-    if args.photos == "students" and record.exists():
+    if students and record.exists():
         if json.loads(record.read_text("utf-8"))["code_sha256"] != digest:
             raise ValueError("the code or settings changed since this run started, so it cannot continue")
     elif not record.exists():
         write_whole(record, json.dumps({"photos": args.photos, "model": args.model, "code_sha256": digest,
-                                        "commit": commit if args.photos == "students" else git("rev-parse", "HEAD")}).encode())
+                                        "commit": commit if students else git("rev-parse", "HEAD")}).encode())
     started = time.time()
     counts = Experiment(trainer, folder, crops, log=lambda line: print(f"{time.strftime('%H:%M:%S')} {line}", flush=True)).run()
     print(f"finished in {(time.time() - started) / 60:.1f} minutes: {counts}")

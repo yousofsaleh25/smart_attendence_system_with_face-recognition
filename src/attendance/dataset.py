@@ -13,6 +13,7 @@ import numpy as np
 from attendance.photos import PRIVATE, ROOT, WORK, load_photo_map, read_csv, read_rgb
 
 PRACTICE = WORK / "practice"
+STUDENTS = {"students": "v1", "students_v2": "v2"}  # Version 2 differs in one status: a wrongly chosen face in S15_P5.
 
 
 class Photos:
@@ -47,14 +48,14 @@ class Photos:
 
 
 def open_photos(name):
-    if name == "students":
+    if name in STUDENTS:
         where = {}
 
         def read(photo):
             where.update(where or {r["photo_id"]: r for r in load_photo_map()})
             return read_rgb(where[photo])
 
-        return Photos(name, ROOT / "splits/photos_v1.csv", ROOT / "splits/photo_status_v1.csv",
+        return Photos(name, ROOT / "splits/photos_v1.csv", ROOT / f"splits/photo_status_{STUDENTS[name]}.csv",
                       PRIVATE / "detections.csv", WORK / "crops/v1", read)
     if name == "practice":
         def read(photo):
@@ -62,4 +63,4 @@ def open_photos(name):
 
         return Photos(name, PRACTICE / "photos.csv", PRACTICE / "status.csv", PRACTICE / "detections.csv",
                       PRACTICE / "crops", read)
-    raise ValueError("the photos must be 'students' or 'practice'")
+    raise ValueError("the photos must be 'students', 'students_v2' or 'practice'")

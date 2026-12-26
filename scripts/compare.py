@@ -2,6 +2,7 @@
 
     python scripts/compare.py practice                      public practice photos, into results/practice/
     python scripts/compare.py students --score-students     phase 5 only, into results/
+    python scripts/compare.py students_v2 --score-students  the corrected run, into files with _v2 in their names
 
 On student photos it refuses to run unless --score-students is given, everything is committed and on the public
 repository, both SHA-256 records are committed, both models ran with exactly this code, and every saved file
@@ -27,9 +28,11 @@ from attendance.photos import ROOT, WORK, run_safely
 from attendance.scoring import score, top_people
 from attendance.splits import FOLDS, outer_split
 from paired_stats import binomial_interval, bootstrap_interval, conclusion, draw_people, mcnemar
-from run_experiment import code_digest, published_commit
+from run_experiment import code_digest, published_commit, record_file
 
 MODELS = {"A": "senet50", "B": "lvface_b"}
+DATA = {"students": "student photos",
+        "students_v2": "student photos, corrected: a wrong face was chosen in S15_P5, so it is not used for training and is an error for both models"}
 HASHED = ("choices", "predictions", "models", "selection")
 
 
@@ -45,8 +48,8 @@ class Released:
         self.label, self.detected, self.faces = photos.label, photos.detected, photos.faces
 
 
-def committed_record(model):
-    done = subprocess.run(["git", "-C", str(ROOT), "show", f"HEAD:results/predictions_{model}.json"], capture_output=True, text=True, encoding="utf-8")
+def committed_record(name, model):
+    done = subprocess.run(["git", "-C", str(ROOT), "show", f"HEAD:{record_file(name, model)}"], capture_output=True, text=True, encoding="utf-8")
     if done.returncode:
         raise ValueError(f"the SHA-256 record of {model} is not committed")
     return json.loads(done.stdout)
@@ -59,12 +62,12 @@ def release(photos, allowed):
     published_commit()
     digest, records = code_digest(photos), {}
     for model in MODELS.values():
-        record = records[model] = committed_record(model)
+        record = records[model] = committed_record(photos.name, model)
         if record["photos"] != photos.name or record["model"] != model:
             raise ValueError(f"the record of {model} belongs to another run")
         if record["code_sha256"] != digest:
             raise ValueError(f"{model} ran with other code, settings or splits than these")
-        folder = WORK / "runs/students" / model
+        folder = WORK / "runs" / photos.name / model
         found = {f.relative_to(folder).as_posix(): f for part in HASHED for f in (folder / part).rglob("*") if f.is_file()}
         if found.keys() != record["sha256"].keys():
             raise ValueError(f"files of {model} are missing or were added since they were recorded")
@@ -191,26 +194,26 @@ def tables(photos, runs):
     return {"per_photo.csv": by_photo, "per_student.csv": by_person}
 
 
-def write_results(folder, report, extra):
-    write_whole(folder / "comparison.json", (json.dumps(report, indent=2) + "\n").encode())
+def write_results(folder, report, extra, version=""):
+    write_whole(folder / f"comparison{version}.json", (json.dumps(report, indent=2) + "\n").encode())
     for name, rows in extra.items():
         text = io.StringIO()
         csv.writer(text, lineterminator="\n").writerows(rows)
-        write_whole(folder / name, text.getvalue().encode())
+        write_whole(folder / name.replace(".csv", f"{version}.csv"), text.getvalue().encode())
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("photos", choices=["practice", "students"])
+    parser.add_argument("photos", choices=["practice", "students", "students_v2"])
     parser.add_argument("--score-students", action="store_true")
     parser.add_argument("--output", type=Path, help="another folder for the files, to compare two runs")
     args = parser.parse_args()
     photos = open_photos(args.photos)
     config = yaml.safe_load((ROOT / "configs/experiment.yaml").read_text("utf-8"))
-    if args.photos == "students":
+    if args.photos != "practice":
         photos, records = release(photos, args.score_students)
-        folders = {m: WORK / "runs/students" / name for m, name in MODELS.items()}
-        about = {"data": "student photos", "code_sha256": records["senet50"]["code_sha256"], "training_commits": {m: records[n]["commit"] for m, n in MODELS.items()}}
+        folders = {m: WORK / "runs" / photos.name / name for m, name in MODELS.items()}
+        about = {"data": DATA[photos.name], "code_sha256": records["senet50"]["code_sha256"], "training_commits": {m: records[n]["commit"] for m, n in MODELS.items()}}
         costs = {m: {kind: json.loads((ROOT / f"results/{kind}_{n}.json").read_text("utf-8")) for kind in ("speed", "training_memory")} for m, n in MODELS.items()}
     else:
         digest = code_digest(photos)
@@ -218,8 +221,8 @@ def main():
         about, costs = {"data": "PRACTICE: public FEI photos. Not a result of this study.", "code_sha256": digest}, None
     runs = {m: Run(folder, photos, config) for m, folder in folders.items()}
     report = {**about, "models": MODELS, **compare(photos, runs, config), **({"speed_and_memory": costs} if costs else {})}
-    output = args.output or ROOT / ("results" if args.photos == "students" else "results/practice")
-    write_results(output, report, tables(photos, runs))
+    output = args.output or ROOT / ("results/practice" if args.photos == "practice" else "results")
+    write_results(output, report, tables(photos, runs), args.photos.removeprefix("students") if args.photos != "practice" else "")
     print(json.dumps({"data": report["data"], "main_comparison": report["main_comparison"]}, indent=1))
     return 0
 

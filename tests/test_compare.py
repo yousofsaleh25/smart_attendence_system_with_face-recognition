@@ -242,6 +242,21 @@ class ProtectionTest(unittest.TestCase):
         self.publish(push=False)
         self.assertRefused("not on the public repository")
 
+    def test_only_the_records_of_version_2_may_be_ahead_of_the_public_code(self):
+        public = run_experiment.published_commit()
+        for model in compare.MODELS.values():
+            (self.root / f"results/predictions_v2_{model}.json").write_text("{}")
+            self.publish(push=False)
+            self.assertEqual(run_experiment.published_commit(), public)
+        (self.root / "code.py").write_text("changed")
+        self.publish(push=False)
+        self.assertRefused("not on the public repository")
+
+    def test_record_of_version_1_that_is_not_public(self):
+        self.write_record("senet50", note="changed")
+        self.publish(push=False)
+        self.assertRefused("not on the public repository")
+
     def test_record_that_is_not_committed(self):
         for model in compare.MODELS.values():
             with self.subTest(model):
