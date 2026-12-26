@@ -1,0 +1,24 @@
+# Decision log
+
+Important choices, with the date and the reason. Newest last.
+
+## 2026-12-26, phase 1
+
+- **Keras reference.** Windows Smart App Control blocks TensorFlow, so the user chose to run the old model in Ubuntu under
+  WSL2. The security setting was not changed. `configs/keras_ref.lock.txt` is now the Linux lock file.
+
+## 2026-12-26, phase 2, before any face recognition model ran on the photos
+
+- **IDs.** Student and photo numbers were drawn from the operating system's random source, so no seed exists that could
+  rebuild the order. The mapping is private and must not change.
+- **Face detector.** MTCNN from facenet-pytorch 2.6.0, with the library's default thresholds, on the CPU. The settings in
+  `configs/detection.yaml` were committed before the first run on student photos, and it ran once. The package asks for
+  older versions of torch, numpy and Pillow. We kept ours and tested the detector on a public portrait.
+- **Which face.** If a photo has several faces, the largest box is used. A wrong choice counts as a detection failure and
+  is not corrected by hand.
+- **Crops.** Both come from the same detection: a square 1.3 times the face box for VGGFace2, and LVFace's own five-point
+  alignment for LVFace.
+- **Finding duplicates.** Two perceptual hashes and general ImageNet features of the whole photo. No face model was used,
+  because its similarities would hint at the test results. The user judges the 100 most alike pairs out of 6,328, and
+  every pair within one student.
+- **Who looks at photos.** Only the user. The coding assistant is an online service, so it sees counts and IDs only.

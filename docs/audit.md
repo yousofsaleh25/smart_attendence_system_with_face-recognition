@@ -1,18 +1,18 @@
 # Phase 1 audit
 
-Checked on 2026-12-26. **Phase 1 is not complete: the old Keras model has not been run**, because Windows blocks
-TensorFlow. Every other check passed. The scripts below can be run again, and `docs/setup.md` says how.
+Checked on 2026-12-26. **Every check passes.** The scripts below can be run again, and `docs/setup.md` says how.
 
-## Failed: the Keras reference model does not run
+## Keras reference model: blocked on Windows, passed in Ubuntu
 
-- `import tensorflow` stops with "An Application Control policy has blocked this file". Windows Smart App Control is on,
-  and the Windows Code Integrity log names it as the reason (events 3033 and 3077).
-- TensorFlow's Windows files are not digitally signed. All 60 of its binary files match the hashes published in the
-  package, so the download is intact. A newer TensorFlow already on this machine is blocked too.
-- We did not change or work around the security setting.
-- Not checked as a result: loading SENet50 into the old `models.py`, running it, and comparing its embeddings with
-  those of `Final_Model/model.h5`. The PyTorch port in phase 3 needs a reference to be compared with, so it is blocked
-  until there is another way to run this model.
+- On Windows, `import tensorflow` stops with "An Application Control policy has blocked this file". Windows Smart App
+  Control is on, and the Code Integrity log names it as the reason (events 3033 and 3077). TensorFlow's Windows files are
+  not digitally signed. We did not change the security setting.
+- With the user's agreement, the reference runs in Ubuntu under WSL2 on the same computer, on the CPU, with the same
+  versions of TensorFlow, Keras, numpy and h5py. `results/env.json` holds the Ubuntu result.
+- SENet50 loads into the old `models.py` with no missing or unexpected weights, and all 329 loaded tensors equal the file.
+- On random input, `Final_Model/model.h5` and the original weights give identical embeddings (largest difference 0.0).
+- For phase 3: the PyTorch port runs on Windows and the reference in Ubuntu, so save the inputs once and give the same
+  array to both. Small numerical differences between the two systems are expected; the agreed limit covers them.
 
 ## Inputs: passed
 

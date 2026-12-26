@@ -122,6 +122,18 @@ Code, [`LICENSE.md`](https://github.com/timesler/facenet-pytorch/blob/787da06156
 The rest is the MIT text given at the end of this file. The project states no separate licence for the detector weights,
 which it says were ported from David Sandberg's facenet project.
 
+## torchvision ResNet-50
+
+Used only to look for duplicate photos, never to recognise faces. The code is under the BSD 3-Clause licence. The weights
+(`IMAGENET1K_V2`, file `resnet50-11ad3fa6.pth`) were trained on ImageNet. The package's own notice says:
+
+> The pre-trained models provided in this library may have their own licenses or terms and conditions derived from the
+> dataset used for training. It is your responsibility to determine whether you have permission to use the models for your
+> use case.
+
+We found no separate licence for these weights, could not retrieve ImageNet's terms on 2026-12-26, and do not
+redistribute the weights.
+
 ## MIT text shared by LVFace, AdaFace, keras-vggface and facenet-pytorch
 
 The wording after the copyright line is identical in all four files.

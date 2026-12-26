@@ -33,25 +33,33 @@ $env:TEMP = "$w\tmp"; $env:TMP = "$w\tmp"
 ## 3. Environments
 
 `main` does all training. `keras_ref` only runs the old Keras model, on the CPU, as a reference for the PyTorch port.
-The lock files hold exact versions and hashes. `--no-bin --no-registry` keeps the extra Python out of the system.
+The lock files hold exact versions and hashes, `main` for Windows and `keras_ref` for Linux.
 
 ```powershell
 uv venv --python 3.11 "$w\envs\main"
 uv pip sync configs/main.lock.txt --python "$w\envs\main\Scripts\python.exe" --torch-backend cu124 --require-hashes --link-mode copy
 
-uv python install 3.10.20 --install-dir "$w\python" --no-bin --no-registry
-uv venv --python "$w\python\cpython-3.10.20-windows-x86_64-none\python.exe" "$w\envs\keras_ref"
-uv pip sync configs/keras_ref.lock.txt --python "$w\envs\keras_ref\Scripts\python.exe" --require-hashes --link-mode copy
 ```
 
-On a machine with Windows Smart App Control switched on, `keras_ref` installs but TensorFlow does not start, because its
-files are not signed. See `docs/audit.md`.
+`keras_ref` runs in Ubuntu under WSL2, because Windows Smart App Control can block TensorFlow (see `docs/audit.md`). Open
+Ubuntu in the root of the repository and put the Linux version of uv on the path. Copying files to `D:` takes some minutes.
 
-To change a package, edit the matching `.in` file, run the command below, then sync again.
+```bash
+export ATTENDANCE_WORK=/mnt/d/attendance_work UV_LINK_MODE=copy
+export UV_CACHE_DIR=$ATTENDANCE_WORK/cache/uv-linux UV_PYTHON_INSTALL_DIR=$ATTENDANCE_WORK/python-linux
+uv python install 3.10.20 --no-bin
+uv venv --python 3.10.20 --managed-python $ATTENDANCE_WORK/envs/keras_ref_linux
+uv pip sync configs/keras_ref.lock.txt --python $ATTENDANCE_WORK/envs/keras_ref_linux/bin/python --require-hashes
+```
+
+To change a package, edit the matching `.in` file, run the matching command below, then sync again.
 
 ```powershell
-uv pip compile configs/main.in --python "$w\envs\main\Scripts\python.exe" --torch-backend cu124 --generate-hashes --no-annotate --no-header -o configs/main.lock.txt
-uv pip compile configs/keras_ref.in --python "$w\envs\keras_ref\Scripts\python.exe" --generate-hashes --no-annotate --no-header -o configs/keras_ref.lock.txt
+uv pip compile configs/main.in --override configs/main.overrides.txt --python "$w\envs\main\Scripts\python.exe" --torch-backend cu124 --generate-hashes --no-annotate --no-header -o configs/main.lock.txt
+```
+
+```bash
+uv pip compile configs/keras_ref.in --python $ATTENDANCE_WORK/envs/keras_ref_linux/bin/python --generate-hashes --no-annotate --no-header -o configs/keras_ref.lock.txt
 ```
 
 ## 4. Pretrained models
@@ -73,5 +81,22 @@ needs the old system's files.
 ```powershell
 & "$w\envs\main\Scripts\python.exe" scripts/audit_inputs.py
 & "$w\envs\main\Scripts\python.exe" scripts/check_env.py main
-& "$w\envs\keras_ref\Scripts\python.exe" scripts/check_env.py keras_ref
+```
+
+```bash
+$ATTENDANCE_WORK/envs/keras_ref_linux/bin/python -B scripts/check_env.py keras_ref
+```
+
+## 6. Photos: IDs, faces and the review page
+
+These need the private photos. Run them once, in this order. They print counts only and write to `private/` and `$w`.
+`tests/test_faces.py` and `tests/test_duplicates.py` need `astronaut.png` from scikit-image in `$w\testdata\`.
+
+```powershell
+$py = "$w\envs\main\Scripts\python.exe"
+& $py tests/test_faces.py; & $py tests/test_duplicates.py
+& $py scripts/assign_ids.py
+& $py scripts/detect_faces.py
+& $py scripts/find_duplicates.py
+& $py scripts/build_review.py
 ```
