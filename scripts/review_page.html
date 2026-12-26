@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src file: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Photo review</title>
+<style>
+:root { --ink:#1c2430; --muted:#5b6675; --line:#d5dbe3; --page:#f4f6f8; --card:#fff; --go:#12664f; --mark:#b3261e; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--page); color:var(--ink); font:16px/1.5 "Segoe UI",system-ui,sans-serif; }
+header { position:sticky; top:0; z-index:2; background:var(--card); border-bottom:1px solid var(--line); padding:10px 20px;
+  display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; }
+header nav { display:flex; gap:12px; }
+#progress { flex:1 1 280px; font-variant-numeric:tabular-nums; }
+main { max-width:1240px; margin:0 auto; padding:8px 20px 80px; }
+h1 { font-size:26px; margin:20px 0 8px; } h2 { font-size:21px; margin:36px 0 8px; } h3 { font-size:17px; margin:0 0 8px; }
+p, li { max-width:75ch; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; margin:16px 0; scroll-margin-top:90px; }
+.card.done { border-color:var(--go); } .card.missing { border-color:var(--mark); border-width:2px; }
+.pair, .photos { display:flex; flex-wrap:wrap; gap:16px; }
+.pair figure { flex:1 1 320px; } .photos figure { flex:0 1 270px; }
+figure { margin:0; } figcaption { margin-top:4px; font-weight:600; }
+.pair img { width:100%; height:420px; object-fit:contain; background:#e6eaee; } .photos img { width:100%; height:300px; object-fit:contain; background:#e6eaee; }
+.note { color:var(--muted); font-size:14px; font-weight:400; }
+fieldset { border:0; padding:0; margin:14px 0 0; } legend { padding:0; font-weight:600; }
+label { display:inline-flex; gap:7px; align-items:center; margin:4px 18px 4px 0; cursor:pointer; min-height:28px; }
+figure label { display:flex; } input { width:18px; height:18px; accent-color:var(--go); }
+button { font:inherit; padding:8px 16px; border-radius:6px; border:1px solid var(--go); background:var(--card); color:var(--go); cursor:pointer; }
+button.primary { background:var(--go); color:#fff; } :focus-visible { outline:3px solid #6aa7ff; outline-offset:2px; }
+a { color:var(--go); }
+</style>
+</head>
+<body>
+<header>
+  <nav><a href="#part1">Part 1: pairs</a><a href="#part2">Part 2: students</a></nav>
+  <span id="progress" role="status"></span>
+  <button id="next">Go to next unanswered</button>
+  <button id="load">Load saved answers</button>
+  <button id="save" class="primary">Save answers</button>
+  <input id="file" type="file" accept=".csv" hidden>
+</header>
+<main>
+  <h1>Photo review</h1>
+  <p>Your answers decide which photos must stay together in the splits, and which photos count. Everything stays on this
+  computer. The page remembers your answers if you close it, but only <strong>Save answers</strong> creates the file
+  that is used. Save it as <code>answers.csv</code> in <code>private\review\</code>.</p>
+
+  <h2 id="part1">Part 1: do these two photos show the same shot?</h2>
+  <p>Answer <strong>Yes</strong> if they are the same picture, an edited or resized copy, or burst frames with almost the
+  same pose and expression. The same clothes, the same room or the same person alone is <strong>No</strong>. The most
+  alike pairs come first, and most later ones will not look alike at all. Some pairs show two different students: a Yes
+  there would reveal a photo in the wrong folder.</p>
+  <p class="note">Keyboard: press Y or N to answer the first unanswered pair.</p>
+  <div id="pairs"></div>
+
+  <h2 id="part2">Part 2: check each student's photos</h2>
+  <p>The thick green box is the face the system chose. Thin orange boxes are other faces it found. Tick a box only when
+  something is wrong. Click a photo to see it larger.</p>
+  <ul>
+    <li><strong>Wrong face:</strong> the green box is on another person, or is not on a face.</li>
+    <li><strong>Wrong student:</strong> the photo belongs to someone other than the rest of the group.</li>
+    <li><strong>Same shot:</strong> tick every pair in the group that is the same shot, using the rule in part 1.</li>
+    <li><strong>Occasions:</strong> judge by clothes, hair, place and light.</li>
+  </ul>
+  <div id="students"></div>
+</main>
+<script>
+const DATA = /*DATA*/null;
+const KEY = "photo-review-" + DATA.page_id;
+let answers = {};
+try { answers = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+
+const el = (tag, props = {}, ...children) => { const n = Object.assign(document.createElement(tag), props); n.append(...children); return n; };
+const image = (kind, id) => {
+  const src = `${DATA.images}/${kind}/${id}.jpg`;
+  return el("a", { href: src, target: "_blank", title: "Open larger in a new tab" }, el("img", { src, alt: `Photo ${id}`, loading: "lazy" }));
+};
+const cards = [];   // {node, keys} for everything that needs an explicit answer
+
+function store(key, value) {
+  answers[key] = value;
+  try { localStorage.setItem(KEY, JSON.stringify(answers)); } catch (e) {}
+  refresh();
+}
+function radio(key, value, text) {
+  const input = el("input", { type: "radio", name: key, value, checked: answers[key] === value });
+  input.addEventListener("change", () => store(key, value));
+  return el("label", {}, input, text);
+}
+function tick(key, text) {
+  const input = el("input", { type: "checkbox", name: key, checked: answers[key] === "yes" });
+  input.addEventListener("change", () => store(key, input.checked ? "yes" : "no"));
+  return el("label", {}, input, text);
+}
+function draw() {
+  cards.length = 0;
+  const pairs = document.getElementById("pairs"), students = document.getElementById("students");
+  pairs.replaceChildren(); students.replaceChildren();
+  DATA.pairs.forEach(([a, b], n) => {
+    const key = `pair,${a}|${b},duplicate`;
+    const node = el("section", { className: "card" }, el("h3", { textContent: `Pair ${n + 1} of ${DATA.pairs.length}` }),
+      el("div", { className: "pair" }, ...[a, b].map(id => el("figure", {}, image("plain", id), el("figcaption", { textContent: id })))),
+      el("fieldset", {}, el("legend", { textContent: "Same shot?" }), radio(key, "yes", "Yes"), radio(key, "no", "No")));
+    pairs.append(node); cards.push({ node, keys: [key], pair: true });
+  });
+  DATA.students.forEach(s => {
+    const photos = s.photos.map(p => el("figure", {}, image("boxed", p.id),
+      el("figcaption", {}, p.id, el("span", { className: "note", textContent: p.faces === 0 ? "  no face found" : p.faces > 1 ? `  ${p.faces} faces found` : "" })),
+      ...(p.faces ? [tick(`photo,${p.id},wrong_face`, "Wrong face")] : []), tick(`photo,${p.id},wrong_student`, "Wrong student")));
+    const same = el("fieldset", {}, el("legend", { textContent: "Same shot? Tick every pair that is." }));
+    s.photos.forEach((p, i) => s.photos.slice(i + 1).forEach(q =>
+      same.append(tick(`within,${p.id}|${q.id},duplicate`, `${p.id.slice(4)} and ${q.id.slice(4)}`))));
+    const occasion = `student,${s.id},occasions`, checked = `student,${s.id},checked`;
+    const node = el("section", { className: "card" }, el("h3", { textContent: `Student ${s.id}` }), el("div", { className: "photos" }, ...photos), same,
+      el("fieldset", {}, el("legend", { textContent: "These photos seem to come from" }), radio(occasion, "one", "one occasion"),
+        radio(occasion, "several", "several occasions"), radio(occasion, "unclear", "cannot tell")),
+      el("fieldset", {}, tick(checked, `I have checked every photo of ${s.id}`)));
+    students.append(node); cards.push({ node, keys: [occasion, checked] });
+  });
+  refresh();
+}
+const answered = card => card.keys.every(k => answers[k] && !(k.endsWith(",checked") && answers[k] !== "yes"));
+function refresh() {
+  cards.forEach(c => { const ok = answered(c); c.node.classList.toggle("done", ok); if (ok) c.node.classList.remove("missing"); });
+  const count = part => { const all = cards.filter(c => !!c.pair === part); return `${all.filter(answered).length} of ${all.length}`; };
+  document.getElementById("progress").textContent = `Pairs answered: ${count(true)}. Students checked: ${count(false)}.`;
+}
+function goNext() {
+  const card = cards.find(c => !answered(c));
+  if (card) { card.node.classList.add("missing"); card.node.scrollIntoView({ block: "start" }); }
+  return !!card;
+}
+function csv() {
+  const rows = [["type", "item", "question", "answer"], ["page", DATA.page_id, "page_id", DATA.page_id]];
+  const add = key => rows.push([...key.split(","), answers[key] || "no"]);
+  DATA.pairs.forEach(([a, b]) => add(`pair,${a}|${b},duplicate`));
+  DATA.students.forEach(s => {
+    s.photos.forEach(p => { if (p.faces) add(`photo,${p.id},wrong_face`); add(`photo,${p.id},wrong_student`); });
+    s.photos.forEach((p, i) => s.photos.slice(i + 1).forEach(q => add(`within,${p.id}|${q.id},duplicate`)));
+    add(`student,${s.id},occasions`); add(`student,${s.id},checked`);
+  });
+  // Unanswered questions are saved as "unanswered", never as "no".
+  const open = new Set(cards.flatMap(c => c.keys.filter(k => !answers[k])));
+  return rows.map(r => (open.has(r.slice(0, 3).join(",")) ? [...r.slice(0, 3), "unanswered"] : r).join(",")).join("\r\n") + "\r\n";
+}
+document.getElementById("next").addEventListener("click", goNext);
+document.getElementById("save").addEventListener("click", () => {
+  const open = cards.filter(c => !answered(c)).length;
+  if (open && !confirm(`${open} items are still unanswered. Save an unfinished copy?`)) { goNext(); return; }
+  const link = el("a", { href: URL.createObjectURL(new Blob([csv()], { type: "text/csv" })), download: "answers.csv" });
+  link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+});
+document.getElementById("load").addEventListener("click", () => document.getElementById("file").click());
+document.getElementById("file").addEventListener("change", async event => {
+  const file = event.target.files[0]; if (!file) return;
+  const rows = (await file.text()).trim().split(/\r?\n/).slice(1).map(l => l.split(","));
+  if (!rows.some(r => r[0] === "page" && r[3] === DATA.page_id)) { alert("These answers belong to a different version of the page."); return; }
+  answers = Object.fromEntries(rows.filter(r => r[0] !== "page" && r[3] !== "unanswered").map(r => [r.slice(0, 3).join(","), r[3]]));
+  try { localStorage.setItem(KEY, JSON.stringify(answers)); } catch (e) {}
+  draw(); event.target.value = "";
+});
+document.addEventListener("keydown", event => {
+  const value = { y: "yes", n: "no" }[event.key.toLowerCase()];
+  if (!value || event.ctrlKey || event.metaKey || event.altKey) return;
+  const card = cards.find(c => c.pair && !answered(c)); if (!card) return;
+  card.node.querySelector(`input[value=${value}]`).checked = true; store(card.keys[0], value);
+  const next = cards.find(c => c.pair && !answered(c)); if (next) next.node.scrollIntoView({ block: "start" });
+});
+draw();
+</script>
+</body>
+</html>
