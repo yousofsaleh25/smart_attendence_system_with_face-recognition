@@ -1,0 +1,217 @@
+{
+  "photos": "public practice photos (FEI), not results of the study",
+  "senet50": {
+    "starting loss": {
+      "mean-embedding head": 1.886107456331461e-05,
+      "random heads, mean of 5": 3.4482840411987765
+    },
+    "frozen, lower rate": {
+      "runs": 20,
+      "loss rose from first to last epoch, trained": 0,
+      "the same without any training": 10,
+      "trained loss below untrained loss in the last epoch": 20,
+      "trained / untrained in the last epoch, median": 0.12884921737063226,
+      "untrained loss over 40 epochs, lowest and highest": [
+        2.3067670139478748e-05,
+        4.6640789919506244e-05
+      ]
+    },
+    "first step": {
+      "correct labels": {
+        "head": {
+          "median gradient": 2.8128646079039754e-08,
+          "largest gradient": 0.00014644404291175306,
+          "median first step / learning rate": 0.7377300001875167,
+          "weights moved by over half the learning rate": 0.639609375,
+          "error of 32-bit gradient / its size": 0.00014455833699673537
+        },
+        "backbone": {
+          "median gradient": 6.953357001293625e-07,
+          "largest gradient": 0.0004926178953610361,
+          "median first step / learning rate": 0.9858223538122827,
+          "weights moved by over half the learning rate": 0.9052304861514622,
+          "error of 32-bit gradient / its size": 0.0003446728589204881
+        }
+      },
+      "shuffled labels": {
+        "head": {
+          "median gradient": 0.004569603130221367,
+          "largest gradient": 0.25818386673927307,
+          "median first step / learning rate": 0.9999978116309379,
+          "weights moved by over half the learning rate": 0.9999609375,
+          "error of 32-bit gradient / its size": 2.709321933403023e-06
+        },
+        "backbone": {
+          "median gradient": 0.004075221251696348,
+          "largest gradient": 1.1447079181671143,
+          "median first step / learning rate": 0.9999975461515231,
+          "weights moved by over half the learning rate": 0.9767131512686421,
+          "error of 32-bit gradient / its size": 0.0009381642081408201
+        }
+      }
+    },
+    "loss after 0 to 6 steps, higher fine-tuning rate": {
+      "AdamW, as planned": [
+        1.8861075161853955e-05,
+        3.9124137240445864,
+        3.059509759098566,
+        3.2522826447492665,
+        2.97073905463971,
+        2.4846902617443494,
+        2.062665843886733
+      ],
+      "AdamW, head only": [
+        1.8861075161853955e-05,
+        1.3905173798037304e-05,
+        1.1251610152517725e-05,
+        9.29110451166547e-06,
+        7.870866217069909e-06,
+        6.78268729530642e-06,
+        5.8278330865238495e-06
+      ],
+      "AdamW, backbone only": [
+        1.8861075161853955e-05,
+        3.8777606894910206,
+        2.696571080449217,
+        2.757610670369867,
+        2.5514461235357606,
+        1.9553961234796504,
+        1.6534362877359707
+      ],
+      "control: AdamW with epsilon 0.01": [
+        1.8861075161853955e-05,
+        1.8510835267721105e-05,
+        1.834086945769669e-05,
+        1.8228805093146185e-05,
+        1.8135957339129115e-05,
+        1.8064098675024825e-05,
+        1.7998195142197258e-05
+      ],
+      "control: SGD": [
+        1.8861075161853955e-05,
+        1.8857301785589244e-05,
+        1.8856777816970836e-05,
+        1.8856493246539096e-05,
+        1.8855891487620912e-05,
+        1.885580245427463e-05,
+        1.885539613618767e-05
+      ],
+      "AdamW, as planned, shuffled labels": [
+        1.5909734532499225,
+        4.949465775892768,
+        3.76536194630206,
+        3.433389569903133,
+        3.3899284188057006,
+        3.3309105001335575,
+        3.3635133727819646
+      ]
+    }
+  },
+  "lvface_b": {
+    "starting loss": {
+      "mean-embedding head": 9.774969296053674e-10,
+      "random heads, mean of 5": 4.0882350521346655
+    },
+    "frozen, lower rate": {
+      "runs": 20,
+      "loss rose from first to last epoch, trained": 14,
+      "the same without any training": 20,
+      "trained loss below untrained loss in the last epoch": 20,
+      "trained / untrained in the last epoch, median": 0.4879688090445159,
+      "untrained loss over 40 epochs, lowest and highest": [
+        8.546922479158026e-08,
+        7.159388713579316e-07
+      ]
+    },
+    "first step": {
+      "correct labels": {
+        "head": {
+          "median gradient": 1.3569378953803835e-09,
+          "largest gradient": 6.322592582819198e-08,
+          "median first step / learning rate": 0.11948096466498595,
+          "weights moved by over half the learning rate": 0.107578125,
+          "error of 32-bit gradient / its size": 0.28770151870497596
+        },
+        "backbone": {
+          "median gradient": 8.49946155123682e-11,
+          "largest gradient": 4.8153231091419e-07,
+          "median first step / learning rate": 0.008427829538117215,
+          "weights moved by over half the learning rate": 0.0007816940767393169,
+          "error of 32-bit gradient / its size": 0.3147770272886788
+        }
+      },
+      "shuffled labels": {
+        "head": {
+          "median gradient": 0.0312199667096138,
+          "largest gradient": 0.4660095274448395,
+          "median first step / learning rate": 0.9999996796922658,
+          "weights moved by over half the learning rate": 0.99984375,
+          "error of 32-bit gradient / its size": 8.41700385711522e-06
+        },
+        "backbone": {
+          "median gradient": 0.0011266946094110608,
+          "largest gradient": 3.628260612487793,
+          "median first step / learning rate": 0.9999911245592532,
+          "weights moved by over half the learning rate": 0.9569744535520426,
+          "error of 32-bit gradient / its size": 0.00020102629083093768
+        }
+      }
+    },
+    "loss after 0 to 6 steps, higher fine-tuning rate": {
+      "AdamW, as planned": [
+        9.774969149650638e-10,
+        1.0929805104903997e-09,
+        1.3267934081963366e-09,
+        1.4016725318377677e-09,
+        1.4956385947940776e-09,
+        1.526803904266491e-09,
+        1.52379893790723e-09
+      ],
+      "AdamW, head only": [
+        9.774969149650638e-10,
+        9.54441752850214e-10,
+        9.319069046834877e-10,
+        9.167554080565854e-10,
+        9.01135575447836e-10,
+        8.849775506420884e-10,
+        8.686565670477331e-10
+      ],
+      "AdamW, backbone only": [
+        9.774969149650638e-10,
+        1.1183759007318401e-09,
+        1.4020530428242848e-09,
+        1.5062823711949417e-09,
+        1.6349892132212884e-09,
+        1.7123968291333494e-09,
+        1.7270814170432263e-09
+      ],
+      "control: AdamW with epsilon 0.01": [
+        9.774969149650638e-10,
+        9.774964025544405e-10,
+        9.774965611577271e-10,
+        9.774964220748417e-10,
+        9.774967222010662e-10,
+        9.774965196768664e-10,
+        9.774964830761067e-10
+      ],
+      "control: SGD": [
+        9.774969149650638e-10,
+        9.774969564459239e-10,
+        9.77496490396261e-10,
+        9.77496490396261e-10,
+        9.774965001564634e-10,
+        9.774964562355527e-10,
+        9.774967807622816e-10
+      ],
+      "AdamW, as planned, shuffled labels": [
+        0.3144035619263931,
+        0.7721019772964532,
+        0.8335706148818501,
+        0.8593872119964742,
+        1.0631652183352553,
+        1.1374925144421648,
+        1.130961709145283
+      ]
+    }
+  }
+}

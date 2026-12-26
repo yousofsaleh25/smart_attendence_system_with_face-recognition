@@ -1,0 +1,376 @@
+{
+  "photos": "public practice photos (FEI Face Database), not results of the study",
+  "code_sha256": "b670f772169da90852a879e1ea234aee2e905b70f0f56e8b3029a82ae429219c",
+  "passed": false,
+  "checks": [
+    {
+      "check": "face detection",
+      "model": "both",
+      "limit": "no face in at most 5% of photos",
+      "result": "0 of 113",
+      "passed": true
+    },
+    {
+      "check": "correct labels, frozen",
+      "model": "senet50",
+      "limit": "at least 90%",
+      "result": "100.0%",
+      "passed": true
+    },
+    {
+      "check": "shuffled labels, frozen",
+      "model": "senet50",
+      "limit": "mean at most 8%",
+      "result": "2.1% (4.4%, 0.0%, 3.5%, 0.9%, 1.8%)",
+      "passed": true
+    },
+    {
+      "check": "correct labels, fine_tuned",
+      "model": "senet50",
+      "limit": "at least 90%",
+      "result": "100.0%",
+      "passed": true
+    },
+    {
+      "check": "shuffled labels, fine_tuned",
+      "model": "senet50",
+      "limit": "mean at most 8%",
+      "result": "3.7% (5.3%, 3.5%, 3.5%, 3.5%, 2.7%)",
+      "passed": true
+    },
+    {
+      "check": "fine-tuned against frozen",
+      "model": "senet50",
+      "limit": "at most 10 points lower",
+      "result": "+0.0 points",
+      "passed": true
+    },
+    {
+      "check": "similarity before training",
+      "model": "senet50",
+      "limit": "same person above different people",
+      "result": "0.934 against 0.346",
+      "passed": true
+    },
+    {
+      "check": "layers that train and layers that do not",
+      "model": "senet50",
+      "limit": "all trainable tensors change, no frozen one",
+      "result": "frozen_0: 0 of 0, 0 by mistake; frozen_1: 0 of 0, 0 by mistake; fine_tuned_0: 22 of 22, 0 by mistake; fine_tuned_1: 22 of 22, 0 by mistake",
+      "passed": true
+    },
+    {
+      "check": "loss falls, correct labels, frozen",
+      "model": "senet50",
+      "limit": "mean of last epoch below first",
+      "result": "3.33e-05 to 3.18e-06; fell in 5 of 5 runs",
+      "passed": true
+    },
+    {
+      "check": "loss falls, shuffled labels, frozen",
+      "model": "senet50",
+      "limit": "mean of last epoch below first",
+      "result": "1.60e+00 to 5.62e-01; fell in 5 of 5 runs",
+      "passed": true
+    },
+    {
+      "check": "loss falls, correct labels, fine_tuned",
+      "model": "senet50",
+      "limit": "mean of last epoch below first",
+      "result": "9.49e-04 to 1.72e-07; fell in 5 of 5 runs",
+      "passed": true
+    },
+    {
+      "check": "loss falls, shuffled labels, fine_tuned",
+      "model": "senet50",
+      "limit": "mean of last epoch below first",
+      "result": "2.60e+00 to 1.40e+00; fell in 5 of 5 runs",
+      "passed": true
+    },
+    {
+      "check": "same seed twice, in a new process",
+      "model": "senet50",
+      "limit": "identical files",
+      "result": "52 of 52 identical",
+      "passed": true
+    },
+    {
+      "check": "epochs saved from one run against separate runs",
+      "model": "senet50",
+      "limit": "identical scores",
+      "result": "8 of 8 identical",
+      "passed": true
+    },
+    {
+      "check": "drawn image: channel order",
+      "model": "senet50",
+      "limit": "as calculated by hand",
+      "result": "matches",
+      "passed": true
+    },
+    {
+      "check": "drawn image: value range",
+      "model": "senet50",
+      "limit": "as calculated by hand",
+      "result": "matches",
+      "passed": true
+    },
+    {
+      "check": "drawn image: crop position",
+      "model": "senet50",
+      "limit": "as calculated by hand, within 0.5 pixels",
+      "result": "0.043 pixels",
+      "passed": true
+    },
+    {
+      "check": "fault on purpose: swapped channels",
+      "model": "senet50",
+      "limit": "noticed",
+      "result": "noticed",
+      "passed": true
+    },
+    {
+      "check": "fault on purpose: crop shifted by 4 pixels",
+      "model": "senet50",
+      "limit": "noticed",
+      "result": "4.01 pixels",
+      "passed": true
+    },
+    {
+      "check": "fault on purpose: labels moved by one person",
+      "model": "senet50",
+      "limit": "noticed: accuracy below 90%",
+      "result": "0.0%",
+      "passed": true
+    },
+    {
+      "check": "correct labels, frozen",
+      "model": "lvface_b",
+      "limit": "at least 90%",
+      "result": "100.0%",
+      "passed": true
+    },
+    {
+      "check": "shuffled labels, frozen",
+      "model": "lvface_b",
+      "limit": "mean at most 8%",
+      "result": "2.7% (4.4%, 3.5%, 1.8%, 1.8%, 1.8%)",
+      "passed": true
+    },
+    {
+      "check": "correct labels, fine_tuned",
+      "model": "lvface_b",
+      "limit": "at least 90%",
+      "result": "100.0%",
+      "passed": true
+    },
+    {
+      "check": "shuffled labels, fine_tuned",
+      "model": "lvface_b",
+      "limit": "mean at most 8%",
+      "result": "4.2% (6.2%, 2.7%, 5.3%, 2.7%, 4.4%)",
+      "passed": true
+    },
+    {
+      "check": "fine-tuned against frozen",
+      "model": "lvface_b",
+      "limit": "at most 10 points lower",
+      "result": "+0.0 points",
+      "passed": true
+    },
+    {
+      "check": "similarity before training",
+      "model": "lvface_b",
+      "limit": "same person above different people",
+      "result": "0.677 against 0.014",
+      "passed": true
+    },
+    {
+      "check": "layers that train and layers that do not",
+      "model": "lvface_b",
+      "limit": "all trainable tensors change, no frozen one",
+      "result": "frozen_0: 0 of 0, 0 by mistake; frozen_1: 0 of 0, 0 by mistake; fine_tuned_0: 55 of 55, 0 by mistake; fine_tuned_1: 55 of 55, 0 by mistake",
+      "passed": true
+    },
+    {
+      "check": "loss falls, correct labels, frozen",
+      "model": "lvface_b",
+      "limit": "mean of last epoch below first",
+      "result": "1.07e-07 to 1.23e-07; fell in 1 of 5 runs",
+      "passed": false
+    },
+    {
+      "check": "loss falls, shuffled labels, frozen",
+      "model": "lvface_b",
+      "limit": "mean of last epoch below first",
+      "result": "1.52e+00 to 7.28e-01; fell in 5 of 5 runs",
+      "passed": true
+    },
+    {
+      "check": "loss falls, correct labels, fine_tuned",
+      "model": "lvface_b",
+      "limit": "mean of last epoch below first",
+      "result": "9.92e-08 to 1.73e-08; fell in 5 of 5 runs",
+      "passed": true
+    },
+    {
+      "check": "loss falls, shuffled labels, fine_tuned",
+      "model": "lvface_b",
+      "limit": "mean of last epoch below first",
+      "result": "1.66e+00 to 1.20e-01; fell in 5 of 5 runs",
+      "passed": true
+    },
+    {
+      "check": "same seed twice, in a new process",
+      "model": "lvface_b",
+      "limit": "identical files",
+      "result": "52 of 52 identical",
+      "passed": true
+    },
+    {
+      "check": "epochs saved from one run against separate runs",
+      "model": "lvface_b",
+      "limit": "identical scores",
+      "result": "8 of 8 identical",
+      "passed": true
+    },
+    {
+      "check": "drawn image: channel order",
+      "model": "lvface_b",
+      "limit": "as calculated by hand",
+      "result": "matches",
+      "passed": true
+    },
+    {
+      "check": "drawn image: value range",
+      "model": "lvface_b",
+      "limit": "as calculated by hand",
+      "result": "matches",
+      "passed": true
+    },
+    {
+      "check": "drawn image: crop position",
+      "model": "lvface_b",
+      "limit": "as calculated by hand, within 0.5 pixels",
+      "result": "0.053 pixels",
+      "passed": true
+    },
+    {
+      "check": "fault on purpose: swapped channels",
+      "model": "lvface_b",
+      "limit": "noticed",
+      "result": "noticed",
+      "passed": true
+    },
+    {
+      "check": "fault on purpose: crop shifted by 4 pixels",
+      "model": "lvface_b",
+      "limit": "noticed",
+      "result": "4.038 pixels",
+      "passed": true
+    },
+    {
+      "check": "fault on purpose: labels moved by one person",
+      "model": "lvface_b",
+      "limit": "noticed: accuracy below 90%",
+      "result": "0.0%",
+      "passed": true
+    },
+    {
+      "check": "every label matches the person in the photo ID",
+      "model": "both",
+      "limit": "all",
+      "result": "all",
+      "passed": true
+    },
+    {
+      "check": "fault on purpose: training labels moved by one photo",
+      "model": "both",
+      "limit": "noticed by the check above",
+      "result": "noticed",
+      "passed": true
+    },
+    {
+      "check": "match with LVFace's own alignment, all photos",
+      "model": "lvface_b",
+      "limit": "points within 0.02 pixels, mean pixel value within 0.5",
+      "result": "0.0000 pixels, 0.023",
+      "passed": true
+    },
+    {
+      "check": "smaller faces land on the same points",
+      "model": "both",
+      "limit": "mean shift below 0.1 pixels of the shrunken photo, 95% of photos below 1",
+      "result": {
+        "senet50 64px": [
+          0.014,
+          0.634
+        ],
+        "lvface_b 64px": [
+          0.004,
+          0.049
+        ],
+        "senet50 32px": [
+          0.047,
+          0.641
+        ],
+        "lvface_b 32px": [
+          0.002,
+          0.046
+        ],
+        "senet50 24px": [
+          0.025,
+          0.609
+        ],
+        "lvface_b 24px": [
+          0.002,
+          0.023
+        ],
+        "senet50 16px": [
+          0.015,
+          0.583
+        ],
+        "lvface_b 16px": [
+          0.001,
+          0.008
+        ]
+      },
+      "passed": true
+    },
+    {
+      "check": "scores worked out by hand, with failed detections; shrunken points",
+      "model": "both",
+      "limit": "equal",
+      "result": "4 tests",
+      "passed": true
+    }
+  ],
+  "for information": {
+    "senet50, no training, none": 1.0,
+    "senet50, no training, swapped channels": 1.0,
+    "senet50, no training, shifted crop": 1.0,
+    "senet50, frozen, predictions that differ from no training": "0 of 113",
+    "senet50, fine_tuned, predictions that differ from no training": "0 of 113",
+    "senet50, frozen, training labels moved by one photo": 0.9823,
+    "senet50, fine_tuned, training labels moved by one photo": 0.7788,
+    "senet50, smaller faces": {
+      "64": 1.0,
+      "32": 1.0,
+      "24": 1.0,
+      "16": 0.9558
+    },
+    "lvface_b, no training, none": 1.0,
+    "lvface_b, no training, swapped channels": 1.0,
+    "lvface_b, no training, shifted crop": 1.0,
+    "lvface_b, frozen, predictions that differ from no training": "0 of 113",
+    "lvface_b, fine_tuned, predictions that differ from no training": "0 of 113",
+    "lvface_b, frozen, training labels moved by one photo": 0.9912,
+    "lvface_b, fine_tuned, training labels moved by one photo": 0.9646,
+    "lvface_b, smaller faces": {
+      "64": 1.0,
+      "32": 1.0,
+      "24": 1.0,
+      "16": 1.0
+    }
+  }
+}

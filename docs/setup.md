@@ -115,3 +115,36 @@ $py = "$w\envs\main\Scripts\python.exe"
 & $py tests/test_splits.py
 & $py scripts/data_report.py
 ```
+
+## 7. Port check, practice run and training
+
+The practice photos come from the FEI Face Database (`originalimages_part1.zip`, see the evaluation plan). Put the file in
+`$w\practice\download\`. Its terms do not allow sharing the images.
+
+```powershell
+& $py scripts/prepare_practice.py                # chooses, checks, detects and splits the practice photos
+& $py scripts/check_port.py input                # then the Keras side in Ubuntu, below, then:
+& $py scripts/check_port.py compare              # results/port_check.json
+& $py scripts/check_models.py                    # results/model_b_choice.json
+& $py scripts/practice_checks.py run senet50     # complete pipeline; also with lvface_b
+& $py scripts/practice_checks.py repeat senet50  # also with lvface_b
+& $py scripts/practice_checks.py epochs senet50  # also with lvface_b
+& $py scripts/explain_loss.py senet50            # also with lvface_b; results/small_loss.json
+& $py scripts/practice_checks.py report          # results/practice_checks.json
+```
+
+```bash
+$ATTENDANCE_WORK/envs/keras_ref_linux/bin/python -B scripts/check_port.py keras
+```
+
+`tests/test_pipeline.py` runs without student photos. One of its tests needs the GPU, the weights and the practice photos.
+
+Student photos, only from a clean commit that is on the public repository. An interrupted run continues with the same
+command. No accuracy is shown.
+
+```powershell
+& $py scripts/run_experiment.py students senet50 --smoke   # one epoch: loss, memory and time
+& $py scripts/run_experiment.py students senet50
+& $py scripts/record_run.py students senet50               # checks and SHA-256, results/predictions_senet50.json
+& $py scripts/measure_speed.py students senet50            # results/speed_senet50.json
+```

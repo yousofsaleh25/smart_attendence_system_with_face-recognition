@@ -18,8 +18,8 @@ system is accurate enough for real use, and this study does not claim that it is
 
 ## Status
 
-**The evaluation plan and the photo splits are fixed. There are no results yet.** Neither model has been trained or tested
-on the photos in this study.
+**The training code is written and tested on public photos. There are no results yet.** Neither model has been tested on the
+photos in this study. Scores stay hidden, also from the authors, until both models are finished.
 
 ## Where to start
 

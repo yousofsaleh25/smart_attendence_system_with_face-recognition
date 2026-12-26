@@ -171,8 +171,9 @@ already trained with seed 42, without retraining or retuning.
 
 1. Shrink the whole test photo so that the longer side of the face box is 64, 32, 24 or 16 pixels, with OpenCV's
    `INTER_AREA`. The new width and height are rounded to whole pixels.
-2. Move the original face box and landmarks with it: `new = (old + 0.5) * ratio - 0.5`, where the ratio is new size over
-   old size for that axis. The detector does not run again, so this measures recognition and not detection.
+2. Move the original landmarks with it: `new = (old + 0.5) * ratio - 0.5`, where the ratio is new size over old size for
+   that axis. Move the face box by `new = old * ratio`, because the square crop is cut along pixel edges. The detector does
+   not run again, so this measures recognition and not detection.
 3. Make both crops from this one shrunken photo with the normal cropping, which enlarges them with linear interpolation.
 
 - A photo is left out of a size if its face is already smaller than that size. Photos without a usable face are left out
@@ -192,6 +193,9 @@ already trained with seed 42, without retraining or retuning.
 - With only 25 students, bootstrap intervals tend to be somewhat too narrow.
 - The head's scale of 30, the learning rates and the augmentation were set by judgement, without tests on these data. They
   may suit one model better than the other. The equal budget limits this but does not remove it.
+- **Training may change little.** The head starts from the mean training embeddings, so the starting loss can be close to
+  zero. Training may then change little or partly follow rounding noise, and the comparison may mostly reflect the
+  pretrained models. This was seen on the public photos (`results/small_loss.json`). The student photos may differ.
 - Hiding the scores depends on nobody opening the saved files early. The recorded SHA-256 values show changes, not reading.
 
 ## Changes
@@ -206,3 +210,19 @@ dated note here. After that, nothing changes without the user's approval and a d
 - **Extra seeds** reuse the settings chosen with seed 42. Reason: the plan did not say this. Choosing again for each seed
   would mix two kinds of variation and take five times as long.
 - **Epochs** are saved from one 40-epoch run. Reason: with a constant learning rate the result is the same, in less time.
+
+**2026-12-26, found while preparing the practice run and approved by the user the same day, before any model ran on student
+photos:**
+
+- **Smaller faces:** the face box moves by `old * ratio`. The formula for landmarks was used for the box too. It
+  gives `old * ratio - (1 - ratio) / 2`, so model A's crop window moved left and up by up to half a shrunken pixel, and the
+  face appeared further right and down inside it. At 16 pixels that is up to 2.4% of the crop. Model B was not affected.
+  The error was found by calculating positions on public photos, not from a score.
+- **Precision:** both models run and train in 32 bits. LVFace's own code switches to 16 bits inside its layers, which can
+  lose small gradients in training. On 24 public faces and 8 random inputs, the lowest cosine similarity between the two
+  is 0.99997 (`results/model_b_choice.json`).
+
+**2026-12-26, added at the user's request, before any model ran on student photos:**
+
+- **Known weaknesses** now say that training may change little when the starting loss is close to zero. Reason: seen in the
+  practice run. The loss, scale, learning rates and tuning lists stay as they are.

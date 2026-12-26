@@ -39,5 +39,43 @@ Important choices, with the date and the reason. Newest last.
 - **Two descriptive results added to the plan:** accuracy without training, and accuracy on shrunken faces. They were added
   before any face recognition model ran on the photos.
 - **Practice run.** Added at the user's request, to find bugs on public faces before a model runs on student photos. The user
-  approved FEI: its terms allow research use and its people are mostly students and staff. Only frontal or nearly frontal photos are
-  used, chosen by number before downloading.
+  approved FEI: its terms allow research use and its people are mostly students and staff. Only frontal or nearly frontal
+  photos are used, chosen by number before downloading.
+
+## Phase 3, 2026-12-26
+
+- **SENet50 port.** Written in our own code. On 24 public faces and 4 random inputs it matches the original Keras model at
+  every stage (`results/port_check.json`).
+- **32-bit precision for both models.** LVFace's code uses 16 bits inside its layers. Our own forward pass repeats its
+  calculation in 32 bits without editing the pinned repository.
+- **Order of augmentation:** flip, then rotation, scale and shift in one step, then brightness, then contrast around
+  mid-grey (127.5), then cut to 0 to 255. The values depend only on the seed, the epoch and the photo, so both models see
+  the same changes, and a photo is changed in the same way whichever fold or setting is being trained.
+- **Frozen blocks are calculated once** per seed and epoch, and shared by all runs. The largest change this made to a test
+  score was 0.001 on the head's scale of 30.
+- **Final runs always last 40 epochs,** and the weights of the chosen epoch are kept. Otherwise the running time would
+  reveal the chosen number of epochs.
+- **Choice files contain a random value,** so that nobody can find a choice by comparing its SHA-256 with a guess.
+- **The training loss is logged in 64 bits.** LVFace's starting head fits the public photos so well that a 32-bit loss is
+  only rounding. Training itself stays in 32 bits.
+- **Why the loss is so small on public photos** (`scripts/explain_loss.py`, `results/small_loss.json`). The starting head
+  leaves little to learn: with random heads the starting loss is 3.4 (SENet50) and 4.1 (LVFace) instead of 2e-5 and 1e-9.
+  - LVFace's rising loss in frozen mode at the lower rate comes from the random image changes, which differ between epochs.
+    Without any training the loss rises in all 20 validation runs, and in all 20 the trained loss ends below the untrained.
+  - LVFace's gradients are so small that AdamW's fixed epsilon shrinks its steps. In the first step, 32-bit gradients
+    differ from 64-bit ones by about 30%, so rounding does play a part. With shuffled labels the difference is below 0.1%.
+  - SENet50's first-epoch loss of about 1.2 at the higher fine-tuning rate comes from the size of AdamW's steps in the
+    backbone. One step raises the loss from 2e-5 to 3.9. This also happens with shuffled labels, whose gradients are large.
+- **Practice run: 43 of 44 checks pass and one fails** (`results/practice_checks.json`). For LVFace in frozen mode with
+  correct labels, the loss rose from 1.07e-7 to 1.23e-7. The cause is given above. The check and its limit were not changed.
+  The student smoke run waits for the user's decision.
+  - Both models get every public photo right in both modes, and also without training. The public photos are too easy to
+    show whether training helps.
+  - Accuracy did not notice swapped channels or a shifted crop: it stayed at 100%. Only the direct input checks did.
+  - Labels moved by one photo were noticed by comparing them with the photo IDs. Accuracy alone would have missed them,
+    except for SENet50 in fine-tuned mode.
+  - The smaller-faces check first failed and led to the correction below. Its method and limits were then rewritten, because
+    the first version also measured noise from shrinking. The new one checks the mean shift and its spread.
+- **A student run** starts only from a clean, public commit, and continues only with the same code and settings. Model B
+  runs only after model A's files are recorded, with the same code.
+- **Smaller faces, corrected.** See the changes at the end of the evaluation plan.
