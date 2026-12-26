@@ -1,4 +1,4 @@
-"""Find the private photos by ID, without exposing the folder names, which are students' real names."""
+"""Find the private photos by ID, so that other scripts need not handle the folder names, which are real names."""
 
 import csv
 import hashlib

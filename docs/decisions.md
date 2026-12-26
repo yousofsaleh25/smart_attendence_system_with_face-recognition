@@ -25,7 +25,8 @@ Important choices, with the date and the reason. Newest last.
   each item. At the user's request, another Claude session filled in the answer file from that statement, and a note in the
   file says so. The user was then asked about the most alike pair, S15_P3 and S15_P4, and said that it is the same shot.
   How many occasions the photos come from is unknown.
-- **Who looks at photos.** Only the user. The coding assistant is an online service, so it sees counts and IDs only.
+- **Rule for the coding assistant.** It is an online service, so it does not open student photos, crops, video frames or the
+  review page.
 - **Splits.** The rules and their tests were written before the review answers were read; a way to enter later corrections
   was added after. Folds use seed 42. A photo without a
   usable face stays in the splits as an error but is never counted as a training photo.
@@ -38,5 +39,5 @@ Important choices, with the date and the reason. Newest last.
 - **Two descriptive results added to the plan:** accuracy without training, and accuracy on shrunken faces. They were added
   before any face recognition model ran on the photos.
 - **Practice run.** Added at the user's request, to find bugs on public faces before a model runs on student photos. The user
-  approved FEI: its terms allow research use and its people are not celebrities. Only frontal or nearly frontal photos are
+  approved FEI: its terms allow research use and its people are mostly students and staff. Only frontal or nearly frontal photos are
   used, chosen by number before downloading.

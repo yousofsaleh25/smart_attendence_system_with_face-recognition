@@ -1,7 +1,8 @@
 """Build the local page on which a person checks duplicates, chosen faces and folders.
 
 Writes private/review/index.html. The pictures go to ATTENDANCE_WORK/review/v1, outside OneDrive.
-The page works without internet, shows IDs only, and blocks every network request.
+The page works without internet, shows IDs instead of names, and has a content policy that blocks its own
+network requests. That policy does not control browser extensions or built-in assistants.
 """
 
 import hashlib
