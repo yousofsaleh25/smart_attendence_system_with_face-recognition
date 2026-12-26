@@ -1,0 +1,1181 @@
+{
+  "data": "student photos",
+  "code_sha256": "f740b4170562f0ea2f4f266351a41d8933912bb5147c3c5cfb1e07107890b9f3",
+  "training_commits": {
+    "A": "f73d9a6f5c12475231cd30fdef0edae8db9b6668",
+    "B": "9453030dea149d6203c5ca7206b90530962a7169"
+  },
+  "models": {
+    "A": "senet50",
+    "B": "lvface_b"
+  },
+  "usable_photos": 113,
+  "people": 25,
+  "photos_without_a_detected_face": 0,
+  "main_comparison": {
+    "what": "seed 42, each model in the mode chosen for each test fold by its own validation data",
+    "A": {
+      "correct": 109,
+      "photos": 113,
+      "accuracy": 0.9646017699115044,
+      "bootstrap_95": [
+        0.9292035398230089,
+        0.9913793103448276
+      ],
+      "exact_binomial_95": [
+        0.911843556770277,
+        0.9902724458195713
+      ],
+      "no_errors": false,
+      "accuracy_on_detected_faces": 0.9646017699115044,
+      "macro_f1": 0.9642857142857143
+    },
+    "B": {
+      "correct": 111,
+      "photos": 113,
+      "accuracy": 0.9823008849557522,
+      "bootstrap_95": [
+        0.956140350877193,
+        1.0
+      ],
+      "exact_binomial_95": [
+        0.937525847854856,
+        0.9978493216840143
+      ],
+      "no_errors": false,
+      "accuracy_on_detected_faces": 0.9823008849557522,
+      "macro_f1": 0.980952380952381
+    },
+    "counts": {
+      "both right": 109,
+      "only A right": 0,
+      "only B right": 2,
+      "both wrong": 2
+    },
+    "exact_mcnemar_p": 0.5,
+    "difference_B_minus_A": 0.017699115044247787,
+    "bootstrap_95": [
+      0.0,
+      0.045454545454545456
+    ],
+    "conclusion": {
+      "difference_claimed": false,
+      "text": "These data cannot separate the two models (exact McNemar p = 0.5000, difference B minus A = +1.8 points, 95% bootstrap interval +0.0 to +4.5 points). Only 2 photos were recognised by one model and not by the other, and at least 6 are needed for p < 0.05. This does not show that the models are equal."
+    }
+  },
+  "descriptive_without_tests": {
+    "model_and_mode": {
+      "A frozen": {
+        "correct": 109,
+        "photos": 113,
+        "accuracy": 0.9646017699115044,
+        "bootstrap_95": [
+          0.9292035398230089,
+          0.9913793103448276
+        ],
+        "exact_binomial_95": [
+          0.911843556770277,
+          0.9902724458195713
+        ],
+        "no_errors": false,
+        "accuracy_on_detected_faces": 0.9646017699115044,
+        "macro_f1": 0.9642857142857143
+      },
+      "A fine_tuned": {
+        "correct": 105,
+        "photos": 113,
+        "accuracy": 0.9292035398230089,
+        "bootstrap_95": [
+          0.8859586466165413,
+          0.9661016949152542
+        ],
+        "exact_binomial_95": [
+          0.8652636100621551,
+          0.9689411444010569
+        ],
+        "no_errors": false,
+        "accuracy_on_detected_faces": 0.9292035398230089,
+        "macro_f1": 0.9258037518037519
+      },
+      "B frozen": {
+        "correct": 111,
+        "photos": 113,
+        "accuracy": 0.9823008849557522,
+        "bootstrap_95": [
+          0.956140350877193,
+          1.0
+        ],
+        "exact_binomial_95": [
+          0.937525847854856,
+          0.9978493216840143
+        ],
+        "no_errors": false,
+        "accuracy_on_detected_faces": 0.9823008849557522,
+        "macro_f1": 0.980952380952381
+      },
+      "B fine_tuned": {
+        "correct": 111,
+        "photos": 113,
+        "accuracy": 0.9823008849557522,
+        "bootstrap_95": [
+          0.956140350877193,
+          1.0
+        ],
+        "exact_binomial_95": [
+          0.937525847854856,
+          0.9978493216840143
+        ],
+        "no_errors": false,
+        "accuracy_on_detected_faces": 0.9823008849557522,
+        "macro_f1": 0.980952380952381
+      }
+    },
+    "all_seeds": {
+      "A chosen": {
+        "42": {
+          "correct": 109,
+          "photos": 113,
+          "accuracy": 0.9646017699115044,
+          "bootstrap_95": [
+            0.9292035398230089,
+            0.9913793103448276
+          ],
+          "exact_binomial_95": [
+            0.911843556770277,
+            0.9902724458195713
+          ],
+          "no_errors": false,
+          "accuracy_on_detected_faces": 0.9646017699115044,
+          "macro_f1": 0.9642857142857143
+        },
+        "43": {
+          "correct": 109,
+          "photos": 113,
+          "accuracy": 0.9646017699115044,
+          "bootstrap_95": [
+            0.9292035398230089,
+            0.9913793103448276
+          ],
+          "exact_binomial_95": [
+            0.911843556770277,
+            0.9902724458195713
+          ],
+          "no_errors": false,
+          "accuracy_on_detected_faces": 0.9646017699115044,
+          "macro_f1": 0.9642857142857143
+        },
+        "44": {
+          "correct": 109,
+          "photos": 113,
+          "accuracy": 0.9646017699115044,
+          "bootstrap_95": [
+            0.9292035398230089,
+            0.9913793103448276
+          ],
+          "exact_binomial_95": [
+            0.911843556770277,
+            0.9902724458195713
+          ],
+          "no_errors": false,
+          "accuracy_on_detected_faces": 0.9646017699115044,
+          "macro_f1": 0.9642857142857143
+        },
+        "45": {
+          "correct": 109,
+          "photos": 113,
+          "accuracy": 0.9646017699115044,
+          "bootstrap_95": [
+            0.9292035398230089,
+            0.9913793103448276
+          ],
+          "exact_binomial_95": [
+            0.911843556770277,
+            0.9902724458195713
+          ],
+          "no_errors": false,
+          "accuracy_on_detected_faces": 0.9646017699115044,
+          "macro_f1": 0.9642857142857143
+        },
+        "46": {
+          "correct": 108,
+          "photos": 113,
+          "accuracy": 0.9557522123893806,
+          "bootstrap_95": [
+            0.918918918918919,
+            0.990909090909091
+          ],
+          "exact_binomial_95": [
+            0.8997580218544154,
+            0.9854789502288139
+          ],
+          "no_errors": false,
+          "accuracy_on_detected_faces": 0.9557522123893806,
+          "macro_f1": 0.9557575757575758
+        }
+      },
+      "A frozen": {
+        "42": {
+          "correct": 109,
+          "photos": 113,
+          "accuracy": 0.9646017699115044,
+          "bootstrap_95": [
+            0.9292035398230089,
+            0.9913793103448276
+          ],
+          "exact_binomial_95": [
+            0.911843556770277,
+            0.9902724458195713
+          ],
+          "no_errors": false,
+          "accuracy_on_detected_faces": 0.9646017699115044,
+          "macro_f1": 0.9642857142857143
+        },
+        "43": {
+          "correct": 109,
+          "photos": 113,
+          "accuracy": 0.9646017699115044,
+          "bootstrap_95": [
+            0.9292035398230089,
+            0.9913793103448276
+          ],
+          "exact_binomial_95": [
+            0.911843556770277,
+            0.9902724458195713
+          ],
+          "no_errors": false,
+          "accuracy_on_detected_faces": 0.9646017699115044,
+          "macro_f1": 0.9642857142857143
+        },
+        "44": {
+          "correct": 109,
+          "photos": 113,
+          "accuracy": 0.9646017699115044,
+          "bootstrap_95": [
+            0.9292035398230089,
+            0.9913793103448276
+          ],
+          "exact_binomial_95": [
+            0.911843556770277,
+            0.9902724458195713
+          ],
+          "no_errors": false,
+          "accuracy_on_detected_faces": 0.9646017699115044,
+          "macro_f1": 0.9642857142857143
+        },
+        "45": {
+          "correct": 109,
+          "photos": 113,
+          "accuracy": 0.9646017699115044,
+          "bootstrap_95": [
+            0.9292035398230089,
+            0.9913793103448276
+          ],
+          "exact_binomial_95": [
+            0.911843556770277,
+            0.9902724458195713
+          ],
+          "no_errors": false,
+          "accuracy_on_detected_faces": 0.9646017699115044,
+          "macro_f1": 0.9642857142857143
+        },
+        "46": {
+          "correct": 108,
+          "photos": 113,
+          "accuracy": 0.9557522123893806,
+          "bootstrap_95": [
+            0.918918918918919,
+            0.990909090909091
+          ],
+          "exact_binomial_95": [
+            0.8997580218544154,
+            0.9854789502288139
+          ],
+          "no_errors": false,
+          "accuracy_on_detected_faces": 0.9557522123893806,
+          "macro_f1": 0.9557575757575758
+        }
+      },
+      "A fine_tuned": {
+        "42": {
+          "correct": 105,
+          "photos": 113,
+          "accuracy": 0.9292035398230089,
+          "bootstrap_95": [
+            0.8859586466165413,
+            0.9661016949152542
+          ],
+          "exact_binomial_95": [
+            0.8652636100621551,
+            0.9689411444010569
+          ],
+          "no_errors": false,
+          "accuracy_on_detected_faces": 0.9292035398230089,
+          "macro_f1": 0.9258037518037519
+        },
+        "43": {
+          "correct": 106,
+          "photos": 113,
+          "accuracy": 0.9380530973451328,
+          "bootstrap_95": [
+            0.8879310344827587,
+            0.9819819819819819
+          ],
+          "exact_binomial_95": [
+            0.8765258838798844,
+            0.9747338322397363
+          ],
+          "no_errors": false,
+          "accuracy_on_detected_faces": 0.9380530973451328,
+          "macro_f1": 0.9338037518037519
+        },
+        "44": {
+          "correct": 108,
+          "photos": 113,
+          "accuracy": 0.9557522123893806,
+          "bootstrap_95": [
+            0.918918918918919,
+            0.9908256880733946
+          ],
+          "exact_binomial_95": [
+            0.8997580218544154,
+            0.9854789502288139
+          ],
+          "no_errors": false,
+          "accuracy_on_detected_faces": 0.9557522123893806,
+          "macro_f1": 0.9570937950937952
+        },
+        "45": {
+          "correct": 107,
+          "photos": 113,
+          "accuracy": 0.9469026548672567,
+          "bootstrap_95": [
+            0.8981303418803419,
+            0.9831932773109243
+          ],
+          "exact_binomial_95": [
+            0.8880083046051743,
+            0.9802675107996484
+          ],
+          "no_errors": false,
+          "accuracy_on_detected_faces": 0.9469026548672567,
+          "macro_f1": 0.943867243867244
+        },
+        "46": {
+          "correct": 106,
+          "photos": 113,
+          "accuracy": 0.9380530973451328,
+          "bootstrap_95": [
+            0.8956521739130435,
+            0.9741379310344828
+          ],
+          "exact_binomial_95": [
+            0.8765258838798844,
+            0.9747338322397363
+          ],
+          "no_errors": false,
+          "accuracy_on_detected_faces": 0.9380530973451328,
+          "macro_f1": 0.9365858585858586
+        }
+      },
+      "B chosen": {
+        "42": {
+          "correct": 111,
+          "photos": 113,
+          "accuracy": 0.9823008849557522,
+          "bootstrap_95": [
+            0.956140350877193,
+            1.0
+          ],
+          "exact_binomial_95": [
+            0.937525847854856,
+            0.9978493216840143
+          ],
+          "no_errors": false,
+          "accuracy_on_detected_faces": 0.9823008849557522,
+          "macro_f1": 0.980952380952381
+        },
+        "43": {
+          "correct": 111,
+          "photos": 113,
+          "accuracy": 0.9823008849557522,
+          "bootstrap_95": [
+            0.956140350877193,
+            1.0
+          ],
+          "exact_binomial_95": [
+            0.937525847854856,
+            0.9978493216840143
+          ],
+          "no_errors": false,
+          "accuracy_on_detected_faces": 0.9823008849557522,
+          "macro_f1": 0.980952380952381
+        },
+        "44": {
+          "correct": 111,
+          "photos": 113,
+          "accuracy": 0.9823008849557522,
+          "bootstrap_95": [
+            0.956140350877193,
+            1.0
+          ],
+          "exact_binomial_95": [
+            0.937525847854856,
+            0.9978493216840143
+          ],
+          "no_errors": false,
+          "accuracy_on_detected_faces": 0.9823008849557522,
+          "macro_f1": 0.980952380952381
+        },
+        "45": {
+          "correct": 111,
+          "photos": 113,
+          "accuracy": 0.9823008849557522,
+          "bootstrap_95": [
+            0.956140350877193,
+            1.0
+          ],
+          "exact_binomial_95": [
+            0.937525847854856,
+            0.9978493216840143
+          ],
+          "no_errors": false,
+          "accuracy_on_detected_faces": 0.9823008849557522,
+          "macro_f1": 0.980952380952381
+        },
+        "46": {
+          "correct": 111,
+          "photos": 113,
+          "accuracy": 0.9823008849557522,
+          "bootstrap_95": [
+            0.956140350877193,
+            1.0
+          ],
+          "exact_binomial_95": [
+            0.937525847854856,
+            0.9978493216840143
+          ],
+          "no_errors": false,
+          "accuracy_on_detected_faces": 0.9823008849557522,
+          "macro_f1": 0.980952380952381
+        }
+      },
+      "B frozen": {
+        "42": {
+          "correct": 111,
+          "photos": 113,
+          "accuracy": 0.9823008849557522,
+          "bootstrap_95": [
+            0.956140350877193,
+            1.0
+          ],
+          "exact_binomial_95": [
+            0.937525847854856,
+            0.9978493216840143
+          ],
+          "no_errors": false,
+          "accuracy_on_detected_faces": 0.9823008849557522,
+          "macro_f1": 0.980952380952381
+        },
+        "43": {
+          "correct": 111,
+          "photos": 113,
+          "accuracy": 0.9823008849557522,
+          "bootstrap_95": [
+            0.956140350877193,
+            1.0
+          ],
+          "exact_binomial_95": [
+            0.937525847854856,
+            0.9978493216840143
+          ],
+          "no_errors": false,
+          "accuracy_on_detected_faces": 0.9823008849557522,
+          "macro_f1": 0.980952380952381
+        },
+        "44": {
+          "correct": 111,
+          "photos": 113,
+          "accuracy": 0.9823008849557522,
+          "bootstrap_95": [
+            0.956140350877193,
+            1.0
+          ],
+          "exact_binomial_95": [
+            0.937525847854856,
+            0.9978493216840143
+          ],
+          "no_errors": false,
+          "accuracy_on_detected_faces": 0.9823008849557522,
+          "macro_f1": 0.980952380952381
+        },
+        "45": {
+          "correct": 111,
+          "photos": 113,
+          "accuracy": 0.9823008849557522,
+          "bootstrap_95": [
+            0.956140350877193,
+            1.0
+          ],
+          "exact_binomial_95": [
+            0.937525847854856,
+            0.9978493216840143
+          ],
+          "no_errors": false,
+          "accuracy_on_detected_faces": 0.9823008849557522,
+          "macro_f1": 0.980952380952381
+        },
+        "46": {
+          "correct": 111,
+          "photos": 113,
+          "accuracy": 0.9823008849557522,
+          "bootstrap_95": [
+            0.956140350877193,
+            1.0
+          ],
+          "exact_binomial_95": [
+            0.937525847854856,
+            0.9978493216840143
+          ],
+          "no_errors": false,
+          "accuracy_on_detected_faces": 0.9823008849557522,
+          "macro_f1": 0.980952380952381
+        }
+      },
+      "B fine_tuned": {
+        "42": {
+          "correct": 111,
+          "photos": 113,
+          "accuracy": 0.9823008849557522,
+          "bootstrap_95": [
+            0.956140350877193,
+            1.0
+          ],
+          "exact_binomial_95": [
+            0.937525847854856,
+            0.9978493216840143
+          ],
+          "no_errors": false,
+          "accuracy_on_detected_faces": 0.9823008849557522,
+          "macro_f1": 0.980952380952381
+        },
+        "43": {
+          "correct": 111,
+          "photos": 113,
+          "accuracy": 0.9823008849557522,
+          "bootstrap_95": [
+            0.956140350877193,
+            1.0
+          ],
+          "exact_binomial_95": [
+            0.937525847854856,
+            0.9978493216840143
+          ],
+          "no_errors": false,
+          "accuracy_on_detected_faces": 0.9823008849557522,
+          "macro_f1": 0.980952380952381
+        },
+        "44": {
+          "correct": 111,
+          "photos": 113,
+          "accuracy": 0.9823008849557522,
+          "bootstrap_95": [
+            0.956140350877193,
+            1.0
+          ],
+          "exact_binomial_95": [
+            0.937525847854856,
+            0.9978493216840143
+          ],
+          "no_errors": false,
+          "accuracy_on_detected_faces": 0.9823008849557522,
+          "macro_f1": 0.980952380952381
+        },
+        "45": {
+          "correct": 111,
+          "photos": 113,
+          "accuracy": 0.9823008849557522,
+          "bootstrap_95": [
+            0.956140350877193,
+            1.0
+          ],
+          "exact_binomial_95": [
+            0.937525847854856,
+            0.9978493216840143
+          ],
+          "no_errors": false,
+          "accuracy_on_detected_faces": 0.9823008849557522,
+          "macro_f1": 0.980952380952381
+        },
+        "46": {
+          "correct": 111,
+          "photos": 113,
+          "accuracy": 0.9823008849557522,
+          "bootstrap_95": [
+            0.956140350877193,
+            1.0
+          ],
+          "exact_binomial_95": [
+            0.937525847854856,
+            0.9978493216840143
+          ],
+          "no_errors": false,
+          "accuracy_on_detected_faces": 0.9823008849557522,
+          "macro_f1": 0.980952380952381
+        }
+      }
+    },
+    "no_training": {
+      "A": {
+        "correct": 109,
+        "photos": 113,
+        "accuracy": 0.9646017699115044,
+        "bootstrap_95": [
+          0.9292035398230089,
+          0.9913793103448276
+        ],
+        "exact_binomial_95": [
+          0.911843556770277,
+          0.9902724458195713
+        ],
+        "no_errors": false,
+        "accuracy_on_detected_faces": 0.9646017699115044,
+        "macro_f1": 0.9642857142857143
+      },
+      "B": {
+        "correct": 111,
+        "photos": 113,
+        "accuracy": 0.9823008849557522,
+        "bootstrap_95": [
+          0.956140350877193,
+          1.0
+        ],
+        "exact_binomial_95": [
+          0.937525847854856,
+          0.9978493216840143
+        ],
+        "no_errors": false,
+        "accuracy_on_detected_faces": 0.9823008849557522,
+        "macro_f1": 0.980952380952381
+      },
+      "B minus A": {
+        "difference_B_minus_A": 0.017699115044247787,
+        "bootstrap_95": [
+          0.0,
+          0.045454545454545456
+        ]
+      }
+    },
+    "smaller_faces": {
+      "64 pixels": {
+        "photos": 109,
+        "shrunken": {
+          "A": {
+            "correct": 105,
+            "photos": 109,
+            "accuracy": 0.963302752293578,
+            "bootstrap_95": [
+              0.9252336448598131,
+              0.9912280701754386
+            ],
+            "exact_binomial_95": [
+              0.9087016828247805,
+              0.9899122754264384
+            ]
+          },
+          "B": {
+            "correct": 108,
+            "photos": 109,
+            "accuracy": 0.9908256880733946,
+            "bootstrap_95": [
+              0.9711538461538461,
+              1.0
+            ],
+            "exact_binomial_95": [
+              0.9499431769151876,
+              0.9997677535056477
+            ]
+          },
+          "B minus A": {
+            "difference_B_minus_A": 0.027522935779816515,
+            "bootstrap_95": [
+              0.0,
+              0.06001515151515129
+            ]
+          }
+        },
+        "same photos before shrinking": {
+          "A": {
+            "correct": 106,
+            "photos": 109,
+            "accuracy": 0.9724770642201835,
+            "bootstrap_95": [
+              0.9405940594059405,
+              1.0
+            ],
+            "exact_binomial_95": [
+              0.9216698718878467,
+              0.9942877427175043
+            ]
+          },
+          "B": {
+            "correct": 108,
+            "photos": 109,
+            "accuracy": 0.9908256880733946,
+            "bootstrap_95": [
+              0.9711538461538461,
+              1.0
+            ],
+            "exact_binomial_95": [
+              0.9499431769151876,
+              0.9997677535056477
+            ]
+          },
+          "B minus A": {
+            "difference_B_minus_A": 0.01834862385321101,
+            "bootstrap_95": [
+              0.0,
+              0.047619047619047616
+            ]
+          }
+        }
+      },
+      "32 pixels": {
+        "photos": 113,
+        "shrunken": {
+          "A": {
+            "correct": 104,
+            "photos": 113,
+            "accuracy": 0.9203539823008849,
+            "bootstrap_95": [
+              0.875,
+              0.9642857142857143
+            ],
+            "exact_binomial_95": [
+              0.8541873732297185,
+              0.9629337354387875
+            ]
+          },
+          "B": {
+            "correct": 112,
+            "photos": 113,
+            "accuracy": 0.9911504424778761,
+            "bootstrap_95": [
+              0.972972972972973,
+              1.0
+            ],
+            "exact_binomial_95": [
+              0.9516793514358977,
+              0.9997759736995491
+            ]
+          },
+          "B minus A": {
+            "difference_B_minus_A": 0.07079646017699115,
+            "bootstrap_95": [
+              0.03333333333333333,
+              0.11607142857142858
+            ]
+          }
+        },
+        "same photos before shrinking": {
+          "A": {
+            "correct": 109,
+            "photos": 113,
+            "accuracy": 0.9646017699115044,
+            "bootstrap_95": [
+              0.9292035398230089,
+              0.9913793103448276
+            ],
+            "exact_binomial_95": [
+              0.911843556770277,
+              0.9902724458195713
+            ]
+          },
+          "B": {
+            "correct": 111,
+            "photos": 113,
+            "accuracy": 0.9823008849557522,
+            "bootstrap_95": [
+              0.956140350877193,
+              1.0
+            ],
+            "exact_binomial_95": [
+              0.937525847854856,
+              0.9978493216840143
+            ]
+          },
+          "B minus A": {
+            "difference_B_minus_A": 0.017699115044247787,
+            "bootstrap_95": [
+              0.0,
+              0.045454545454545456
+            ]
+          }
+        }
+      },
+      "24 pixels": {
+        "photos": 113,
+        "shrunken": {
+          "A": {
+            "correct": 99,
+            "photos": 113,
+            "accuracy": 0.8761061946902655,
+            "bootstrap_95": [
+              0.8245614035087719,
+              0.9243697478991597
+            ],
+            "exact_binomial_95": [
+              0.8008704553072081,
+              0.9305813281434296
+            ]
+          },
+          "B": {
+            "correct": 111,
+            "photos": 113,
+            "accuracy": 0.9823008849557522,
+            "bootstrap_95": [
+              0.956140350877193,
+              1.0
+            ],
+            "exact_binomial_95": [
+              0.937525847854856,
+              0.9978493216840143
+            ]
+          },
+          "B minus A": {
+            "difference_B_minus_A": 0.10619469026548672,
+            "bootstrap_95": [
+              0.058823529411764705,
+              0.1592920353982301
+            ]
+          }
+        },
+        "same photos before shrinking": {
+          "A": {
+            "correct": 109,
+            "photos": 113,
+            "accuracy": 0.9646017699115044,
+            "bootstrap_95": [
+              0.9292035398230089,
+              0.9913793103448276
+            ],
+            "exact_binomial_95": [
+              0.911843556770277,
+              0.9902724458195713
+            ]
+          },
+          "B": {
+            "correct": 111,
+            "photos": 113,
+            "accuracy": 0.9823008849557522,
+            "bootstrap_95": [
+              0.956140350877193,
+              1.0
+            ],
+            "exact_binomial_95": [
+              0.937525847854856,
+              0.9978493216840143
+            ]
+          },
+          "B minus A": {
+            "difference_B_minus_A": 0.017699115044247787,
+            "bootstrap_95": [
+              0.0,
+              0.045454545454545456
+            ]
+          }
+        }
+      },
+      "16 pixels": {
+        "photos": 113,
+        "shrunken": {
+          "A": {
+            "correct": 75,
+            "photos": 113,
+            "accuracy": 0.6637168141592921,
+            "bootstrap_95": [
+              0.5431034482758621,
+              0.7727272727272727
+            ],
+            "exact_binomial_95": [
+              0.5687552162567258,
+              0.7498596396389976
+            ]
+          },
+          "B": {
+            "correct": 108,
+            "photos": 113,
+            "accuracy": 0.9557522123893806,
+            "bootstrap_95": [
+              0.918918918918919,
+              0.990909090909091
+            ],
+            "exact_binomial_95": [
+              0.8997580218544154,
+              0.9854789502288139
+            ]
+          },
+          "B minus A": {
+            "difference_B_minus_A": 0.2920353982300885,
+            "bootstrap_95": [
+              0.17391304347826086,
+              0.42105263157894735
+            ]
+          }
+        },
+        "same photos before shrinking": {
+          "A": {
+            "correct": 109,
+            "photos": 113,
+            "accuracy": 0.9646017699115044,
+            "bootstrap_95": [
+              0.9292035398230089,
+              0.9913793103448276
+            ],
+            "exact_binomial_95": [
+              0.911843556770277,
+              0.9902724458195713
+            ]
+          },
+          "B": {
+            "correct": 111,
+            "photos": 113,
+            "accuracy": 0.9823008849557522,
+            "bootstrap_95": [
+              0.956140350877193,
+              1.0
+            ],
+            "exact_binomial_95": [
+              0.937525847854856,
+              0.9978493216840143
+            ]
+          },
+          "B minus A": {
+            "difference_B_minus_A": 0.017699115044247787,
+            "bootstrap_95": [
+              0.0,
+              0.045454545454545456
+            ]
+          }
+        }
+      }
+    }
+  },
+  "chosen_settings": {
+    "A": {
+      "test fold 1": {
+        "mode": "frozen",
+        "frozen": {
+          "head_lr": 0.0001,
+          "backbone_lr": null,
+          "epochs": 20,
+          "validation_correct": 85
+        },
+        "fine_tuned": {
+          "head_lr": 0.001,
+          "backbone_lr": 1e-05,
+          "epochs": 10,
+          "validation_correct": 85
+        }
+      },
+      "test fold 2": {
+        "mode": "frozen",
+        "frozen": {
+          "head_lr": 0.0001,
+          "backbone_lr": null,
+          "epochs": 5,
+          "validation_correct": 85
+        },
+        "fine_tuned": {
+          "head_lr": 0.001,
+          "backbone_lr": 1e-05,
+          "epochs": 5,
+          "validation_correct": 85
+        }
+      },
+      "test fold 3": {
+        "mode": "frozen",
+        "frozen": {
+          "head_lr": 0.0001,
+          "backbone_lr": null,
+          "epochs": 5,
+          "validation_correct": 86
+        },
+        "fine_tuned": {
+          "head_lr": 0.001,
+          "backbone_lr": 1e-05,
+          "epochs": 5,
+          "validation_correct": 86
+        }
+      },
+      "test fold 4": {
+        "mode": "frozen",
+        "frozen": {
+          "head_lr": 0.0001,
+          "backbone_lr": null,
+          "epochs": 5,
+          "validation_correct": 87
+        },
+        "fine_tuned": {
+          "head_lr": 0.001,
+          "backbone_lr": 1e-05,
+          "epochs": 5,
+          "validation_correct": 85
+        }
+      },
+      "test fold 5": {
+        "mode": "frozen",
+        "frozen": {
+          "head_lr": 0.0001,
+          "backbone_lr": null,
+          "epochs": 5,
+          "validation_correct": 87
+        },
+        "fine_tuned": {
+          "head_lr": 0.001,
+          "backbone_lr": 1e-05,
+          "epochs": 20,
+          "validation_correct": 87
+        }
+      }
+    },
+    "B": {
+      "test fold 1": {
+        "mode": "frozen",
+        "frozen": {
+          "head_lr": 0.0001,
+          "backbone_lr": null,
+          "epochs": 5,
+          "validation_correct": 89
+        },
+        "fine_tuned": {
+          "head_lr": 0.001,
+          "backbone_lr": 1e-05,
+          "epochs": 5,
+          "validation_correct": 89
+        }
+      },
+      "test fold 2": {
+        "mode": "frozen",
+        "frozen": {
+          "head_lr": 0.0001,
+          "backbone_lr": null,
+          "epochs": 5,
+          "validation_correct": 90
+        },
+        "fine_tuned": {
+          "head_lr": 0.001,
+          "backbone_lr": 1e-05,
+          "epochs": 5,
+          "validation_correct": 90
+        }
+      },
+      "test fold 3": {
+        "mode": "frozen",
+        "frozen": {
+          "head_lr": 0.0001,
+          "backbone_lr": null,
+          "epochs": 5,
+          "validation_correct": 88
+        },
+        "fine_tuned": {
+          "head_lr": 0.001,
+          "backbone_lr": 1e-05,
+          "epochs": 5,
+          "validation_correct": 88
+        }
+      },
+      "test fold 4": {
+        "mode": "frozen",
+        "frozen": {
+          "head_lr": 0.0001,
+          "backbone_lr": null,
+          "epochs": 5,
+          "validation_correct": 88
+        },
+        "fine_tuned": {
+          "head_lr": 0.001,
+          "backbone_lr": 1e-05,
+          "epochs": 5,
+          "validation_correct": 88
+        }
+      },
+      "test fold 5": {
+        "mode": "frozen",
+        "frozen": {
+          "head_lr": 0.0001,
+          "backbone_lr": null,
+          "epochs": 5,
+          "validation_correct": 89
+        },
+        "fine_tuned": {
+          "head_lr": 0.001,
+          "backbone_lr": 1e-05,
+          "epochs": 5,
+          "validation_correct": 89
+        }
+      }
+    }
+  },
+  "speed_and_memory": {
+    "A": {
+      "speed": {
+        "photos": "students",
+        "model": "senet50",
+        "gpu": "NVIDIA RTX A3000 Laptop GPU",
+        "different_photos": 25,
+        "warm_up_runs": 20,
+        "detection_on": "cpu",
+        "detection": {
+          "median_ms": 103.55,
+          "p95_ms": 236.24,
+          "runs": 200
+        },
+        "recognition": {
+          "median_ms": 17.52,
+          "p95_ms": 28.76,
+          "runs": 200
+        },
+        "test_peak_memory_mb": 160
+      },
+      "training_memory": {
+        "photos": "students",
+        "model": "senet50",
+        "batch": 16,
+        "training_peak_memory_mb": {
+          "frozen": 312,
+          "fine_tuned": 428
+        }
+      }
+    },
+    "B": {
+      "speed": {
+        "photos": "students",
+        "model": "lvface_b",
+        "gpu": "NVIDIA RTX A3000 Laptop GPU",
+        "different_photos": 25,
+        "warm_up_runs": 20,
+        "detection_on": "cpu",
+        "detection": {
+          "median_ms": 95.78,
+          "p95_ms": 212.12,
+          "runs": 200
+        },
+        "recognition": {
+          "median_ms": 27.43,
+          "p95_ms": 38.02,
+          "runs": 200
+        },
+        "test_peak_memory_mb": 475
+      },
+      "training_memory": {
+        "photos": "students",
+        "model": "lvface_b",
+        "batch": 16,
+        "training_peak_memory_mb": {
+          "frozen": 521,
+          "fine_tuned": 1077
+        }
+      }
+    }
+  }
+}
