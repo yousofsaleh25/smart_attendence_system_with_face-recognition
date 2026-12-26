@@ -1,0 +1,11 @@
+# Settings of docs/video_protocol.md, fixed before the detector ran on either clip. Detection uses configs/detection.yaml.
+clips: [test2, test]
+
+tracks:
+  # A face joins the track whose last box overlaps it most. Every face gets a track, so none is chosen by size.
+  min_overlap: 0.3  # Intersection over union
+  max_gap_frames: 15  # Half a second. After a longer gap a new track starts.
+
+sheet:
+  faces: 12  # At most this many faces per contact sheet, evenly spread over the track
+  box_scale: 2.0

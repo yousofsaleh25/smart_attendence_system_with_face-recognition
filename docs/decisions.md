@@ -158,3 +158,10 @@ Important choices, with the date and the reason. Newest last.
     87. In the original run frozen was preferred in all five folds. LVFace-B stays frozen in all five.
   - To score a student run, `HEAD` must be public. For version 2 it may be ahead of the public commit by the two SHA-256
     records and by nothing else.
+
+## Phase 6, 2026-12-26: preparation of the video pilot
+
+- The protocol is a draft in `docs/video_protocol.md`. No recognition model has run on a clip.
+- The face detector ran on both clips before the tracking settings were committed, although the plan was to commit them first. The
+  settings were not changed after it ran.
+- "Cannot tell" was added to the labels, so that an unclear face is not called unknown.
