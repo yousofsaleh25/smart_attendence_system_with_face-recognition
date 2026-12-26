@@ -143,6 +143,29 @@ The [dataset page](https://fei.edu.br/~cet/facedatabase.html), read on 2026-12-2
 
 It asks users to cite C. E. Thomaz and G. A. Giraldi, Image and Vision Computing, 28(6), 902-913, 2010.
 
+## SCface (planned second experiment, not requested or downloaded)
+
+The [release agreement](https://www.scface.org/SCface_release_agreement.pdf), read on 2026-12-26, says among other things:
+
+> The SCface database will not be further distributed, published, copied, or further disseminated in any way or form
+> whatsoever, whether for profit or not. This includes further distributing, copying or disseminating to a facility or
+> organization unit in the requesting university, organization, or company. SCface images may be used to create new images
+> but the downloaded images will not be modified.
+
+> For legal reasons and for the privacy of the database participants, images that can appear in reports, papers, and other
+> documents published or released are those with subjectID: 001, 002, 045 or 102 in the SCface database.
+
+> All the images will be used for the purpose of academic or scientific research only.
+
+- The website says that the agreement "should be signed by a full-time staff member (that is, student is not acceptable)".
+- Required acknowledgement: "Portions of the research in this paper use the SCface database of facial images. Credit is hereby
+  given to the University of Zagreb, Faculty of Electrical Engineering and Computing for providing the database of facial
+  images."
+- Required citation: Mislav Grgic, Kresimir Delac, Sonja Grgic, SCface - surveillance cameras face database, Multimedia Tools
+  and Applications Journal, Vol. 51, No. 3, February 2011, pp. 863-879.
+- A copy of every published paper that uses the database must be sent to Prof. Mislav Grgic, who also has the final say on
+  what the agreement means.
+
 ## MIT text shared by LVFace, AdaFace, keras-vggface and facenet-pytorch
 
 The wording after the copyright line is identical in all four files.

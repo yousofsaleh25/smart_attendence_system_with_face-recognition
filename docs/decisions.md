@@ -68,7 +68,8 @@ Important choices, with the date and the reason. Newest last.
     backbone. One step raises the loss from 2e-5 to 3.9. This also happens with shuffled labels, whose gradients are large.
 - **Practice run: 43 of 44 checks pass and one fails** (`results/practice_checks.json`). For LVFace in frozen mode with
   correct labels, the loss rose from 1.07e-7 to 1.23e-7. The cause is given above. The check and its limit were not changed.
-  The student smoke run waits for the user's decision.
+  The user accepted this failure, because the evidence shows a starting loss close to zero and not a bug. It stays recorded
+  as failed.
   - Both models get every public photo right in both modes, and also without training. The public photos are too easy to
     show whether training helps.
   - Accuracy did not notice swapped channels or a shifted crop: it stayed at 100%. Only the direct input checks did.
@@ -79,3 +80,6 @@ Important choices, with the date and the reason. Newest last.
 - **A student run** starts only from a clean, public commit, and continues only with the same code and settings. Model B
   runs only after model A's files are recorded, with the same code.
 - **Smaller faces, corrected.** See the changes at the end of the evaluation plan.
+- **A second experiment on SCface** is planned in `docs/scface_plan.md`: small faces from surveillance cameras, pretrained models
+  only, descriptive. The user added it after the practice run showed that easy photos cannot separate the models, and before
+  any face recognition model ran on student photos. The student experiment does not change.
