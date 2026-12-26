@@ -83,3 +83,9 @@ Important choices, with the date and the reason. Newest last.
 - **A second experiment on SCface** is planned in `docs/scface_plan.md`: small faces from surveillance cameras, pretrained models
   only, descriptive. The user added it after the practice run showed that easy photos cannot separate the models, and before
   any face recognition model ran on student photos. The student experiment does not change.
+- **Smoke run of model A on student training photos: passed.** One epoch for each setting on the 91 training photos of test
+  fold 1. Only loss, memory and time were shown. The limits were set by the user beforehand.
+  - Every loss is finite. In frozen mode the loss is 0.005 and 0.006, below the limit of 3.2. In fine-tuned mode it is 0.011 at
+    the lower rate and 3.49 at the higher rate, the same jump as on the public photos.
+  - Peak GPU memory is 428 MB, below 5 GB. The full run is estimated at about 12 minutes, below 2 hours, from the practice run
+    with the same number of photos.
