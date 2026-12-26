@@ -1,0 +1,9 @@
+{
+  "photos": "students",
+  "model": "senet50",
+  "batch": 16,
+  "training_peak_memory_mb": {
+    "frozen": 312,
+    "fine_tuned": 428
+  }
+}

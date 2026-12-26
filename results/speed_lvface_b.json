@@ -1,0 +1,19 @@
+{
+  "photos": "students",
+  "model": "lvface_b",
+  "gpu": "NVIDIA RTX A3000 Laptop GPU",
+  "different_photos": 25,
+  "warm_up_runs": 20,
+  "detection_on": "cpu",
+  "detection": {
+    "median_ms": 95.78,
+    "p95_ms": 212.12,
+    "runs": 200
+  },
+  "recognition": {
+    "median_ms": 27.43,
+    "p95_ms": 38.02,
+    "runs": 200
+  },
+  "test_peak_memory_mb": 475
+}

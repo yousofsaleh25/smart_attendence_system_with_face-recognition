@@ -1,0 +1,9 @@
+{
+  "photos": "students",
+  "model": "lvface_b",
+  "batch": 16,
+  "training_peak_memory_mb": {
+    "frozen": 521,
+    "fine_tuned": 1077
+  }
+}
