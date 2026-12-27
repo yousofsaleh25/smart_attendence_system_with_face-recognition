@@ -8,6 +8,7 @@ Read on 2026-12-26. Quotes are exact. This is a record of what the sources say, 
 | AdaFace | MIT | Non-commercial research | Yes |
 | keras-vggface | MIT | Refers to the Oxford web page | No, that page has no weights licence |
 | facenet-pytorch (MTCNN) | MIT | No separate licence stated | Mostly |
+| AdaFace IR-101, WebFace12M (model C) | MIT | Non-commercial research, and the terms of its training photos | Mostly |
 | VGGFace2 | none found | No licence found for the models; the dataset has two conflicting ones | No |
 
 What this means for the paper: research use of both model families is supported by what the sources say, but
@@ -57,6 +58,19 @@ both parts:
 > Copyright (c) 2022 Minchul Kim
 
 The rest is the MIT text given at the end of this file. The README says the same about the weights.
+
+## AdaFace IR-101 trained on WebFace12M (model C)
+
+Added on 2026-12-27. The weights come from the author's
+[Hugging Face release](https://huggingface.co/minchul/cvlface_adaface_ir101_webface12m/tree/54f602a0737bd1ee4a4e7e9fd089a485f397fefd).
+The AdaFace README calls CVLFace, to which this release belongs, "the **new official repository** for AdaFace". The
+[CVLFace code](https://github.com/mk-minchul/CVLface/blob/308142aa50adf2e187711354f7524635d3414f1e/LICENSE) is under the MIT licence, "Copyright (c) 2022
+Minchul Kim". The model card names no licence for the weights and says:
+
+> Please cite the orignal paper and follow the license of the training dataset.
+
+We follow the stricter reading: the AdaFace terms above, non-commercial research only. The training photos are part of WebFace260M, whose
+[paper](https://arxiv.org/abs/2103.04098) says that access is given to applicants who sign a licence, "for research purposes only".
 
 ## keras-vggface
 
@@ -165,6 +179,36 @@ The [release agreement](https://www.scface.org/SCface_release_agreement.pdf), re
   and Applications Journal, Vol. 51, No. 3, February 2011, pp. 863-879.
 - A copy of every published paper that uses the database must be sent to Prof. Mislav Grgic, who also has the final say on
   what the agreement means.
+
+## ChokePoint (public experiment 2)
+
+Read on 2026-12-27. The [Zenodo record](https://zenodo.org/records/815657) states the licence `cc-by-nc-4.0`, Creative Commons
+Attribution-NonCommercial 4.0 International. The [dataset's own site](https://arma.sourceforge.net/chokepoint/) has other terms and names no
+Creative Commons licence:
+
+> This dataset ('Licensed Material') is made available to the scientific community for non-commercial research purposes such as academic
+> research, teaching, scientific publications or personal experimentation.
+
+> Licensee must include a reference to NICTA and the following publication in any published work that makes use of the Licensed Material: Y.
+> Wong, S. Chen, S. Mau, C. Sanderson, B.C. Lovell Patch-based Probabilistic Image Quality Assessment for Face Selection and Improved
+> Video-based Face Recognition IEEE Biometrics Workshop, Computer Vision and Pattern Recognition (CVPR) Workshops , pages 81-88. IEEE, June 2011.
+
+> Licensee may not use or distribute the Licensed Material or any derivative work for commercial purposes
+
+We follow both: non-commercial research, with the citation and a reference to NICTA. No image is redistributed. The arXiv version of the paper gives
+the pages as 74-81.
+
+## Pgu-Face (public experiment 1)
+
+Read on 2026-12-27. The [Mendeley Data record](https://data.mendeley.com/datasets/znpyrgbfdr/1) states CC BY 4.0:
+
+> You can share, copy and modify this dataset so long as you give appropriate credit, provide a link to the CC BY license, and indicate if changes
+> were made, but you may not do so in a way that suggests the rights holder has endorsed you or your use of the dataset. Note that further
+> permission may be required for any content within the dataset that is identified as belonging to a third party.
+
+Citations: the dataset, S. R. Salari and H. Rostami, Pgu-Face: a dataset of partially covered facial images, Mendeley Data, V1, 2016,
+doi 10.17632/znpyrgbfdr.1; and the paper, S. R. Salari and H. Rostami, Pgu-Face: A dataset of partially covered facial images, Data in Brief 9,
+288-291, 2016, doi 10.1016/j.dib.2016.09.002.
 
 ## MIT text shared by LVFace, AdaFace, keras-vggface and facenet-pytorch
 

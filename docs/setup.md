@@ -149,7 +149,49 @@ command. No accuracy is shown.
 & $py scripts/measure_speed.py students senet50            # results/speed_senet50.json
 ```
 
-## 8. Scoring both models
+## 8. Public experiments
+
+The plan is in `docs/public_plan.md`, and `docs/public_data.md` says where the data come from. Put the downloaded files in
+`$w\public\chokepoint\download\` and `$w\public\pguface\download\`, beside the records `zenodo_record.json` and `files.json` of the two sites.
+Model C needs its weights and one code file from the release named in `configs/adaface.json`:
+
+```powershell
+$c = Get-Content configs/adaface.json -Raw | ConvertFrom-Json
+curl.exe -fL -o "$w\weights\$($c.file)" $c.source
+curl.exe -fL --create-dirs -o "$w\repos\adaface_ir101_webface12m\$($c.code_file)" "$($c.code)/resolve/$($c.code_commit)/$($c.code_file)"
+```
+
+**If Windows blocks PyTorch** ("An Application Control policy has blocked this file"), leave the security setting alone and use Ubuntu under
+WSL2. `configs/main_linux.lock.txt` has the same versions as `configs/main.lock.txt`. With the variables of section 3:
+
+```bash
+uv venv --python 3.11 --managed-python $ATTENDANCE_WORK/envs/main_linux
+uv pip sync configs/main_linux.lock.txt --python $ATTENDANCE_WORK/envs/main_linux/bin/python --torch-backend cu124 --require-hashes
+```
+
+The commands are the same on both systems. Checks and tests, which need no new data:
+
+```bash
+py=$ATTENDANCE_WORK/envs/main_linux/bin/python
+$py tests/test_public.py
+$py scripts/practice_public.py build                       # imitation datasets from the FEI photos
+$py scripts/detect_public.py practice_pguface photos       # also practice_chokepoint with stills, portal1 and portal2
+$py scripts/run_public.py practice A                       # also B and C
+$py scripts/check_public_models.py input                   # also same, pipeline and, last, report
+```
+
+The datasets. Recognition starts only when the plan is approved and public:
+
+```bash
+$py scripts/prepare_public.py extract                      # checksums, then unpacking
+$py scripts/prepare_public.py count                        # results/public_data.json
+$py scripts/detect_public.py chokepoint portal1            # also portal2 and stills; pguface photos
+$py scripts/run_public.py public A                         # also B and C; and: students C
+$py scripts/run_public.py record                           # commit results/public/predictions.json at once
+$py scripts/score_public.py public --score                 # once
+```
+
+## 9. Scoring both models
 
 `scripts/compare.py` scores both models together. The practice photos may be scored at any time:
 

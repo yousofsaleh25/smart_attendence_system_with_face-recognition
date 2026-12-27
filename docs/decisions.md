@@ -174,3 +174,15 @@ Important choices, with the date and the reason. Newest last.
   had marked present.
 - `docs/evaluation_plan.md` mentions a video pilot. That plan is frozen and stays unedited. This entry replaces that part.
 - The study therefore has no evidence from classroom video, and it does not test the rejection of unknown people.
+
+## Phase 7, 2026-12-27: two public datasets and a third model
+
+- **Added by the user after the student results were known,** because those could not separate the models: Pgu-Face, ChokePoint and
+  AdaFace as model C. The plan is `docs/public_plan.md`, with a list of the choices that the user has to approve. The student results
+  stay as they are. SCface is now optional.
+- **The new code is separate** (`src/publicsets/`). Every file in `src/attendance/` belongs to the fingerprint of the student runs, and a test checks
+  that it did not change.
+- **Windows began to block PyTorch** on this day: Smart App Control refuses `torch_cuda.dll`. The file is unchanged. The security setting
+  was not touched. The work moved to Ubuntu under WSL2 with the same package versions (`configs/main_linux.lock.txt`), the way that
+  the user chose for TensorFlow in phase 1.
+- **AdaFace weights** come from the author's Hugging Face release, which expects RGB. The older files on Google Drive expect BGR.
