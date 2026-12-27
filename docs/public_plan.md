@@ -1,7 +1,10 @@
 # Plan for two public experiments and a third model
 
-Status: **waiting for the user's approval.** No face recognition model has run on Pgu-Face or ChokePoint in this study, and
-model C has not run on any student photo. The code refuses to do either until this line says approved and is public.
+Status: **approved by the user on 2026-12-27.** At that time, no face recognition model had run on Pgu-Face or ChokePoint in this study,
+and model C had not run on any student photo. The code refuses to do either unless this line says approved and is public.
+
+**Changed with the approval, before any result:** the rule for the verdict "not met", and one named main comparison of A and B on
+ChokePoint. Both are marked below.
 
 ## Why this was added, and when
 
@@ -81,8 +84,15 @@ Also reported: how often the right person is the most similar one, without any t
 **Threshold rule.** For each model, the lowest threshold at which, at portal 1, at most 1% of left-out passages are accepted **and**
 at most 1% of enrolled people are falsely present. It is saved before any image of portal 2 is used, and never changed.
 
-**Targets, set by the user:** at most 5% missed and at most 1% falsely present. A rate above its target is **"not met"**. A rate at
-or below it is **"not established"**, because these recordings cannot show that it would hold elsewhere. There is no third verdict.
+**Targets, set by the user:** at most 5% missed and at most 1% falsely present. *(Changed on 2026-12-27, before any result.)* A target is
+**"not met"** only if the whole 95% bootstrap interval of the rate is above it. Otherwise it is **"not established"**, because these
+recordings cannot show that it would hold elsewhere. There is no third verdict. Beside each verdict stands whether the observed rate
+was above the target. The interval of "falsely present" is too narrow (see the limits), so its verdict needs caution, and the result says so.
+
+**Main comparison of A and B.** *(Added on 2026-12-27, before any result.)* The difference in the **missed** rate, B minus A, at portal 2 with all
+cameras, each model at its own threshold from portal 1. The difference in "falsely present" stands directly beside it, because a model
+can miss fewer people by accepting more. We say that the models differ in missed passages only if the 95% bootstrap interval excludes zero.
+An interval that ends at zero does not exclude it. All other differences are descriptive.
 
 **Intervals.** Walks of one person are related, so 10,000 bootstrap samples draw whole people (seed 42). There is **no p-value**.
 Beside each rate stands the number of people with at least one error, with an exact binomial interval. With 25 people, no error at all
@@ -97,7 +107,7 @@ and more). In these, the right person must be the most similar, and a missed fac
 1. The user approves this plan, and it is pushed. Only then may a recognition model run on the new data.
 2. The models run on both datasets, and C on the student photos. Scores are saved outside the repository and not counted.
 3. The SHA-256 of every file is committed (`results/public/predictions.json`).
-4. `scripts/score_public.py` checks them and counts the errors of all three models together, once.
+4. `scripts/score_public.py` checks them, counts the errors of all three models together, once, and writes the conclusions itself.
 
 After step 1, nothing changes without the user's approval and a dated note here, and the paper reports it.
 
@@ -121,7 +131,7 @@ mobile phones and were taken close up. The detector's choice cannot be checked, 
 - 15 passages have no labels, 14 of them from one camera in one sequence. They are not counted.
 - The dataset's site sets its own terms, and Zenodo states CC BY-NC 4.0. Both allow non-commercial research.
 
-## Choices made while writing this plan, for the user to approve
+## Choices made while writing this plan, approved by the user on 2026-12-27
 
 1. **C's weights:** WebFace12M rather than WebFace4M, because its size is closest to B's training data.
 2. **C on the student photos** is reported for the original and the corrected version.
@@ -134,7 +144,7 @@ mobile phones and were taken close up. The detector's choice cannot be checked, 
 7. **The threshold rule** limits both kinds of false marks to 1% at portal 1. The user gave this limit only for people falsely present.
 8. **A frame counts as missed** if the largest box does not hold every labelled eye, even if another box does.
 9. **Two damaged images** of ChokePoint count as missed frames, instead of being repaired or left out. Found on 2026-12-27.
-10. **"Not met"** depends on the observed rate, not on its interval.
+10. **"Not met"** needs the whole interval above the target. The draft used the observed rate alone, and the user changed this.
 11. **The groups of eye distance** were chosen from the labels alone.
 12. **Order:** each model runs on Pgu-Face first, then on ChokePoint. Nothing is counted until all are finished.
 13. **System:** see `docs/public_data.md`, section "Running the models".

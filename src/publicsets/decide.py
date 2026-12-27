@@ -80,9 +80,17 @@ def choose_threshold(scores, walker, session, people, limit):
     raise ValueError("no threshold keeps the limit")
 
 
-def verdict(rate, target):
-    """The only two verdicts of the plan. A rate at or below the target proves nothing beyond these recordings."""
-    return "not met" if rate > target else "not established"
+TINY = 1e-9  # An interval end this close to a limit lies on it. Rounding in the last digit must not decide.
+
+
+def verdict(rate, interval, target):
+    """The only two verdicts of the plan. "Not met" needs the whole interval above the target."""
+    return {"verdict": "not met" if interval[0] > target + TINY else "not established", "observed_rate_is_above_target": bool(rate > target + TINY)}
+
+
+def excludes_zero(interval):
+    """An interval that ends at zero does not exclude it."""
+    return bool(interval[0] > TINY or interval[1] < -TINY)
 
 
 def holm(p_values):

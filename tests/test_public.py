@@ -136,8 +136,38 @@ class StatisticsTest(unittest.TestCase):
         self.assertGreater(decide.holm([mcnemar(0, 6), 1.0])[0], 0.05)  # 2 x 0.03125
         self.assertLess(decide.holm([mcnemar(0, 7), 1.0])[0], 0.05)     # 2 x 0.015625
 
-    def test_only_two_verdicts(self):
-        self.assertEqual([decide.verdict(r, 0.05) for r in (0.0, 0.05, 0.0501)], ["not established", "not established", "not met"])
+    def test_not_met_needs_the_whole_interval_above_the_target(self):
+        say = lambda rate, low, high: tuple(decide.verdict(rate, [low, high], 0.05).values())
+        self.assertEqual(say(0.10, 0.06, 0.15), ("not met", True))           # Above
+        self.assertEqual(say(0.08, 0.04, 0.12), ("not established", True))   # Across, observed rate above
+        self.assertEqual(say(0.03, 0.01, 0.07), ("not established", False))  # Across, observed rate below
+        self.assertEqual(say(0.01, 0.00, 0.03), ("not established", False))  # Below
+        self.assertEqual(say(0.08, 0.05, 0.12), ("not established", True))   # Begins at the target
+        self.assertEqual(say(0.05, 0.05 + 1e-17, 0.12), ("not established", False))
+
+    def test_the_script_writes_each_verdict(self):
+        from score_public import judge
+
+        result = {"rate": 0.08, "count": 48, "of": 600, "bootstrap_95": [0.04, 0.12]}
+        missed, present = judge("missed", result, 0.05), judge("falsely_present", result, 0.01)
+        self.assertEqual(missed["text"], "Target of at most 5% missed: not established. The observed rate, 8.0% (48 of 600), was above the target; 95% bootstrap interval 4.0 to 12.0%.")
+        self.assertIn("at most 1% falsely present: not met.", present["text"])
+        self.assertIn("too narrow", present["text"])
+        self.assertIn("was not above the target", judge("missed", result | {"rate": 0.02}, 0.05)["text"])
+
+    def test_main_comparison_at_chokepoint(self):
+        from score_public import main_comparison
+
+        change = lambda d, low, high: {"difference": d, "bootstrap_95": [low, high]}
+        present = change(0.02, 0.01, 0.03)
+        compare = lambda *d: main_comparison(change(*d), present)
+        self.assertTrue(compare(-0.05, -0.08, -0.01)["text"].startswith("Model B missed fewer"))
+        self.assertTrue(compare(0.05, 0.01, 0.08)["text"].startswith("Model A missed fewer"))
+        for ends_at_or_crosses_zero in ((-0.05, -0.08, 0.0), (0.05, 0.0, 0.08), (0.01, -0.02, 0.04), (0.0, 0.0, 0.0), (-0.05, -0.08, -1e-17)):
+            result = compare(*ends_at_or_crosses_zero)
+            self.assertFalse(result["difference_claimed"])
+            self.assertIn("do not show that the models differ", result["text"])
+        self.assertIn("falsely present was +2.0 points", compare(-0.05, -0.08, -0.01)["text"])  # Always beside it
 
     def test_conclusion_needs_both_conditions(self):
         from score_public import conclusion
@@ -353,10 +383,6 @@ class GateTest(unittest.TestCase):
             self.git("push", "-q", "origin", "main")
             with self.assertRaisesRegex(ValueError, "not marked as approved"):
                 self.check()
-
-    def test_the_real_plan_is_checked_too(self):
-        """Fails when the real plan is approved. Then delete this test: it has done its work."""
-        self.assertNotRegex((ROOT / "docs/public_plan.md").read_text("utf-8"), r"(?m)^Status: \*\*approved by the user on")
 
 
 class RecordTest(unittest.TestCase):

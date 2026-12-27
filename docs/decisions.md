@@ -178,10 +178,13 @@ Important choices, with the date and the reason. Newest last.
 ## Phase 7, 2026-12-27: two public datasets and a third model
 
 - **Added by the user after the student results were known,** because those could not separate the models: Pgu-Face, ChokePoint and
-  AdaFace as model C. The plan is `docs/public_plan.md`, with a list of the choices that the user has to approve. The student results
+  AdaFace as model C. The plan is `docs/public_plan.md`, with a list of the choices that the user approved. The student results
   stay as they are. SCface is now optional.
 - **The new code is separate** (`src/publicsets/`). Every file in `src/attendance/` belongs to the fingerprint of the student runs, and a test checks
   that it did not change.
+- **The user approved the plan on 2026-12-27 with two changes, before any recognition model ran on the new data.** (1) "Not met" now needs the
+  whole 95% interval above the target; the draft used the observed rate. (2) The main comparison of A and B on ChokePoint is the difference
+  in missed passages at portal 2, with the difference in people falsely present beside it.
 - **Windows began to block PyTorch** on this day: Smart App Control refuses `torch_cuda.dll`. The file is unchanged. The security setting
   was not touched. The work moved to Ubuntu under WSL2 with the same package versions (`configs/main_linux.lock.txt`), the way that
   the user chose for TensorFlow in phase 1.

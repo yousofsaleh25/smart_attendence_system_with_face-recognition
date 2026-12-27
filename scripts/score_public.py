@@ -24,7 +24,7 @@ from attendance.scoring import top_people
 from paired_stats import ALPHA, binomial_interval, bootstrap_interval, draw_people, mcnemar
 from publicsets.chokepoint import people
 from publicsets.data import CONFIG, ROOTS, labels
-from publicsets.decide import best, count, holm, verdict
+from publicsets.decide import best, count, excludes_zero, holm, verdict
 from publicsets.predict import table, threshold_from
 from run_experiment import git
 from run_public import RECORD, RUNS, approved_commit, digest_of
@@ -51,7 +51,7 @@ def conclusion(only_a, only_b, adjusted, change):
     low, high = change["bootstrap_95"]
     numbers = (f"Holm-adjusted exact McNemar p = {adjusted:.4f}, difference B minus A = {100 * change['difference']:+.1f} points, "
                f"95% bootstrap interval {100 * low:+.1f} to {100 * high:+.1f} points")
-    if adjusted < ALPHA and (low > 0 or high < 0):
+    if adjusted < ALPHA and excludes_zero((low, high)):
         better, worse = ("B", "A") if change["difference"] > 0 else ("A", "B")
         return {"difference_claimed": True, "text": f"Model {better} recognised more of these photos than model {worse} ({numbers}). This applies to these people and photos only."}
     return {"difference_claimed": False, "text": f"These photos cannot separate the two models ({numbers}). This does not show that the models are equal."}
@@ -97,6 +97,28 @@ def score_pguface(root, folders):
 
 
 # ChokePoint
+
+def judge(kind, result, target):
+    """One verdict on one target, as a sentence."""
+    entry, (low, high) = verdict(result["rate"], result["bootstrap_95"], target), result["bootstrap_95"]
+    caution = " This interval is too narrow, because it draws only the absent people, so the verdict needs caution." if kind == "falsely_present" else ""
+    entry["text"] = (f"Target of at most {100 * target:g}% {kind.replace('_', ' ')}: {entry['verdict']}. The observed rate, {100 * result['rate']:.1f}% ({result['count']} of {result['of']}), "
+                     f"was {'above' if entry['observed_rate_is_above_target'] else 'not above'} the target; 95% bootstrap interval {100 * low:.1f} to {100 * high:.1f}%.{caution}")
+    return entry
+
+
+def main_comparison(missed, present):
+    """The only two conclusions the plan allows about A and B at ChokePoint. Both differences are B minus A."""
+    show = lambda d: f"{100 * d['difference']:+.1f} points, 95% bootstrap interval {100 * d['bootstrap_95'][0]:+.1f} to {100 * d['bootstrap_95'][1]:+.1f} points"
+    differ = excludes_zero(missed["bootstrap_95"])
+    if differ:
+        fewer, more = ("B", "A") if missed["difference"] < 0 else ("A", "B")
+        text = f"Model {fewer} missed fewer passages of enrolled people than model {more} (B minus A: {show(missed)})."
+    else:
+        text = f"These recordings do not show that the models differ in missed passages (B minus A: {show(missed)}). This does not show that they are equal."
+    text += f" The difference in people falsely present was {show(present)}; that interval is too narrow. A model can miss fewer people by accepting more. This applies to these people and doorways only."
+    return {"measure": "missed, B minus A, portal 2, all cameras", "missed": missed, "falsely_present": present, "difference_claimed": differ, "text": text}
+
 
 KINDS = {"missed": "passages", "falsely_present": "sessions", "left_out": "passages"}
 
@@ -150,7 +172,7 @@ def score_chokepoint(root, folders):
             errors[m, name] = count(scores[keep], walkers[keep], sessions[keep], size, threshold)
             entry[name] = summary(errors[m, name], draws)
         main = entry["portal 2, all cameras"]
-        entry["verdicts"] = {f"at most {100 * settings['targets'][k]:g}% {k}": verdict(main[k]["rate"], settings["targets"][k]) for k in settings["targets"]}
+        entry["verdicts"] = {k: judge(k, main[k], target) for k, target in settings["targets"].items()}
         known = np.array([p.person in enrolled for p in second])
         for day, take in (("2010-05-14", "1"), ("2010-05-31", "2")):
             keep = known & np.array([p.take == take for p in second])
@@ -165,6 +187,8 @@ def score_chokepoint(root, folders):
     report["passages_without_a_usable_face"] = {f"portal {n}": len(ps) - len(read_scores(folders["A"] / f"chokepoint/portal{n}.csv")) for n, ps in (("1", first), ("2", second))}
     report["differences"] = {f"{x} minus {y}": {k: difference(errors[x, name][k], errors[y, name][k], errors[x, name][total], draws)
                                                 for k, total in {**KINDS, "right_person_is_closest": "passages"}.items()} for x, y in PAIRS}
+    main = report["differences"]["B minus A"]
+    report["main_comparison_of_A_and_B"] = main_comparison(main["missed"], main["falsely_present"])
     return report, lines
 
 
@@ -229,7 +253,7 @@ def main():
     for name, report in (("pguface", pguface), ("chokepoint", chokepoint), ("students_model_c", score_students(runs["students_C"]))):
         write_whole(output / f"{name}.json", (json.dumps(report, indent=2) + "\n").encode())
     print(json.dumps({c: pguface[c]["main_test"] for c in CONFIG["pguface"]["main_tests"]}, indent=1))
-    print(json.dumps({m: e["verdicts"] for m, e in chokepoint["models"].items()}, indent=1))
+    print(json.dumps({**{m: e["verdicts"] for m, e in chokepoint["models"].items()}, "main": chokepoint["main_comparison_of_A_and_B"]}, indent=1))
     return 0
 
 
