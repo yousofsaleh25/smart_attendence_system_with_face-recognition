@@ -1,0 +1,160 @@
+{
+  "data": "Public FEI photos. These numbers test the code and are not results of the study.",
+  "input": {
+    "system": "Linux",
+    "torch": "2.6.0+cu124",
+    "photos": 113,
+    "embedding_size": 512,
+    "parameters": 65150912,
+    "input_variants": {
+      "RGB in [-1, 1], as planned": {
+        "same_person": 0.9157,
+        "different_people": 0.0332,
+        "separation": 16.67,
+        "nearest_is_same_person": 1.0
+      },
+      "colours swapped (BGR)": {
+        "same_person": 0.8981,
+        "different_people": 0.0241,
+        "separation": 15.32,
+        "nearest_is_same_person": 1.0
+      },
+      "crop moved by 12 pixels": {
+        "same_person": 0.8875,
+        "different_people": 0.0396,
+        "separation": 14.69,
+        "nearest_is_same_person": 1.0
+      },
+      "not aligned: upside down": {
+        "same_person": 0.8659,
+        "different_people": 0.6127,
+        "separation": 3.4,
+        "nearest_is_same_person": 1.0
+      },
+      "values in [0, 1]": {
+        "same_person": 0.9135,
+        "different_people": 0.0302,
+        "separation": 16.53,
+        "nearest_is_same_person": 1.0
+      },
+      "values in [0, 255]": {
+        "same_person": 0.9347,
+        "different_people": 0.8714,
+        "separation": 1.15,
+        "nearest_is_same_person": 0.6195
+      }
+    },
+    "checks": {
+      "every weight has a place in the model and none is left over": true,
+      "the prepared input equals (x / 255 - 0.5) / 0.5 in RGB order": true,
+      "the two parts together equal the whole model": true,
+      "a photo gives the same embedding alone and in a batch (cosine above 0.99999)": true,
+      "the crop uses AdaFace's own five points (0.001 pixel)": true,
+      "every changed input separates people worse than the planned one": true
+    }
+  },
+  "same": {
+    "system": "Linux",
+    "torch": "2.6.0+cu124",
+    "no_training_A_and_B": {
+      "A": {
+        "photos": 113,
+        "same_closest_person": 113,
+        "largest_difference_in_cosine": 1.6650390695834478e-09
+      },
+      "B": {
+        "photos": 113,
+        "same_closest_person": 113,
+        "largest_difference_in_cosine": 1.6162109280533818e-09
+      }
+    },
+    "model_C": {
+      "photos": 113,
+      "right": 113
+    },
+    "detector": {
+      "photos": 19,
+      "largest_move_in_pixels": 0.005
+    },
+    "checks": {
+      "A and B repeat the earlier practice run (cosine within 0.001, same people)": true,
+      "model C is right on at least 90% of the practice photos": true,
+      "the detector finds the same boxes as before (0.1 pixel)": true
+    }
+  },
+  "pipeline": {
+    "system": "Linux",
+    "torch": "2.6.0+cu124",
+    "people": {
+      "pguface": 50,
+      "chokepoint": 29
+    },
+    "passages": 648,
+    "pguface_accuracy": {
+      "session2_bare": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": 1.0
+      },
+      "session2_sunglasses": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": 1.0
+      },
+      "session1_sunglasses": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": 1.0
+      }
+    },
+    "chokepoint_portal_2": {
+      "A": {
+        "closest_right": 1.0,
+        "missed": 0.0,
+        "falsely_present": 0.0,
+        "left_out": 0.007,
+        "unknown_accepted": [
+          "0 of 12",
+          "0 of 12",
+          "0 of 12",
+          "0 of 12"
+        ]
+      },
+      "B": {
+        "closest_right": 1.0,
+        "missed": 0.0,
+        "falsely_present": 0.003,
+        "left_out": 0.013,
+        "unknown_accepted": [
+          "0 of 12",
+          "1 of 12",
+          "0 of 12",
+          "0 of 12"
+        ]
+      },
+      "C": {
+        "closest_right": 1.0,
+        "missed": 0.0,
+        "falsely_present": 0.0,
+        "left_out": 0.013,
+        "unknown_accepted": [
+          "0 of 12",
+          "0 of 12",
+          "0 of 12",
+          "0 of 12"
+        ]
+      }
+    },
+    "shuffled_names": {
+      "A": 0.036,
+      "B": 0.041,
+      "C": 0.039
+    },
+    "checks": {
+      "at least 90% right without a bar over the eyes": true,
+      "the right person is closest in at least 90% of passages": true,
+      "at portal 1 the threshold keeps both kinds of false marks at 1%": true,
+      "with shuffled names at most 8% are right (chance is 4%)": true
+    }
+  }
+}
