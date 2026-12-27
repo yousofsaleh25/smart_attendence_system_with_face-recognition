@@ -13,4 +13,6 @@ chokepoint:
   # The camera with the most frontal view of each sequence, from the dataset's README.txt
   frontal: {P1E_S1: 1, P1E_S2: 2, P1E_S3: 3, P1E_S4: 1, P1L_S1: 1, P1L_S2: 2, P1L_S3: 3, P1L_S4: 1,
             P2E_S1: 3, P2E_S2: 2, P2E_S3: 1, P2E_S4: 2, P2L_S1: 1, P2L_S2: 2, P2L_S3: 3, P2L_S4: 2}
+  # Cut off in the published archive itself. They count as frames without a face. Any other unreadable image stops the script.
+  unreadable: [P2E_S1_C3.2/00000211, P2E_S1_C3.2/00000399]
   eye_distance_edges: [20, 30, 40, 60]  # Pixels. Groups: below 20, 20 to 30, 30 to 40, 40 to 60, 60 and more

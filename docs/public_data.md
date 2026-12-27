@@ -50,6 +50,8 @@ Nobody tries to find out who the people are. The paper shows none of their faces
 - **Two labels have only one eye:** frames 2119 and 2557 of P2E_S3_C1.1.
 - The number of labelled frames, 72,291, is higher than the 64,204 face images that the dataset's page states. The page does not say why.
 - There is never more than one labelled person in a frame.
+- **Two labelled images are damaged in the published archive:** frames 211 and 399 of P2E_S1_C3.2 end too early and cannot be read. The
+  archive has the right checksum, and the unpacked files equal its content. All other labelled images are complete.
 - P2E_S5 and P2L_S5, the crowded sequences, have no labels.
 
 ## Pgu-Face

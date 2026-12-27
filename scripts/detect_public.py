@@ -28,7 +28,7 @@ from publicsets.chokepoint import is_labelled_person, people
 from publicsets.data import COLUMNS, CONFIG, ROOTS, items, labels, read_image
 from run_experiment import git
 
-BLOCK, WORKERS = 250, 8
+BLOCK, WORKERS = 250, 4  # Eight processes were hardly faster and filled the memory.
 SETTINGS = yaml.safe_load((ROOT / "configs/detection.yaml").read_text("utf-8"))["detector"]
 detector = None
 
@@ -47,6 +47,8 @@ def one(item):
     from attendance.faces import detect
 
     key, path, eyes = item
+    if key in CONFIG["chokepoint"]["unreadable"]:
+        return {"key": key, "faces_found": 0, "usable": "no", "another_box_fits": "no"}
     image = read_image(path)
     faces = detect(detector, image)
     row = {"key": key, "faces_found": len(faces), "width": image.shape[1], "height": image.shape[0], "usable": "no", "another_box_fits": "no"}
@@ -117,6 +119,7 @@ def summary(root, dataset):
             "by_camera": {c: tally([rows[f.key] for p in chosen if p.camera == c for f in p.frames]) for c in "123"},
             "by_direction": {n: tally([rows[f.key] for p in chosen if p.direction == d for f in p.frames]) for n, d in (("entering", "E"), ("leaving", "L"))},
             "by_labelled_eye_distance_in_pixels": {n: tally(r) for n, r in groups.items()},
+            "images_that_cannot_be_read": [k for k in CONFIG["chokepoint"]["unreadable"] if k in rows],
             "passages": len(chosen), "passages_without_a_usable_face": sorted(k for k, n in usable.items() if n == 0),
             "of_these_enrolled_people": sum(p.person in enrolled and usable[p.key] == 0 for p in chosen),
             "usable_frames_per_passage_min_median_max": [min(usable.values()), sorted(usable.values())[len(usable) // 2], max(usable.values())]}

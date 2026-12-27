@@ -62,7 +62,8 @@ decision. A *session* is one sequence seen by one camera: the people who walk in
   on 16 April 2010, the day of portal 1. No video frame is used, so no image serves two purposes.
 - **Threshold:** set on portal 1 (16 April). **Test:** portal 2, recorded on 14 May and, for five people, on 31 May.
 - **Frames:** all labelled frames. In each, the detector's largest box is used if every labelled eye lies inside it. If not, or if
-  no face is found, the frame counts as missed. Labels never change a box, and another box is never chosen instead.
+  no face is found, the frame counts as missed. Two frames are cut off in the published archive (`docs/public_data.md`) and also count
+  as missed. Labels never change a box, and another box is never chosen instead.
 - **Decision:** the embeddings of the usable frames of a passage are averaged. The most similar enrolled person is marked present if
   the similarity is higher than the threshold. A passage without a usable frame marks nobody.
 
@@ -132,7 +133,8 @@ mobile phones and were taken close up. The detector's choice cannot be checked, 
    days of a sequence taken as one session. This is stricter than keeping the days apart.
 7. **The threshold rule** limits both kinds of false marks to 1% at portal 1. The user gave this limit only for people falsely present.
 8. **A frame counts as missed** if the largest box does not hold every labelled eye, even if another box does.
-9. **"Not met"** depends on the observed rate, not on its interval.
-10. **The groups of eye distance** were chosen from the labels alone.
-11. **Order:** each model runs on Pgu-Face first, then on ChokePoint. Nothing is counted until all are finished.
-12. **System:** see `docs/public_data.md`, section "Running the models".
+9. **Two damaged images** of ChokePoint count as missed frames, instead of being repaired or left out. Found on 2026-12-27.
+10. **"Not met"** depends on the observed rate, not on its interval.
+11. **The groups of eye distance** were chosen from the labels alone.
+12. **Order:** each model runs on Pgu-Face first, then on ChokePoint. Nothing is counted until all are finished.
+13. **System:** see `docs/public_data.md`, section "Running the models".

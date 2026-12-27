@@ -255,6 +255,17 @@ class Imitation(unittest.TestCase):
         errors = decide.count(*table(run / "portal2.csv", passages, ["0001", "0002"]), 2, threshold)
         self.assertEqual((errors["missed"], errors["unknown"], errors["falsely_present"], errors["left_out"]), ([0, 1], [1], [1, 0], [1, 0]))
 
+    def test_only_the_listed_unreadable_images_count_as_missed(self):
+        import detect_public
+
+        bad = self.root / "cut.jpg"
+        bad.write_bytes(cv2.imencode(".jpg", np.zeros((40, 40, 3), np.uint8))[1].tobytes()[:30])
+        with mock.patch.object(detect_public, "detector", object()):
+            row = detect_public.one(("P2E_S1_C3.2/00000211", bad, np.array([[1, 1]])))
+            self.assertEqual((row["faces_found"], row["usable"]), (0, "no"))
+            with self.assertRaisesRegex(ValueError, "cannot be read"):
+                detect_public.one(("P2E_S1_C3.2/00000212", bad, np.array([[1, 1]])))
+
     def test_missed_faces_are_counted_in_each_condition(self):
         import detect_public
 

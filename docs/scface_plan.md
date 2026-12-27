@@ -1,5 +1,7 @@
 # Plan for a second experiment: SCface
 
+**Optional since 2026-12-27.** `docs/public_plan.md` now comes first.
+
 Status: **planned on 2026-12-26, before any face recognition model ran on student photos.** The data have not been requested
 or downloaded, and no code exists. The student experiment in `docs/evaluation_plan.md` does not change.
 
