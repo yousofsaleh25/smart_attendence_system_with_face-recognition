@@ -1,0 +1,132 @@
+{
+  "checksums": {
+    "chokepoint": {
+      "ok": 25
+    },
+    "pguface": {
+      "missing": 6
+    }
+  },
+  "chokepoint": {
+    "label_files": 72,
+    "people_at_portal_1": 25,
+    "people_at_portal_2": 29,
+    "only_at_portal_2": [
+      "0002",
+      "0028",
+      "0029",
+      "0030"
+    ],
+    "walks": 432,
+    "walks_per_portal": {
+      "1": 200,
+      "2": 232
+    },
+    "passages": 1281,
+    "passages_per_portal": {
+      "1": 600,
+      "2": 681
+    },
+    "walks_without_a_label_from_one_camera": {
+      "0001@P2E_S1.1": [
+        "1"
+      ],
+      "0004@P2E_S1.1": [
+        "1"
+      ],
+      "0006@P2E_S1.1": [
+        "1"
+      ],
+      "0009@P2E_S1.1": [
+        "1"
+      ],
+      "0010@P2E_S1.1": [
+        "1"
+      ],
+      "0012@P2E_S1.1": [
+        "1"
+      ],
+      "0012@P2E_S2.1": [
+        "1"
+      ],
+      "0013@P2E_S1.1": [
+        "1"
+      ],
+      "0014@P2E_S1.1": [
+        "1"
+      ],
+      "0016@P2E_S1.1": [
+        "1"
+      ],
+      "0017@P2E_S1.1": [
+        "1"
+      ],
+      "0018@P2E_S1.1": [
+        "1"
+      ],
+      "0026@P2E_S1.1": [
+        "1"
+      ],
+      "0027@P2E_S1.1": [
+        "1"
+      ],
+      "0029@P2E_S1.1": [
+        "1"
+      ]
+    },
+    "people_per_day_at_portal_2": {
+      "2010-05-14 (take 1)": 25,
+      "2010-05-31 (take 2)": [
+        "0002",
+        "0003",
+        "0015",
+        "0021",
+        "0022"
+      ]
+    },
+    "labelled_frames": 72291,
+    "labelled_frames_per_portal": {
+      "1": 31714,
+      "2": 40577
+    },
+    "labelled_frames_per_passage_min_median_max": [
+      7,
+      57,
+      124
+    ],
+    "frames_with_one_eye_labelled": [
+      "P2E_S3_C1.1/00002119",
+      "P2E_S3_C1.1/00002557"
+    ],
+    "frames_with_the_eyes_in_reverse_order": [],
+    "passages_with_a_gap_of_more_than_30_frames": [
+      "0004@P1L_S1_C3.1",
+      "0025@P1L_S1_C2.1"
+    ],
+    "eye_distance_pixels_at_0_5_25_50_75_95_100_percent": [
+      11.0,
+      16.0,
+      20.0,
+      27.0,
+      36.9,
+      58.1,
+      119.9
+    ],
+    "videos_with_labels": 72,
+    "videos_unpacked": 72,
+    "labelled_frames_without_an_image": 0,
+    "still_photos": 58,
+    "people_with_a_neutral_and_a_smiling_still": 29,
+    "still_dates": {
+      "2010-04-16": 25,
+      "2010-05-14": [
+        "0002",
+        "0028",
+        "0029",
+        "0030"
+      ]
+    },
+    "every_enrolled_person_has_stills_from_portal_1_day": true
+  },
+  "pguface": "not downloaded or not unpacked yet"
+}

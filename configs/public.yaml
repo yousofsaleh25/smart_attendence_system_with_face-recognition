@@ -1,0 +1,16 @@
+# Settings of docs/public_plan.md. The plan decides; this file only repeats it. Detection uses configs/detection.yaml.
+batch: 16
+
+pguface:
+  enrol: session1_bare
+  main_tests: [session2_bare, session2_sunglasses]  # A against B, two exact McNemar tests with Holm correction
+  descriptive: [session1_sunglasses]
+
+chokepoint:
+  enrol: [Neutral, Smile]  # Both still photos of each person, taken on the day of portal 1
+  targets: {missed: 0.05, falsely_present: 0.01}
+  threshold_limit: 0.01  # At portal 1: at most this share of false marks, of both kinds
+  # The camera with the most frontal view of each sequence, from the dataset's README.txt
+  frontal: {P1E_S1: 1, P1E_S2: 2, P1E_S3: 3, P1E_S4: 1, P1L_S1: 1, P1L_S2: 2, P1L_S3: 3, P1L_S4: 1,
+            P2E_S1: 3, P2E_S2: 2, P2E_S3: 1, P2E_S4: 2, P2L_S1: 1, P2L_S2: 2, P2L_S3: 3, P2L_S4: 2}
+  eye_distance_edges: [20, 30, 40, 60]  # Pixels. Groups: below 20, 20 to 30, 30 to 40, 40 to 60, 60 and more

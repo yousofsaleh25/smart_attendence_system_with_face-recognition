@@ -1,0 +1,13 @@
+{
+  "file": "adaface_ir101_webface12m.pt",
+  "bytes": 261111273,
+  "sha256": "e312d79222d28027f146ed495e182e48fe0dddf404cdbbdabcccdbdd07cc3758",
+  "source": "https://huggingface.co/minchul/cvlface_adaface_ir101_webface12m/resolve/54f602a0737bd1ee4a4e7e9fd089a485f397fefd/pretrained_model/model.pt",
+  "published_sha256": "e312d79222d28027f146ed495e182e48fe0dddf404cdbbdabcccdbdd07cc3758",
+  "published_sha256_source": "Hugging Face file record at the same revision",
+  "architecture": "IR-101 (ResNet-100 as modified for ArcFace), 512 outputs",
+  "code": "https://huggingface.co/minchul/cvlface_adaface_ir101_webface12m",
+  "code_commit": "54f602a0737bd1ee4a4e7e9fd089a485f397fefd",
+  "code_file": "models/iresnet/model.py",
+  "code_file_sha256": "e31be55c60b538c15151887e911b7535e2f0e1114a13427ba06483e1cd2a63f9"
+}

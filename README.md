@@ -41,6 +41,12 @@ For both results, the exact McNemar test gives p = 0.50 and the conclusion is th
 All numbers are in [`results/comparison.json`](results/comparison.json) (original) and
 [`results/comparison_v2.json`](results/comparison_v2.json) (corrected).
 
+## Planned: two public datasets and a third model
+
+Easy photos could not separate the models. After that result was known, we planned two more experiments with public data, Pgu-Face
+(another day, covered faces) and ChokePoint (people walking through a doorway), and a third model, AdaFace. No recognition model has run on these
+data yet. The plan is in [`docs/public_plan.md`](docs/public_plan.md).
+
 ## Where to start
 
 - [`docs/evaluation_plan.md`](docs/evaluation_plan.md): how the models are trained, tested and compared

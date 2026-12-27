@@ -1,0 +1,79 @@
+# The two public datasets
+
+Checked on 2026-12-27. Numbers come from `scripts/prepare_public.py` and are in `results/public_data.json`. All files stay in
+`D:\attendance_work\public\`, outside the repository. Exact licence texts are in `docs/licences.md`.
+
+| | ChokePoint | Pgu-Face |
+|---|---|---|
+| Source | Zenodo record 815657 | Mendeley Data |
+| DOI | 10.5281/zenodo.815657 | 10.17632/znpyrgbfdr.1 |
+| Licence | CC BY-NC 4.0 (Zenodo); own non-commercial terms on the dataset's site | CC BY 4.0 |
+| Required citation | Wong et al., CVPR Workshops, 2011, and a reference to NICTA | Salari and Rostami, Data in Brief 9, 288-291, 2016 |
+| Content | Video frames of people walking through two doorways, eye positions, still photos | Four photos of each person |
+| People | 29: 23 men, 6 women | 224 Iranian men, aged 16 to 82 |
+| Statement of consent | **None found** | **None found** |
+
+**Consent.** We read the Zenodo record, the README, the dataset's site and the arXiv version of the paper for ChokePoint, and the Mendeley
+record and the full paper for Pgu-Face. None mentions consent or ethics approval. The ChokePoint paper thanks "all the volunteers who
+participated in the recording". The paper must say that no consent statement was found.
+
+Nobody tries to find out who the people are. The paper shows none of their faces.
+
+## ChokePoint
+
+**Checksums:** all 25 files of the record, 24 archives and the README, match their MD5 values. The record has no stronger checksum.
+
+**Counted from the 72 label files,** which agrees with the user's count:
+
+| | Portal 1 | Portal 2 | Both |
+|---|---|---|---|
+| People | 25 | 29: the same 25 and 4 more | 29 |
+| Walks: person, sequence and take | 200 | 232 | 432 |
+| Passages: one walk seen by one camera | 600 | 681 | 1,281 |
+| Labelled frames | 31,714 | 40,577 | 72,291 |
+
+- **Dates, from the README:** portal 1 on 16 April 2010; portal 2 on 14 May (take 1) and 31 May (take 2). The dataset's page only says "one
+  month apart".
+- **Still photos** (`Still.tar.xz`): 58 photos, a neutral and a smiling one of each of the 29 people, from the front, 4000 x 2672 pixels.
+  The camera dates are 16 April 2010 for all 25 people of portal 1, and 14 May for the four others. A sample of three people was
+  compared by eye with the labelled faces, and the numbers matched.
+- **Eye distance in the labels:** median 27 pixels. 5% are below 16 and 5% above 58.
+
+**Unusual things in the labels**
+
+- **The people of 31 May are 0002, 0003, 0015, 0021 and 0022.** At portal 2 they were filmed only on that day. Person 0002, one of
+  the four unknown people, entered four times and was never filmed leaving.
+- **15 passages have no label.** 14 are in one place: camera 1 of P2E_S1, take 1. That folder also holds fewer images than the other
+  two cameras. The last is person 0012 in P2E_S2, camera 1.
+- **A stray label:** person 0004 is labelled in frame 0 of P1L_S1_C3, about 3,600 frames before the walk. Person 0025 has a gap of about 100
+  frames in P1L_S1_C2. Neither is corrected.
+- **Two labels have only one eye:** frames 2119 and 2557 of P2E_S3_C1.1.
+- The number of labelled frames, 72,291, is higher than the 64,204 face images that the dataset's page states. The page does not say why.
+- There is never more than one labelled person in a frame.
+- P2E_S5 and P2L_S5, the crowded sequences, have no labels.
+
+## Pgu-Face
+
+**Checksums:** **not downloaded yet on 2026-12-27.** Six files are expected, with SHA-256 values in `files.json`. Everything below comes from the paper.
+
+What the paper says:
+
+- Each person has four photos, `img01` to `img04`: session 1 nearly clean-shaven, the same with sunglasses, session 2 unshaven, the same
+  with sunglasses.
+- The sessions are at least six days apart. All photos are frontal, from 50 to 100 cm, mostly with mobile phones and mostly at night.
+- The abstract says "up to two recording sessions", and the rest of the paper says two for everyone. This cannot be checked, unless the
+  files carry dates.
+
+`scripts/prepare_public.py count` finds the photos by these names and stops if a name does not fit. The person's number must be in the name of
+the folder that holds the photo. **This was assumed and must be checked with the real files.**
+
+## Running the models
+
+**Windows blocks PyTorch since 2026-12-27.** Smart App Control refuses `torch_cuda.dll`, a file of PyTorch that is not digitally signed. It worked the
+day before, and the file still has its published checksum. The security setting was not changed. As with TensorFlow in phase 1,
+the work moved to Ubuntu under WSL2 on the same computer: `configs/main_linux.lock.txt` has the same version of every package as
+`configs/main.lock.txt`. The original environment was not touched.
+
+**Check on public FEI photos** (`results/public/model_check.json`): without training, A and B gave the same closest person for all 113 photos as in the
+practice run on Windows, and the similarities differed by less than 0.00000001. The detector's boxes moved by at most 0.005 pixels on 19 photos. All existing
+tests pass in Ubuntu.

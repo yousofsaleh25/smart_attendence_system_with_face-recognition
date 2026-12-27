@@ -1,0 +1,138 @@
+# Plan for two public experiments and a third model
+
+Status: **waiting for the user's approval.** No face recognition model has run on Pgu-Face or ChokePoint in this study, and
+model C has not run on any student photo. The code refuses to do either until this line says approved and is public.
+
+## Why this was added, and when
+
+**This expansion was decided on 2026-12-27, after the student results were known, because those results could not separate the
+models.** Models A and B recognised 109 and 111 of 113 photos and disagreed on two. The two datasets were chosen by licence,
+size and relevance, before any recognition result on them in this study. The paper says all of this.
+
+The student experiment in `docs/evaluation_plan.md` stays as it is: same photos, results and conclusion. Results of different
+datasets are never pooled. Every result here is reported, whichever model it favours.
+
+The data are described in `docs/public_data.md` and `results/public_data.json`.
+
+## Models
+
+| | A: SENet50 | B: LVFace-B | C: AdaFace IR-101 |
+|---|---|---|---|
+| Design | convolutional, 2018 | vision transformer, 2025 | convolutional, 2022 |
+| Trained on | VGGFace2, 3.3M photos | Glint360K, 17.1M photos | WebFace12M, about 12.7M photos |
+| Input | 224x224 square crop, BGR minus means | 112x112 aligned, RGB in [-1, 1] | 112x112 aligned, RGB in [-1, 1] |
+
+- **Pretrained weights only.** On the student photos, training did not improve the scores.
+- **A against B stays the main comparison.** C is descriptive: it gets no test.
+- **Purpose of C:** it is newer than A but not a transformer. If C is close to B and both differ from A, newer training is the more
+  likely reason than the transformer. This is a hint, not proof: loss, training photos, depth and input also differ.
+- **C's weights** are the author's WebFace12M release, pinned in `configs/adaface.json`. Its input format was checked on FEI.
+- Detector, detector settings, largest-face rule and crops are those of the student experiment (`configs/detection.yaml`).
+- Similarity is the cosine between embeddings. A tie goes to the lower ID. All models run in 32 bits.
+
+## Model C on the student photos
+
+C runs without training on the existing folds: each photo goes to the student whose mean training embedding is most similar. This
+is the "no training" condition that A and B already have. It is **descriptive and added later**, for the original and the corrected
+photo status, beside the known numbers of A and B.
+
+## Experiment 1: Pgu-Face, another day and covered faces
+
+- **Enrolment:** one photo of each of the 224 people: session 1, nearly clean-shaven, no sunglasses.
+- **Test:** each photo goes to the enrolled person with the most similar photo, out of all 224.
+- **Two main tests of A against B,** both on photos of session 2, at least six days later: (1) no sunglasses, (2) sunglasses.
+  Each person gives one photo to each test. Exact two-sided McNemar tests with Holm correction for the two.
+- **A difference is claimed only if** the Holm-adjusted p is below 0.05 **and** the 95% interval of the difference excludes zero.
+  Otherwise the photos cannot separate the models, which does not show that they are equal. At least 7 disagreements, all one way,
+  are needed if the other test shows nothing.
+- **Descriptive:** session 1 with sunglasses; everything about C; accuracy on photos with a detected face.
+- **Errors:** a photo without a detected face is an error for all models. If a person's enrolment photo has none, this person
+  cannot be recognised, so all of their test photos are errors.
+- **Intervals:** 95%, from 10,000 bootstrap samples of people (seed 42), and exact binomial for each accuracy.
+
+## Experiment 2: ChokePoint, walking through a doorway
+
+**Data.** The 72 labelled files: portals 1 and 2, sequences 1 to 4, three cameras. The crowded sequences (S5) have no labels and
+are left out.
+
+**Words.** A *walk* is one person going through a doorway once. A *passage* is one walk seen by one camera, and gives one
+decision. A *session* is one sequence seen by one camera: the people who walk in it are the people present.
+
+- **Enrolment:** the 25 people of portal 1, each with both still photos in `Still` (neutral and smiling), averaged. They were taken
+  on 16 April 2010, the day of portal 1. No video frame is used, so no image serves two purposes.
+- **Threshold:** set on portal 1 (16 April). **Test:** portal 2, recorded on 14 May and, for five people, on 31 May.
+- **Frames:** all labelled frames. In each, the detector's largest box is used if every labelled eye lies inside it. If not, or if
+  no face is found, the frame counts as missed. Labels never change a box, and another box is never chosen instead.
+- **Decision:** the embeddings of the usable frames of a passage are averaged. The most similar enrolled person is marked present if
+  the similarity is higher than the threshold. A passage without a usable frame marks nobody.
+
+**Four error rates at portal 2,** all cameras together:
+
+| Error | Counted over |
+|---|---|
+| **Missed:** an enrolled person's passage does not mark them | passages of the 25 |
+| **Falsely present:** someone else's passage marks an enrolled person, whose own passages are ignored, as if absent | each enrolled person in each session |
+| **Unknown accepted:** one of the 4 people seen only at portal 2 marks anyone | their passages, also person by person |
+| **Left out:** an enrolled person marks someone else after being removed from the list, each person in turn | passages of the 25 |
+
+Also reported: how often the right person is the most similar one, without any threshold.
+
+**Threshold rule.** For each model, the lowest threshold at which, at portal 1, at most 1% of left-out passages are accepted **and**
+at most 1% of enrolled people are falsely present. It is saved before any image of portal 2 is used, and never changed.
+
+**Targets, set by the user:** at most 5% missed and at most 1% falsely present. A rate above its target is **"not met"**. A rate at
+or below it is **"not established"**, because these recordings cannot show that it would hold elsewhere. There is no third verdict.
+
+**Intervals.** Walks of one person are related, so 10,000 bootstrap samples draw whole people (seed 42). There is **no p-value**.
+Beside each rate stands the number of people with at least one error, with an exact binomial interval. With 25 people, no error at all
+would still allow 13.7% of people to have errors. For the 4 unknown people only counts are given, with no interval.
+
+**Descriptive:** each camera, the camera with the most frontal view (from the dataset's README), entering and leaving, both days, and
+**face size**: single frames of enrolled people, grouped by labelled eye distance (below 20, 20 to 30, 30 to 40, 40 to 60, 60 pixels
+and more). In these, the right person must be the most similar, and a missed face is an error.
+
+## Order of work
+
+1. The user approves this plan, and it is pushed. Only then may a recognition model run on the new data.
+2. The models run on both datasets, and C on the student photos. Scores are saved outside the repository and not counted.
+3. The SHA-256 of every file is committed (`results/public/predictions.json`).
+4. `scripts/score_public.py` checks them and counts the errors of all three models together, once.
+
+After step 1, nothing changes without the user's approval and a dated note here, and the paper reports it.
+
+## Limits to state in the paper
+
+**Both.** Added after the student results were known. No statement of consent was found for either dataset. The pretrained models may
+have seen similar images. Neither dataset shows a classroom or Iraqi students, so neither can show that a system is ready for use.
+
+**Pgu-Face.** All people are Iranian men, aged 16 to 82, not Iraqi students. Session 2 differs in two ways at once: another day, and an
+unshaven face. So test 1 does not measure the effect of time alone, and "sunglasses" also includes the beard. Most photos come from
+mobile phones and were taken close up. The detector's choice cannot be checked, because face positions are not labelled.
+
+**ChokePoint.**
+- 29 people are few, and only 25 can be enrolled. Six of the 29 are women.
+- It was recorded in 2010 at doorways, one person at a time, with cameras above the door. A classroom has many faces at once.
+- **People and days are mixed up.** Four enrolled people and unknown person 0002 were filmed at portal 2 on 31 May, the others on 14
+  May. Person 0002 has 4 walks and the other unknown people 8 each.
+- Labels say which frames belong to a passage. A real system must find that out itself, so it would do worse.
+- The stills and the portal 1 videos are from the same day, so the threshold is set on same-day data and tested on later data.
+- For people who are falsely present, the bootstrap draws the absent people only, not the walkers. This interval is too narrow.
+- 15 passages have no labels, 14 of them from one camera in one sequence. They are not counted.
+- The dataset's site sets its own terms, and Zenodo states CC BY-NC 4.0. Both allow non-commercial research.
+
+## Choices made while writing this plan, for the user to approve
+
+1. **C's weights:** WebFace12M rather than WebFace4M, because its size is closest to B's training data.
+2. **C on the student photos** is reported for the original and the corrected version.
+3. **Pgu-Face:** a missed enrolment photo makes that person's tests errors. A difference needs both the test and the interval.
+4. **Enrolment on ChokePoint** uses the still photos, not video frames of portal 1.
+5. **One decision for each walk and camera,** all three cameras counted in the main rates. The most frontal camera is descriptive,
+   because a real camera cannot choose its best view afterwards.
+6. **"Falsely present"** is counted for each enrolled person and session, with walks of unknown people included and both recording
+   days of a sequence taken as one session. This is stricter than keeping the days apart.
+7. **The threshold rule** limits both kinds of false marks to 1% at portal 1. The user gave this limit only for people falsely present.
+8. **A frame counts as missed** if the largest box does not hold every labelled eye, even if another box does.
+9. **"Not met"** depends on the observed rate, not on its interval.
+10. **The groups of eye distance** were chosen from the labels alone.
+11. **Order:** each model runs on Pgu-Face first, then on ChokePoint. Nothing is counted until all are finished.
+12. **System:** see `docs/public_data.md`, section "Running the models".
