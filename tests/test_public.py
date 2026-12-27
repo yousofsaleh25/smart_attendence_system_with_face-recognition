@@ -255,6 +255,26 @@ class Imitation(unittest.TestCase):
         errors = decide.count(*table(run / "portal2.csv", passages, ["0001", "0002"]), 2, threshold)
         self.assertEqual((errors["missed"], errors["unknown"], errors["falsely_present"], errors["left_out"]), ([0, 1], [1], [1, 0], [1, 0]))
 
+    def test_missed_faces_are_counted_in_each_condition(self):
+        import detect_public
+
+        for part in ("stills", "portal1", "portal2"):
+            path = self.root / f"detections/{part}.csv"
+            rows = [r | {"faces_found": "1", "another_box_fits": "no"} for r in csv.DictReader(path.read_text("utf-8").splitlines())]
+            for row in rows:  # Portal 1: one frame without a face. Portal 2: one with a wrong box, where a smaller box fits.
+                row["faces_found"] = "0" if row["key"] == "P1E_S1_C1/00000002" else "2"
+                row["another_box_fits"] = "yes" if row["key"] == "P2E_S1_C1.1/00000005" else "no"
+            with open(path, "w", newline="", encoding="utf-8") as stream:
+                writer = csv.DictWriter(stream, list(rows[0]))
+                writer.writeheader()
+                writer.writerows(rows)
+        report = detect_public.summary(self.root, "chokepoint")
+        first, second = report["portal1"], report["portal2"]
+        self.assertEqual(first["all_frames"], {"images": 3, "no_face": 1, "largest_box_is_not_the_labelled_person": 0, "of_these_another_box_fits": 0, "missed": 1, "missed_share": 0.3333})
+        self.assertEqual((second["all_frames"]["missed"], second["all_frames"]["of_these_another_box_fits"]), (1, 1))
+        self.assertEqual((second["passages_without_a_usable_face"], second["of_these_enrolled_people"], second["usable_frames_per_passage_min_median_max"]), (["0002@P2E_S1_C1.1"], 1, [0, 1, 2]))
+        self.assertEqual(second["by_labelled_eye_distance_in_pixels"]["below 20"]["images"], 4)
+
     def test_the_threshold_is_saved_before_portal_2_is_used(self):
         order = []
         run = self.predict(self.vectors, order)

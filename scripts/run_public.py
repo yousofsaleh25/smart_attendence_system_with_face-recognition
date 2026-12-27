@@ -25,7 +25,7 @@ from publicsets.data import ROOTS
 from run_experiment import git
 
 CODE = ["src/attendance", "src/publicsets", "configs/public.yaml", "configs/adaface.json", "configs/pretrained.json", "configs/detection.yaml",
-        "configs/experiment.yaml", "configs/main.lock.txt", "splits/photos_v1.csv", "splits/photo_status_v1.csv", "splits/photo_status_v2.csv",
+        "configs/experiment.yaml", "configs/main.lock.txt", "configs/main_linux.lock.txt", "splits/photos_v1.csv", "splits/photo_status_v1.csv", "splits/photo_status_v2.csv",
         "scripts/run_public.py", "scripts/detect_public.py"]
 RECORD = "results/public/predictions.json"
 RUNS = {"public": "ABC", "students": "C"}
