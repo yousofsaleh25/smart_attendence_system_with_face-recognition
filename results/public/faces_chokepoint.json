@@ -1,0 +1,223 @@
+{
+  "stills": {
+    "images": 58,
+    "no_face": 0,
+    "largest_box_is_not_the_labelled_person": 0,
+    "of_these_another_box_fits": 0,
+    "missed": 0,
+    "missed_share": 0.0
+  },
+  "portal1": {
+    "all_frames": {
+      "images": 31714,
+      "no_face": 16,
+      "largest_box_is_not_the_labelled_person": 77,
+      "of_these_another_box_fits": 57,
+      "missed": 93,
+      "missed_share": 0.0029
+    },
+    "by_camera": {
+      "1": {
+        "images": 13525,
+        "no_face": 11,
+        "largest_box_is_not_the_labelled_person": 40,
+        "of_these_another_box_fits": 32,
+        "missed": 51,
+        "missed_share": 0.0038
+      },
+      "2": {
+        "images": 11493,
+        "no_face": 4,
+        "largest_box_is_not_the_labelled_person": 33,
+        "of_these_another_box_fits": 24,
+        "missed": 37,
+        "missed_share": 0.0032
+      },
+      "3": {
+        "images": 6696,
+        "no_face": 1,
+        "largest_box_is_not_the_labelled_person": 4,
+        "of_these_another_box_fits": 1,
+        "missed": 5,
+        "missed_share": 0.0007
+      }
+    },
+    "by_direction": {
+      "entering": {
+        "images": 13343,
+        "no_face": 1,
+        "largest_box_is_not_the_labelled_person": 23,
+        "of_these_another_box_fits": 12,
+        "missed": 24,
+        "missed_share": 0.0018
+      },
+      "leaving": {
+        "images": 18371,
+        "no_face": 15,
+        "largest_box_is_not_the_labelled_person": 54,
+        "of_these_another_box_fits": 45,
+        "missed": 69,
+        "missed_share": 0.0038
+      }
+    },
+    "by_labelled_eye_distance_in_pixels": {
+      "below 20": {
+        "images": 3709,
+        "no_face": 0,
+        "largest_box_is_not_the_labelled_person": 33,
+        "of_these_another_box_fits": 32,
+        "missed": 33,
+        "missed_share": 0.0089
+      },
+      "20 to 30": {
+        "images": 10587,
+        "no_face": 11,
+        "largest_box_is_not_the_labelled_person": 15,
+        "of_these_another_box_fits": 13,
+        "missed": 26,
+        "missed_share": 0.0025
+      },
+      "30 to 40": {
+        "images": 9128,
+        "no_face": 0,
+        "largest_box_is_not_the_labelled_person": 12,
+        "of_these_another_box_fits": 10,
+        "missed": 12,
+        "missed_share": 0.0013
+      },
+      "40 to 60": {
+        "images": 6563,
+        "no_face": 1,
+        "largest_box_is_not_the_labelled_person": 14,
+        "of_these_another_box_fits": 2,
+        "missed": 15,
+        "missed_share": 0.0023
+      },
+      "60 and more": {
+        "images": 1727,
+        "no_face": 4,
+        "largest_box_is_not_the_labelled_person": 3,
+        "of_these_another_box_fits": 0,
+        "missed": 7,
+        "missed_share": 0.0041
+      }
+    },
+    "images_that_cannot_be_read": [],
+    "passages": 600,
+    "passages_without_a_usable_face": [],
+    "of_these_enrolled_people": 0,
+    "usable_frames_per_passage_min_median_max": [
+      8,
+      51,
+      123
+    ]
+  },
+  "portal2": {
+    "all_frames": {
+      "images": 40577,
+      "no_face": 223,
+      "largest_box_is_not_the_labelled_person": 565,
+      "of_these_another_box_fits": 539,
+      "missed": 788,
+      "missed_share": 0.0194
+    },
+    "by_camera": {
+      "1": {
+        "images": 13118,
+        "no_face": 118,
+        "largest_box_is_not_the_labelled_person": 328,
+        "of_these_another_box_fits": 311,
+        "missed": 446,
+        "missed_share": 0.034
+      },
+      "2": {
+        "images": 15374,
+        "no_face": 50,
+        "largest_box_is_not_the_labelled_person": 6,
+        "of_these_another_box_fits": 5,
+        "missed": 56,
+        "missed_share": 0.0036
+      },
+      "3": {
+        "images": 12085,
+        "no_face": 55,
+        "largest_box_is_not_the_labelled_person": 231,
+        "of_these_another_box_fits": 223,
+        "missed": 286,
+        "missed_share": 0.0237
+      }
+    },
+    "by_direction": {
+      "entering": {
+        "images": 19045,
+        "no_face": 164,
+        "largest_box_is_not_the_labelled_person": 75,
+        "of_these_another_box_fits": 59,
+        "missed": 239,
+        "missed_share": 0.0125
+      },
+      "leaving": {
+        "images": 21532,
+        "no_face": 59,
+        "largest_box_is_not_the_labelled_person": 490,
+        "of_these_another_box_fits": 480,
+        "missed": 549,
+        "missed_share": 0.0255
+      }
+    },
+    "by_labelled_eye_distance_in_pixels": {
+      "below 20": {
+        "images": 13037,
+        "no_face": 24,
+        "largest_box_is_not_the_labelled_person": 306,
+        "of_these_another_box_fits": 300,
+        "missed": 330,
+        "missed_share": 0.0253
+      },
+      "20 to 30": {
+        "images": 14840,
+        "no_face": 128,
+        "largest_box_is_not_the_labelled_person": 254,
+        "of_these_another_box_fits": 239,
+        "missed": 382,
+        "missed_share": 0.0257
+      },
+      "30 to 40": {
+        "images": 6694,
+        "no_face": 60,
+        "largest_box_is_not_the_labelled_person": 3,
+        "of_these_another_box_fits": 0,
+        "missed": 63,
+        "missed_share": 0.0094
+      },
+      "40 to 60": {
+        "images": 4514,
+        "no_face": 6,
+        "largest_box_is_not_the_labelled_person": 1,
+        "of_these_another_box_fits": 0,
+        "missed": 7,
+        "missed_share": 0.0016
+      },
+      "60 and more": {
+        "images": 1490,
+        "no_face": 4,
+        "largest_box_is_not_the_labelled_person": 0,
+        "of_these_another_box_fits": 0,
+        "missed": 4,
+        "missed_share": 0.0027
+      }
+    },
+    "images_that_cannot_be_read": [
+      "P2E_S1_C3.2/00000211",
+      "P2E_S1_C3.2/00000399"
+    ],
+    "passages": 681,
+    "passages_without_a_usable_face": [],
+    "of_these_enrolled_people": 0,
+    "usable_frames_per_passage_min_median_max": [
+      7,
+      59,
+      119
+    ]
+  }
+}

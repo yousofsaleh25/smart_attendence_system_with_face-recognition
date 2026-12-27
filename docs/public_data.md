@@ -54,6 +54,20 @@ Nobody tries to find out who the people are. The paper shows none of their faces
   archive has the right checksum, and the unpacked files equal its content. All other labelled images are complete.
 - P2E_S5 and P2L_S5, the crowded sequences, have no labels.
 
+**Missed faces.** The detector ran on 2026-12-27 with the settings of the student photos, after they were committed. No recognition model ran.
+All numbers are in `results/public/faces_chokepoint.json`.
+
+| | Images | No face found | Largest box is not the labelled person's | Missed |
+|---|---|---|---|---|
+| Still photos | 58 | 0 | not checked, no labels | 0 |
+| Portal 1 | 31,714 | 16 | 77 | 93 (0.3%) |
+| Portal 2 | 40,577 | 223 | 565 | 788 (1.9%) |
+
+- **Every passage has at least 7 usable frames.** So no person will be missed only because no face was found.
+- In 539 of the 565 wrong boxes at portal 2, a smaller box does hold the labelled eyes. The plan does not use it.
+- At portal 2 the share of missed frames is 2.6% below 30 pixels of eye distance and 0.6% above.
+- The two damaged images are among the 223.
+
 ## Pgu-Face
 
 **Checksums:** **not downloaded yet on 2026-12-27.** Six files are expected, with SHA-256 values in `files.json`. Everything below comes from the paper.
