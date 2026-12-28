@@ -1,0 +1,34 @@
+{
+  "session1_bare": {
+    "images": 223,
+    "no_face": 1,
+    "largest_box_is_not_the_labelled_person": 0,
+    "of_these_another_box_fits": 0,
+    "missed": 1,
+    "missed_share": 0.0045
+  },
+  "session1_sunglasses": {
+    "images": 223,
+    "no_face": 1,
+    "largest_box_is_not_the_labelled_person": 0,
+    "of_these_another_box_fits": 0,
+    "missed": 1,
+    "missed_share": 0.0045
+  },
+  "session2_bare": {
+    "images": 223,
+    "no_face": 1,
+    "largest_box_is_not_the_labelled_person": 0,
+    "of_these_another_box_fits": 0,
+    "missed": 1,
+    "missed_share": 0.0045
+  },
+  "session2_sunglasses": {
+    "images": 223,
+    "no_face": 1,
+    "largest_box_is_not_the_labelled_person": 0,
+    "of_these_another_box_fits": 0,
+    "missed": 1,
+    "missed_share": 0.0045
+  }
+}

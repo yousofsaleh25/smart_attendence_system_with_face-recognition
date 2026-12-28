@@ -129,7 +129,8 @@ day.** The paper says that the sessions were at least six days apart. The camera
 35 have less than one hour between the clean-shaven and the unshaven photo, 62 less than one day and 99 less than six days, and for 121 the
 clean-shaven photo came later. Clocks can be wrong, but some people also wear the same clothes in both sessions. The test with
 sunglasses also includes the beard. One person was in the dataset twice, and others may be under two numbers. Most photos come from
-mobile phones and were taken close up. The detector's choice cannot be checked, because face positions are not labelled.
+mobile phones and were taken close up. The detector's choice cannot be checked, because face positions are not labelled. All four
+photos of one person are missed because of a wrong rotation mark in the files.
 
 **ChokePoint.**
 - 29 people are few, and only 25 can be enrolled. Six of the 29 are women.

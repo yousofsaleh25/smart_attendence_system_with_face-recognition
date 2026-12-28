@@ -98,6 +98,14 @@ What we counted, before any detection or recognition:
   For 121 of the 138, the clean-shaven photo was taken later. Clocks can be wrong, but in the sample some people wear the same clothes in both
   sessions. **So this dataset tests beards and sunglasses, and not another day.** No date of a single person is published.
 
+**Missed faces.** The detector ran on 2026-12-28 with the settings of the student photos, after the corrected plan was committed. All numbers are in
+`results/public/faces_pguface.json`.
+
+- **No face was found in 4 of the 892 photos: one in each condition.** All four belong to person 086. Their files are marked as rotated although the
+  pictures are upright, so they are read lying on their side. This is not repaired. By the plan, person 086 is an error for all models in every test.
+- In 59 photos the detector found more than one box, and the largest one is used. Face positions are not labelled in this dataset, so nobody can count how
+  often the largest box is wrong. The zeros for this in the results file mean "not checked".
+
 ## Running the models
 
 **Windows blocks PyTorch since 2026-12-27.** Smart App Control refuses `torch_cuda.dll`, a file of PyTorch that is not digitally signed. It worked the
