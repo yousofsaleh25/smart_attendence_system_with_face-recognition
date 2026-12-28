@@ -18,11 +18,13 @@ import tarfile
 import zipfile
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from attendance.photos import ROOT, WORK, run_safely, write_csv
 from publicsets.chokepoint import people, read_labels
+from publicsets.data import CONFIG
 
 PUBLIC = WORK / "public"
 CHOKEPOINT, PGUFACE = PUBLIC / "chokepoint", PUBLIC / "pguface"
@@ -140,26 +142,57 @@ def count_chokepoint():
     }
 
 
+def without_copies(rows, hashes):
+    """Remove the people named in the settings, but only if all their photos are byte-for-byte those of the other person."""
+    same = {key: frozenset(keys) for keys in hashes.values() for key in keys}
+    copies = {copy: kept for copy, kept in CONFIG["pguface"]["copies"].items() if any(r["person"] == copy for r in rows)}
+    for copy, kept in copies.items():
+        if not all(f"{kept}_{n}" in same.get(f"{copy}_{n}", ()) for n in CONDITIONS):
+            raise ValueError(f"person {copy} is not an exact copy")
+    return [r for r in rows if r["person"] not in copies], copies
+
+
+def longer_gap(persons, dates):
+    """People with enough days, in either direction, between the enrolment photo (1) and both main test photos (3 and 4)."""
+    seconds = CONFIG["pguface"]["longer_gap"]["days"] * 86400
+    return [p for p in persons if all((p, n) in dates for n in (1, 3, 4)) and all(abs((dates[p, n] - dates[p, 1]).total_seconds()) >= seconds for n in (3, 4))]
+
+
+def gaps(persons, dates):
+    """Counts only: no date of a single person is published."""
+    days = [(dates[p, 3] - dates[p, 1]).total_seconds() / 86400 for p in persons if (p, 1) in dates and (p, 3) in dates]
+    return {"people_with_both_dates": len(days), "under_1_hour": sum(abs(d) < 1 / 24 for d in days), "under_1_day": sum(abs(d) < 1 for d in days),
+            "under_6_days": sum(abs(d) < 6 for d in days), "enrolment_photo_taken_later": sum(d < 0 for d in days)}
+
+
 def index_pguface():
-    """Find the four photos of each person, write pguface/index.csv, and count. Stops if a name does not fit the paper's rule."""
+    """Find the four photos of each person, write pguface/index.csv, and count. Stops if an image has any other name.
+
+    The paper names the photos img01 to img04. 22 files are spelled 'img 01', 'image 01' or 'im01' instead.
+    """
     from PIL import Image
 
-    rows, others, hashes = [], Counter(), defaultdict(list)
+    rows, others, hashes, dates = [], Counter(), defaultdict(list), {}
     for file in sorted((PGUFACE / "extracted").rglob("*")):
         if not file.is_file():
             continue
         if file.suffix.lower() not in {".jpg", ".jpeg", ".png", ".bmp"}:
             others[file.suffix.lower()] += 1
             continue
-        match = re.fullmatch(r"img0?([1-4])", file.stem.lower())
+        match = re.fullmatch(r"(?:img|image|im) ?0([1-4])", file.stem.lower())
         if not match:
-            others["image with another name"] += 1
-            continue
+            raise ValueError("an image of Pgu-Face has an unexpected name")
+        if not re.fullmatch(r"img0[1-4]", file.stem.lower()):
+            others["spelling variant"] += 1
         number = re.search(r"\d+", file.parent.name)
         person = f"{int(number.group()):03d}" if number else file.parent.name
         with Image.open(file) as image:
-            size = image.size
+            size, taken = image.size, image.getexif().get_ifd(0x8769).get(0x9003)  # The original capture date only
         key = f"{person}_{match.group(1)}"
+        try:
+            dates[person, int(match.group(1))] = datetime.strptime(str(taken).strip("\0 "), "%Y:%m:%d %H:%M:%S")
+        except ValueError:
+            pass
         hashes[hashlib.sha256(file.read_bytes()).hexdigest()].append(key)
         rows.append({"photo_id": key, "person": person, "condition": CONDITIONS[int(match.group(1))],
                      "width": size[0], "height": size[1], "path": file.relative_to(PGUFACE / "extracted").as_posix()})
@@ -168,12 +201,18 @@ def index_pguface():
     twice = [k for k, n in Counter(r["photo_id"] for r in rows).items() if n > 1]
     if twice:
         raise ValueError(f"{len(twice)} photos have the same person and number")
+    rows, copies = without_copies(rows, hashes)
     write_csv(PGUFACE / "index.csv", rows, list(rows[0]))
+    persons = sorted({r["person"] for r in rows})
+    gap_list = "".join(f"{p}\n" for p in longer_gap(persons, dates)).encode()
+    (PGUFACE / "longer_gap.txt").write_bytes(gap_list)  # Never committed
     each = Counter(r["person"] for r in rows)
     return {"photos": len(rows), "people": len(each), "people_with_four_photos": sum(n == 4 for n in each.values()),
-            "photos_per_condition": dict(Counter(r["condition"] for r in rows)), "identical_files": [v for v in hashes.values() if len(v) > 1],
+            "photos_per_condition": dict(Counter(r["condition"] for r in rows)), "people_removed_as_exact_copies": copies,
+            "identical_files_left": sum(len([k for k in v if k.split("_")[0] in each]) > 1 for v in hashes.values()),
             "shorter_side_min_median_max": [min(s := sorted(min(r["width"], r["height"]) for r in rows)), s[len(s) // 2], s[-1]],
-            "other_files": dict(others)}
+            "other_files": dict(others), "time_between_enrolment_and_unshaven_photo": gaps(persons, dates),
+            "longer_gap_list": {"people": gap_list.count(b"\n"), "sha256": hashlib.sha256(gap_list).hexdigest()}}
 
 
 def main():

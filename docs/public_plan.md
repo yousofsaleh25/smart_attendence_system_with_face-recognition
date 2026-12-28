@@ -6,6 +6,9 @@ and model C had not run on any student photo. The code refuses to do either unle
 **Changed with the approval, before any result:** the rule for the verdict "not met", and one named main comparison of A and B on
 ChokePoint. Both are marked below.
 
+**Changed on 2026-12-28, with the user's approval,** after looking at the Pgu-Face files and before any detection or recognition on them:
+the five points in "Changes after looking at the Pgu-Face files". The experiment no longer claims to test another day.
+
 ## Why this was added, and when
 
 **This expansion was decided on 2026-12-27, after the student results were known, because those results could not separate the
@@ -39,16 +42,21 @@ C runs without training on the existing folds: each photo goes to the student wh
 is the "no training" condition that A and B already have. It is **descriptive and added later**, for the original and the corrected
 photo status, beside the known numbers of A and B.
 
-## Experiment 1: Pgu-Face, another day and covered faces
+## Experiment 1: Pgu-Face, beards and sunglasses
 
-- **Enrolment:** one photo of each of the 224 people: session 1, nearly clean-shaven, no sunglasses.
-- **Test:** each photo goes to the enrolled person with the most similar photo, out of all 224.
-- **Two main tests of A against B,** both on photos of session 2, at least six days later: (1) no sunglasses, (2) sunglasses.
+- **Enrolment:** one photo of each of the 223 people: session 1, nearly clean-shaven, no sunglasses.
+- **Test:** each photo goes to the enrolled person with the most similar photo, out of all 223.
+- **Two main tests of A against B,** both on photos of session 2: (1) unshaven, (2) unshaven with sunglasses.
   Each person gives one photo to each test. Exact two-sided McNemar tests with Holm correction for the two.
 - **A difference is claimed only if** the Holm-adjusted p is below 0.05 **and** the 95% interval of the difference excludes zero.
   Otherwise the photos cannot separate the models, which does not show that they are equal. At least 7 disagreements, all one way,
   are needed if the other test shows nothing.
 - **Descriptive:** session 1 with sunglasses; everything about C; accuracy on photos with a detected face.
+- **Longer gap, descriptive:** the same accuracies for the 39 people whose original capture dates put at least 6 days, in either direction,
+  between the enrolment photo and both main test photos. No test and no claim, because the dates may be wrong. The list was fixed
+  before the run. It stays outside the repository, and its SHA-256 is in `configs/public.yaml`.
+- **Other repeated people:** after scoring, each test photo where A, B and C all choose the same wrong person is listed for the user to look at.
+  Nobody is removed and no result changes because of it.
 - **Errors:** a photo without a detected face is an error for all models. If a person's enrolment photo has none, this person
   cannot be recognised, so all of their test photos are errors.
 - **Intervals:** 95%, from 10,000 bootstrap samples of people (seed 42), and exact binomial for each accuracy.
@@ -116,8 +124,11 @@ After step 1, nothing changes without the user's approval and a dated note here,
 **Both.** Added after the student results were known. No statement of consent was found for either dataset. The pretrained models may
 have seen similar images. Neither dataset shows a classroom or Iraqi students, so neither can show that a system is ready for use.
 
-**Pgu-Face.** All people are Iranian men, aged 16 to 82, not Iraqi students. Session 2 differs in two ways at once: another day, and an
-unshaven face. So test 1 does not measure the effect of time alone, and "sunglasses" also includes the beard. Most photos come from
+**Pgu-Face.** All people are Iranian men, aged 16 to 82, not Iraqi students. **It does not show how the models work on another
+day.** The paper says that the sessions were at least six days apart. The camera dates disagree for many people: of 138 people with both dates,
+35 have less than one hour between the clean-shaven and the unshaven photo, 62 less than one day and 99 less than six days, and for 121 the
+clean-shaven photo came later. Clocks can be wrong, but some people also wear the same clothes in both sessions. The test with
+sunglasses also includes the beard. One person was in the dataset twice, and others may be under two numbers. Most photos come from
 mobile phones and were taken close up. The detector's choice cannot be checked, because face positions are not labelled.
 
 **ChokePoint.**
@@ -148,3 +159,14 @@ mobile phones and were taken close up. The detector's choice cannot be checked, 
 11. **The groups of eye distance** were chosen from the labels alone.
 12. **Order:** each model runs on Pgu-Face first, then on ChokePoint. Nothing is counted until all are finished.
 13. **System:** see `docs/public_data.md`, section "Running the models".
+
+## Changes after looking at the Pgu-Face files, approved by the user on 2026-12-28
+
+Made before any detection or recognition on Pgu-Face. Points 1 to 3 correct the plan, and points 4 and 5 are descriptive additions.
+
+1. **223 people instead of 224.** All four photos of person 206 are byte-for-byte those of person 125. 206 is removed everywhere, also from
+   enrolment.
+2. **22 file names are spelled differently** (`img 01`, `image 01`, `im01`) and are accepted. Any other name stops the script.
+3. **The two main tests are "unshaven" and "unshaven with sunglasses".** Every claim about another day is removed.
+4. **Longer gap:** 39 people, reported separately.
+5. **Other repeated people:** a list of photos where all models choose the same wrong person.

@@ -203,19 +203,89 @@ class UnpackTest(unittest.TestCase):
 
 
 class PguFaceIndexTest(unittest.TestCase):
-    def test_names_give_person_and_condition(self):
-        with tempfile.TemporaryDirectory() as folder, mock.patch.object(prepare_public, "PGUFACE", Path(folder)):
-            for person in (1, 2):
-                for n in range(1, 5):
-                    path = Path(folder) / f"extracted/Part1/{person}/img0{n}.jpg"
-                    path.parent.mkdir(parents=True, exist_ok=True)
-                    cv2.imwrite(str(path), np.full((8 + n, 6, 3), 40 * person + n, np.uint8))
-            (Path(folder) / "extracted/Part1/1/age.txt").write_text("20")
+    """Three invented people. 206 is a copy of 125."""
+
+    names = {1: ["img01", "img 02", "IMAGE 03", "im04"], 125: ["img01", "img02", "img03", "img04"], 206: ["img01", "img02", "img03", "img04"]}
+
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory()
+        self.addCleanup(self.folder.cleanup)
+        self.root = Path(self.folder.name)
+        for person, names in self.names.items():
+            for n, name in enumerate(names, 1):
+                day = {1: 1, 2: 1, 3: 10, 4: 10}[n] if person == 1 else {1: 10, 2: 10, 3: 1, 4: 5}[n]  # 9 and 9 days; 9 and 5 days, reversed
+                self.photo(person, name, (125 if person == 206 else person) + 20 * n, f"2014:03:{day:02d} 10:00:00")
+        (self.root / "extracted/Part1/1/text.txt").write_text("20")
+
+    def photo(self, person, name, shade, taken):
+        from PIL import Image
+
+        path = self.root / f"extracted/Part1/{person}/{name}.jpg"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        image, exif = Image.new("L", (9, 6), shade), Image.Exif()
+        exif.get_ifd(0x8769)[0x9003] = taken
+        image.save(path, exif=exif)
+
+    def index(self):
+        with mock.patch.object(prepare_public, "PGUFACE", self.root):
             report = prepare_public.index_pguface()
-            with open(Path(folder) / "index.csv", encoding="utf-8-sig") as stream:
-                rows = {r["photo_id"]: r["condition"] for r in csv.DictReader(stream)}
-        self.assertEqual((report["photos"], report["people_with_four_photos"], report["other_files"], report["identical_files"]), (8, 2, {".txt": 1}, []))
+        with open(self.root / "index.csv", encoding="utf-8-sig") as stream:
+            return report, {r["photo_id"]: r["condition"] for r in csv.DictReader(stream)}
+
+    def test_names_spellings_and_the_copy(self):
+        report, rows = self.index()
+        self.assertEqual((report["photos"], report["people"], report["people_with_four_photos"], report["identical_files_left"]), (8, 2, 2, 0))
+        self.assertEqual((report["other_files"], report["people_removed_as_exact_copies"]), ({"spelling variant": 3, ".txt": 1}, {"206": "125"}))
         self.assertEqual([rows[f"001_{n}"] for n in range(1, 5)], ["session1_bare", "session1_sunglasses", "session2_bare", "session2_sunglasses"])
+        self.assertFalse([k for k in rows if k.startswith("206")])
+
+    def test_any_other_name_stops_the_script(self):
+        for name in ("img05", "img1", "photo 01", "img  01", "img01 copy"):
+            self.photo(1, name, 3, "")
+            with self.assertRaisesRegex(ValueError, "unexpected name"):
+                self.index()
+            (self.root / f"extracted/Part1/1/{name}.jpg").unlink()
+
+    def test_a_person_who_is_not_an_exact_copy_is_never_removed(self):
+        self.photo(206, "img03", 200, "2014:03:01 10:00:00")
+        with self.assertRaisesRegex(ValueError, "not an exact copy"):
+            self.index()
+
+    def test_the_longer_gap_needs_both_test_photos_and_works_in_both_directions(self):
+        from datetime import datetime, timedelta
+
+        day = lambda *days: {n: datetime(2014, 3, 20) + timedelta(days=d) for n, d in zip((1, 3, 4), days)}
+        people = {"a": day(0, 6, 7), "b": day(0, -6, -7), "c": day(0, 6, 5.9), "d": day(0, 3, 9), "e": day(0, 9)}  # e has no date for photo 4
+        dates = {(p, n): t for p, d in people.items() for n, t in d.items()}
+        self.assertEqual(prepare_public.longer_gap(sorted(people), dates), ["a", "b"])
+        report, _ = self.index()
+        self.assertEqual((self.root / "longer_gap.txt").read_text(), "001\n")
+        self.assertEqual(report["longer_gap_list"]["people"], 1)
+        self.assertEqual(report["time_between_enrolment_and_unshaven_photo"], {"people_with_both_dates": 2, "under_1_hour": 0, "under_1_day": 0, "under_6_days": 0, "enrolment_photo_taken_later": 1})
+
+
+class PguFaceExtrasTest(unittest.TestCase):
+    def test_longer_gap_counts_only_the_listed_people(self):
+        from score_public import longer_gap
+
+        result = longer_gap({"A": [1, 0, 1, 1], "B": [0, 0, 0, 1]}, ["1", "2", "3", "4"], ["2", "4"])
+        self.assertEqual({m: (r["correct"], r["of"]) for m, r in result.items()}, {"A": (1, 2), "B": (1, 2)})
+
+    def test_a_changed_list_is_refused(self):
+        import score_public
+
+        with tempfile.TemporaryDirectory() as folder, mock.patch.dict(score_public.ROOTS, {"pguface": Path(folder)}):
+            (Path(folder) / "longer_gap.txt").write_text("001\n")
+            with self.assertRaisesRegex(ValueError, "not the one in the settings"):
+                score_public.longer_gap_people(Path(folder))
+
+    def test_only_photos_with_the_same_wrong_person_in_all_models_are_listed(self):
+        from score_public import same_wrong_person
+
+        rows = lambda photo, *chosen: [[photo, "c", m, person, int(person == photo[:3])] for m, person in zip("ABC", chosen)]
+        found = same_wrong_person(rows("001_3", "009", "009", "009") + rows("002_3", "009", "009", "002") + rows("003_3", "003", "003", "003")
+                                  + rows("004_3", "008", "009", "007") + rows("005_3", "", "", ""))
+        self.assertEqual(found, [{"photo": "001_3", "condition": "c", "person": "001", "all_models_chose": "009"}])
 
 
 class Imitation(unittest.TestCase):

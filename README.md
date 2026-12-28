@@ -44,7 +44,7 @@ All numbers are in [`results/comparison.json`](results/comparison.json) (origina
 ## Planned: two public datasets and a third model
 
 Easy photos could not separate the models. After that result was known, we planned two more experiments with public data, Pgu-Face
-(another day, covered faces) and ChokePoint (people walking through a doorway), and a third model, AdaFace. No recognition model has run on these
+(beards and sunglasses) and ChokePoint (people walking through a doorway), and a third model, AdaFace. No recognition model has run on these
 data yet. The plan is in [`docs/public_plan.md`](docs/public_plan.md).
 
 ## Where to start

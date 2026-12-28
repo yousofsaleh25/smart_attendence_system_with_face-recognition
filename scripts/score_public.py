@@ -57,13 +57,40 @@ def conclusion(only_a, only_b, adjusted, change):
     return {"difference_claimed": False, "text": f"These photos cannot separate the two models ({numbers}). This does not show that the models are equal."}
 
 
+def longer_gap_people(root):
+    """The list that was fixed before the run. Its SHA-256 is in the settings; the imitation dataset has an invented list."""
+    data, wanted = (root / "longer_gap.txt").read_bytes(), CONFIG["pguface"]["longer_gap"]
+    people_listed = data.decode().split()
+    if root == ROOTS["pguface"] and (hashlib.sha256(data).hexdigest() != wanted["sha256"] or len(people_listed) != wanted["people"]):
+        raise ValueError("the list of people with a longer gap is not the one in the settings")
+    return people_listed
+
+
+def longer_gap(right, persons, listed):
+    """The accuracy of each model on the listed people only. No difference, no test."""
+    keep = [persons.index(p) for p in listed]
+    draws, ones = draw_people(len(keep)), [1] * len(keep)
+    chosen = {m: [r[i] for i in keep] for m, r in right.items()}
+    return {m: {"correct": sum(r), "of": len(r), "accuracy": sum(r) / len(r), "bootstrap_95": bootstrap_interval(r, ones, draws), "exact_binomial_95": binomial_interval(sum(r), len(r))}
+            for m, r in chosen.items()}
+
+
+def same_wrong_person(photos):
+    """Test photos where all three models choose the same wrong person: perhaps one person under two numbers. Only listed."""
+    chosen = {}
+    for photo, condition, model, person, right in photos:
+        chosen.setdefault((photo, condition), {})[model] = (person, right)
+    return [{"photo": photo, "condition": condition, "person": photo.split("_")[0], "all_models_chose": c["A"][0]}
+            for (photo, condition), c in chosen.items() if c["A"][0] and not c["A"][1] and len({person for person, _ in c.values()}) == 1]
+
+
 def score_pguface(root, folders):
     settings, rows, report, photos = CONFIG["pguface"], read_csv(root / "index.csv"), {}, []
     persons = sorted({r["person"] for r in rows})
     faces = {r["key"]: r for r in read_csv(root / "detections/photos.csv")}
     of = {c: {r["person"]: r["photo_id"] for r in rows if r["condition"] == c} for c in {r["condition"] for r in rows}}
     no_face = lambda condition: sum(faces[k]["usable"] != "yes" for k in of[condition].values())
-    draws, tests = draw_people(len(persons)), {}
+    draws, tests, gap, listed = draw_people(len(persons)), {}, {}, longer_gap_people(root)
     for condition in settings["main_tests"] + settings["descriptive"]:
         mine, right = of[condition], {}
         if sorted(mine) != persons:
@@ -87,13 +114,16 @@ def score_pguface(root, folders):
                            "accuracy_on_detected_faces": sum(r) / sum(seen)} for m, r in right.items()},
             "differences": {f"{x} minus {y}": difference(right[x], right[y], ones, draws) for x, y in PAIRS}, "counts_A_and_B": counts}
         if condition in settings["main_tests"]:
+            gap[condition] = longer_gap(right, persons, listed)
             tests[condition] = mcnemar(counts["only A right"], counts["only B right"])
     for (condition, p), adjusted in zip(tests.items(), holm(list(tests.values()))):
         entry = report[condition]
         entry["main_test"] = {"exact_mcnemar_p": p, "holm_adjusted_p": adjusted,
                               **conclusion(entry["counts_A_and_B"]["only A right"], entry["counts_A_and_B"]["only B right"], adjusted, entry["differences"]["B minus A"])}
     enrolled_without_face = no_face(settings["enrol"])
-    return {"people": len(persons), "enrolled_photos_without_a_detected_face": enrolled_without_face, **report}, photos
+    return {"people": len(persons), "enrolled_photos_without_a_detected_face": enrolled_without_face, **report,
+            "longer_gap": {"what": "descriptive, no test and no claim: the dates may be wrong", "people": len(listed), **gap},
+            "same_wrong_person_in_all_models": same_wrong_person(photos)}, photos
 
 
 # ChokePoint

@@ -5,6 +5,10 @@ pguface:
   enrol: session1_bare
   main_tests: [session2_bare, session2_sunglasses]  # A against B, two exact McNemar tests with Holm correction
   descriptive: [session1_sunglasses]
+  copies: {"206": "125"}  # All four photos of 206 are byte-for-byte those of 125, so 206 is removed: 223 people.
+  # People with at least this many days, in either direction, between the enrolment photo and both main test photos, by the original
+  # capture dates. Descriptive. The list itself stays outside the repository, in public/pguface/longer_gap.txt.
+  longer_gap: {days: 6, people: 39, sha256: 8aa2ff08e9d271b3e550e1eefb655e5c425eb3df8c6ed8b0b631431c21bc32fa}
 
 chokepoint:
   enrol: [Neutral, Smile]  # Both still photos of each person, taken on the day of portal 1

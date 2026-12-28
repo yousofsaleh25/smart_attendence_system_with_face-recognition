@@ -4,7 +4,7 @@
       "ok": 25
     },
     "pguface": {
-      "missing": 6
+      "ok": 6
     }
   },
   "chokepoint": {
@@ -128,5 +128,39 @@
     },
     "every_enrolled_person_has_stills_from_portal_1_day": true
   },
-  "pguface": "not downloaded or not unpacked yet"
+  "pguface": {
+    "photos": 892,
+    "people": 223,
+    "people_with_four_photos": 223,
+    "photos_per_condition": {
+      "session1_bare": 223,
+      "session1_sunglasses": 223,
+      "session2_bare": 223,
+      "session2_sunglasses": 223
+    },
+    "people_removed_as_exact_copies": {
+      "206": "125"
+    },
+    "identical_files_left": 0,
+    "shorter_side_min_median_max": [
+      243,
+      1728,
+      3440
+    ],
+    "other_files": {
+      "spelling variant": 22,
+      ".txt": 224
+    },
+    "time_between_enrolment_and_unshaven_photo": {
+      "people_with_both_dates": 138,
+      "under_1_hour": 35,
+      "under_1_day": 62,
+      "under_6_days": 99,
+      "enrolment_photo_taken_later": 121
+    },
+    "longer_gap_list": {
+      "people": 39,
+      "sha256": "8aa2ff08e9d271b3e550e1eefb655e5c425eb3df8c6ed8b0b631431c21bc32fa"
+    }
+  }
 }

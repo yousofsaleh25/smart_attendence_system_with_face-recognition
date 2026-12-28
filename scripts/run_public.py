@@ -37,6 +37,7 @@ def digest_of(kind):
     if kind != "students":
         prefix = "practice_" if kind == "practice" else ""
         files += [f for name in ("pguface", "chokepoint") for f in sorted((ROOTS[prefix + name] / "detections").glob("*.csv"))]
+        files += [ROOTS[prefix + "pguface"] / name for name in ("index.csv", "longer_gap.txt")]
     digest = hashlib.sha256()
     for file in files:
         digest.update(file.name.encode() + b"\0" + hashlib.sha256(file.read_bytes().replace(b"\r\n", b"\n")).digest())

@@ -185,7 +185,12 @@ Important choices, with the date and the reason. Newest last.
 - **The user approved the plan on 2026-12-27 with two changes, before any recognition model ran on the new data.** (1) "Not met" now needs the
   whole 95% interval above the target; the draft used the observed rate. (2) The main comparison of A and B on ChokePoint is the difference
   in missed passages at portal 2, with the difference in people falsely present beside it.
-- **Windows began to block PyTorch** on this day: Smart App Control refuses `torch_cuda.dll`. The file is unchanged. The security setting
+- **Five changes on 2026-12-28, approved by the user after looking at the Pgu-Face files and before any detection or recognition on them.** (1) Person 206
+  is an exact copy of 125 and is removed: 223 people. (2) 22 spelling variants of file names are accepted. (3) The two main tests are "unshaven" and
+  "unshaven with sunglasses", and no longer claim another day, because the camera dates contradict the paper for many people. (4) Added,
+  descriptive: the accuracy of 39 people with a longer gap. (5) Added: a list of test photos where all three models choose the same wrong
+  person, only to look at.
+- **Windows began to block PyTorch** on 2026-12-27: Smart App Control refuses `torch_cuda.dll`. The file is unchanged. The security setting
   was not touched. The work moved to Ubuntu under WSL2 with the same package versions (`configs/main_linux.lock.txt`), the way that
   the user chose for TensorFlow in phase 1.
 - **AdaFace weights** come from the author's Hugging Face release, which expects RGB. The older files on Google Drive expect BGR.

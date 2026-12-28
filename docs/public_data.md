@@ -1,6 +1,6 @@
 # The two public datasets
 
-Checked on 2026-12-27. Numbers come from `scripts/prepare_public.py` and are in `results/public_data.json`. All files stay in
+Checked on 2026-12-27 and, for Pgu-Face, 2026-12-28. Numbers come from `scripts/prepare_public.py` and are in `results/public_data.json`. All files stay in
 `D:\attendance_work\public\`, outside the repository. Exact licence texts are in `docs/licences.md`.
 
 | | ChokePoint | Pgu-Face |
@@ -10,7 +10,7 @@ Checked on 2026-12-27. Numbers come from `scripts/prepare_public.py` and are in 
 | Licence | CC BY-NC 4.0 (Zenodo); own non-commercial terms on the dataset's site | CC BY 4.0 |
 | Required citation | Wong et al., CVPR Workshops, 2011, and a reference to NICTA | Salari and Rostami, Data in Brief 9, 288-291, 2016 |
 | Content | Video frames of people walking through two doorways, eye positions, still photos | Four photos of each person |
-| People | 29: 23 men, 6 women | 224 Iranian men, aged 16 to 82 |
+| People | 29: 23 men, 6 women | 223 Iranian men, aged 16 to 82 (the paper says 224; one is in it twice) |
 | Statement of consent | **None found** | **None found** |
 
 **Consent.** We read the Zenodo record, the README, the dataset's site and the arXiv version of the paper for ChokePoint, and the Mendeley
@@ -70,18 +70,33 @@ All numbers are in `results/public/faces_chokepoint.json`.
 
 ## Pgu-Face
 
-**Checksums:** **not downloaded yet on 2026-12-27.** Six files are expected, with SHA-256 values in `files.json`. Everything below comes from the paper.
+**Checksums:** all six files match their SHA-256 values. The user downloaded them by hand on 2026-12-28.
 
 What the paper says:
 
 - Each person has four photos, `img01` to `img04`: session 1 nearly clean-shaven, the same with sunglasses, session 2 unshaven, the same
   with sunglasses.
-- The sessions are at least six days apart. All photos are frontal, from 50 to 100 cm, mostly with mobile phones and mostly at night.
-- The abstract says "up to two recording sessions", and the rest of the paper says two for everyone. This cannot be checked, unless the
-  files carry dates.
+- The sessions are at least six days apart (the camera dates disagree, see below). All photos are frontal, from 50 to 100 cm, mostly with mobile phones and mostly at night.
+- The abstract says "up to two recording sessions", and the rest of the paper says two for everyone.
 
-`scripts/prepare_public.py count` finds the photos by these names and stops if a name does not fit. The person's number must be in the name of
-the folder that holds the photo. **This was assumed and must be checked with the real files.**
+What we counted, before any detection or recognition:
+
+- **223 people with four photos each, 892 photos.** There are 224 numbered folders, but all four photos of 206 are byte-for-byte those of 125. 206
+  is removed. A comparison of small versions of all pictures found no other copies. It would miss one person in two different sets of photos.
+- **22 file names are spelled differently,** such as `img 01`, `image 01` and `im01`. Their numbers are clear. Any other name stops the script.
+- In a sample of 7 folders, all 28 photos matched the condition in their names.
+- **The camera dates do not fit "at least six days" for many people.** 138 of the 223 people have an original capture date for both photos without
+  sunglasses:
+
+| Time between the clean-shaven and the unshaven photo | People |
+|---|---|
+| Under 1 hour | 35 |
+| Under 1 day (includes the row above) | 62 |
+| Under 6 days (includes both rows above) | 99 |
+| 6 days or more | 39 |
+
+  For 121 of the 138, the clean-shaven photo was taken later. Clocks can be wrong, but in the sample some people wear the same clothes in both
+  sessions. **So this dataset tests beards and sunglasses, and not another day.** No date of a single person is published.
 
 ## Running the models
 

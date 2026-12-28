@@ -79,6 +79,7 @@ def main():
                             points = "".join(f'<{t} x="{x:.0f}" y="{y:.0f}"/>' for t, (x, y) in zip(("leftEye", "rightEye"), where))
                             labels.setdefault(video, []).append(f'<frame number="{number}"><person id="{person:04d}">{points}</person></frame>')
     write_csv(pguface / "index.csv", rows, list(rows[0]))
+    (pguface / "longer_gap.txt").write_bytes("".join(f"{person:03d}\n" for person in range(1, 51, 5)).encode())  # Invented: every fifth person
     folder = chokepoint / "extracted/groundtruth/groundtruth"
     folder.mkdir(parents=True, exist_ok=True)
     for video, lines in labels.items():
