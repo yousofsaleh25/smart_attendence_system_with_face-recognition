@@ -194,3 +194,17 @@ Important choices, with the date and the reason. Newest last.
   was not touched. The work moved to Ubuntu under WSL2 with the same package versions (`configs/main_linux.lock.txt`), the way that
   the user chose for TensorFlow in phase 1.
 - **AdaFace weights** come from the author's Hugging Face release, which expects RGB. The older files on Google Drive expect BGR.
+
+### Results of the public experiments, 2026-12-28
+
+- **Scored once,** after the SHA-256 record was committed. Separate code (`tests/recount_public.py`), written before scoring, agreed on all 2,119
+  comparisons.
+- **Seen only after scoring, and nothing was changed because of it:** at portal 1 the right enrolled person was always the closest one, for all three
+  models. So no enrolled person could be falsely present there at any threshold, and all three thresholds were set by the second limit alone,
+  at most 1% of left-out people accepted. That limit was added while writing the plan. It depends on **one pair of people,** 0012 and
+  0026, who look alike to all three models: every accepted left-out passage, at both portals, is one of them marking the other.
+- For the same reason, "falsely present" was tested at portal 2 only by the 95 passages of the four unknown people. The left-out rate says more:
+  A 6 of 586, B and C 0 of 586.
+- The sentence of the script gives the p-value of the sunglasses test as 0.0000. This is rounding: the adjusted value is 0.0000000009.
+- **Other repeated people (addition 5):** the list is empty. Close to it: photos of 021 and 029 are confused with each other by two or three models, in both
+  directions. Nobody was removed.

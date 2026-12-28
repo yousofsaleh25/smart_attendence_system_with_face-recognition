@@ -189,6 +189,8 @@ $py scripts/detect_public.py chokepoint portal1            # also portal2 and st
 $py scripts/run_public.py public A                         # also B and C; and: students C
 $py scripts/run_public.py record                           # commit results/public/predictions.json at once
 $py scripts/score_public.py public --score                 # once
+# Separate recount, with an environment that has SciPy; $d is $ATTENDANCE_WORK
+python tests/recount_public.py results/public $d/runs/public_public $d/public/chokepoint/extracted/groundtruth/groundtruth $d/public/pguface/longer_gap.txt
 ```
 
 ## 9. Scoring both models

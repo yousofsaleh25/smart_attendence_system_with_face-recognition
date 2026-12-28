@@ -1,0 +1,2083 @@
+{
+  "people_enrolled": 25,
+  "people_unknown": 4,
+  "models": {
+    "A": {
+      "threshold": 0.750845233,
+      "portal 1, where the threshold was set": {
+        "missed": {
+          "count": 5,
+          "of": 600,
+          "rate": 0.008333333333333333,
+          "people_with_any": 4,
+          "people": 25,
+          "bootstrap_95": [
+            0.0016666666666666668,
+            0.016666666666666666
+          ],
+          "people_with_any_exact_95": [
+            0.04537945237170954,
+            0.36082845445927203
+          ]
+        },
+        "falsely_present": {
+          "count": 0,
+          "of": 600,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "left_out": {
+          "count": 6,
+          "of": 600,
+          "rate": 0.01,
+          "people_with_any": 1,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.03
+          ],
+          "people_with_any_exact_95": [
+            0.0010121996993108229,
+            0.20351691392241406
+          ]
+        },
+        "right_person_is_closest": {
+          "count": 600,
+          "of": 600,
+          "rate": 1.0,
+          "people_with_any": 25,
+          "people": 25,
+          "bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "people_with_any_exact_95": [
+            0.8628148284692876,
+            1.0
+          ]
+        },
+        "falsely_present_by_enrolled_walkers_only": 0,
+        "unknown_accepted": {
+          "count": 0,
+          "of": 0,
+          "per_person": []
+        }
+      },
+      "portal 2, all cameras": {
+        "missed": {
+          "count": 81,
+          "of": 586,
+          "rate": 0.13822525597269625,
+          "people_with_any": 20,
+          "people": 25,
+          "bootstrap_95": [
+            0.07691979522184302,
+            0.20945945945945946
+          ],
+          "people_with_any_exact_95": [
+            0.5929625677213226,
+            0.931688535987516
+          ]
+        },
+        "falsely_present": {
+          "count": 0,
+          "of": 600,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "left_out": {
+          "count": 6,
+          "of": 586,
+          "rate": 0.010238907849829351,
+          "people_with_any": 1,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.03103448275862069
+          ],
+          "people_with_any_exact_95": [
+            0.0010121996993108229,
+            0.20351691392241406
+          ]
+        },
+        "right_person_is_closest": {
+          "count": 586,
+          "of": 586,
+          "rate": 1.0,
+          "people_with_any": 25,
+          "people": 25,
+          "bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "people_with_any_exact_95": [
+            0.8628148284692876,
+            1.0
+          ]
+        },
+        "falsely_present_by_enrolled_walkers_only": 0,
+        "unknown_accepted": {
+          "count": 0,
+          "of": 95,
+          "per_person": [
+            "0 of 24",
+            "0 of 24",
+            "0 of 23",
+            "0 of 24"
+          ]
+        }
+      },
+      "portal 2, most frontal camera": {
+        "missed": {
+          "count": 9,
+          "of": 200,
+          "rate": 0.045,
+          "people_with_any": 4,
+          "people": 25,
+          "bootstrap_95": [
+            0.005,
+            0.095
+          ],
+          "people_with_any_exact_95": [
+            0.04537945237170954,
+            0.36082845445927203
+          ]
+        },
+        "falsely_present": {
+          "count": 0,
+          "of": 200,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "left_out": {
+          "count": 2,
+          "of": 200,
+          "rate": 0.01,
+          "people_with_any": 1,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.03
+          ],
+          "people_with_any_exact_95": [
+            0.0010121996993108229,
+            0.20351691392241406
+          ]
+        },
+        "right_person_is_closest": {
+          "count": 200,
+          "of": 200,
+          "rate": 1.0,
+          "people_with_any": 25,
+          "people": 25,
+          "bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "people_with_any_exact_95": [
+            0.8628148284692876,
+            1.0
+          ]
+        },
+        "falsely_present_by_enrolled_walkers_only": 0,
+        "unknown_accepted": {
+          "count": 0,
+          "of": 32,
+          "per_person": [
+            "0 of 8",
+            "0 of 8",
+            "0 of 8",
+            "0 of 8"
+          ]
+        }
+      },
+      "portal 2, camera 1": {
+        "missed": {
+          "count": 27,
+          "of": 186,
+          "rate": 0.14516129032258066,
+          "people_with_any": 14,
+          "people": 25,
+          "bootstrap_95": [
+            0.07650273224043716,
+            0.22340425531914893
+          ],
+          "people_with_any_exact_95": [
+            0.3492816339913357,
+            0.7559763348527919
+          ]
+        },
+        "falsely_present": {
+          "count": 0,
+          "of": 200,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "left_out": {
+          "count": 2,
+          "of": 186,
+          "rate": 0.010752688172043012,
+          "people_with_any": 1,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.03333333333333333
+          ],
+          "people_with_any_exact_95": [
+            0.0010121996993108229,
+            0.20351691392241406
+          ]
+        },
+        "right_person_is_closest": {
+          "count": 186,
+          "of": 186,
+          "rate": 1.0,
+          "people_with_any": 25,
+          "people": 25,
+          "bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "people_with_any_exact_95": [
+            0.8628148284692876,
+            1.0
+          ]
+        },
+        "falsely_present_by_enrolled_walkers_only": 0,
+        "unknown_accepted": {
+          "count": 0,
+          "of": 31,
+          "per_person": [
+            "0 of 8",
+            "0 of 8",
+            "0 of 7",
+            "0 of 8"
+          ]
+        }
+      },
+      "portal 2, camera 2": {
+        "missed": {
+          "count": 12,
+          "of": 200,
+          "rate": 0.06,
+          "people_with_any": 6,
+          "people": 25,
+          "bootstrap_95": [
+            0.015,
+            0.115
+          ],
+          "people_with_any_exact_95": [
+            0.0935644393317428,
+            0.45128801781668637
+          ]
+        },
+        "falsely_present": {
+          "count": 0,
+          "of": 200,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "left_out": {
+          "count": 4,
+          "of": 200,
+          "rate": 0.02,
+          "people_with_any": 1,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.06
+          ],
+          "people_with_any_exact_95": [
+            0.0010121996993108229,
+            0.20351691392241406
+          ]
+        },
+        "right_person_is_closest": {
+          "count": 200,
+          "of": 200,
+          "rate": 1.0,
+          "people_with_any": 25,
+          "people": 25,
+          "bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "people_with_any_exact_95": [
+            0.8628148284692876,
+            1.0
+          ]
+        },
+        "falsely_present_by_enrolled_walkers_only": 0,
+        "unknown_accepted": {
+          "count": 0,
+          "of": 32,
+          "per_person": [
+            "0 of 8",
+            "0 of 8",
+            "0 of 8",
+            "0 of 8"
+          ]
+        }
+      },
+      "portal 2, camera 3": {
+        "missed": {
+          "count": 42,
+          "of": 200,
+          "rate": 0.21,
+          "people_with_any": 18,
+          "people": 25,
+          "bootstrap_95": [
+            0.13,
+            0.3
+          ],
+          "people_with_any_exact_95": [
+            0.5061231781937443,
+            0.8792833114959333
+          ]
+        },
+        "falsely_present": {
+          "count": 0,
+          "of": 200,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "left_out": {
+          "count": 0,
+          "of": 200,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "right_person_is_closest": {
+          "count": 200,
+          "of": 200,
+          "rate": 1.0,
+          "people_with_any": 25,
+          "people": 25,
+          "bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "people_with_any_exact_95": [
+            0.8628148284692876,
+            1.0
+          ]
+        },
+        "falsely_present_by_enrolled_walkers_only": 0,
+        "unknown_accepted": {
+          "count": 0,
+          "of": 32,
+          "per_person": [
+            "0 of 8",
+            "0 of 8",
+            "0 of 8",
+            "0 of 8"
+          ]
+        }
+      },
+      "portal 2, entering": {
+        "missed": {
+          "count": 58,
+          "of": 286,
+          "rate": 0.20279720279720279,
+          "people_with_any": 18,
+          "people": 25,
+          "bootstrap_95": [
+            0.11764705882352941,
+            0.30103806228373703
+          ],
+          "people_with_any_exact_95": [
+            0.5061231781937443,
+            0.8792833114959333
+          ]
+        },
+        "falsely_present": {
+          "count": 0,
+          "of": 300,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "left_out": {
+          "count": 1,
+          "of": 286,
+          "rate": 0.0034965034965034965,
+          "people_with_any": 1,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.010714285714285714
+          ],
+          "people_with_any_exact_95": [
+            0.0010121996993108229,
+            0.20351691392241406
+          ]
+        },
+        "right_person_is_closest": {
+          "count": 286,
+          "of": 286,
+          "rate": 1.0,
+          "people_with_any": 25,
+          "people": 25,
+          "bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "people_with_any_exact_95": [
+            0.8628148284692876,
+            1.0
+          ]
+        },
+        "falsely_present_by_enrolled_walkers_only": 0,
+        "unknown_accepted": {
+          "count": 0,
+          "of": 47,
+          "per_person": [
+            "0 of 12",
+            "0 of 12",
+            "0 of 11",
+            "0 of 12"
+          ]
+        }
+      },
+      "portal 2, leaving": {
+        "missed": {
+          "count": 23,
+          "of": 300,
+          "rate": 0.07666666666666666,
+          "people_with_any": 9,
+          "people": 25,
+          "bootstrap_95": [
+            0.03,
+            0.13333333333333333
+          ],
+          "people_with_any_exact_95": [
+            0.1797168205836554,
+            0.5747936504461506
+          ]
+        },
+        "falsely_present": {
+          "count": 0,
+          "of": 300,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "left_out": {
+          "count": 5,
+          "of": 300,
+          "rate": 0.016666666666666666,
+          "people_with_any": 1,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.05
+          ],
+          "people_with_any_exact_95": [
+            0.0010121996993108229,
+            0.20351691392241406
+          ]
+        },
+        "right_person_is_closest": {
+          "count": 300,
+          "of": 300,
+          "rate": 1.0,
+          "people_with_any": 25,
+          "people": 25,
+          "bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "people_with_any_exact_95": [
+            0.8628148284692876,
+            1.0
+          ]
+        },
+        "falsely_present_by_enrolled_walkers_only": 0,
+        "unknown_accepted": {
+          "count": 0,
+          "of": 48,
+          "per_person": [
+            "0 of 12",
+            "0 of 12",
+            "0 of 12",
+            "0 of 12"
+          ]
+        }
+      },
+      "verdicts": {
+        "missed": {
+          "verdict": "not met",
+          "observed_rate_is_above_target": true,
+          "text": "Target of at most 5% missed: not met. The observed rate, 13.8% (81 of 586), was above the target; 95% bootstrap interval 7.7 to 20.9%."
+        },
+        "falsely_present": {
+          "verdict": "not established",
+          "observed_rate_is_above_target": false,
+          "text": "Target of at most 1% falsely present: not established. The observed rate, 0.0% (0 of 600), was not above the target; 95% bootstrap interval 0.0 to 0.0%. This interval is too narrow, because it draws only the absent people, so the verdict needs caution."
+        }
+      },
+      "missed on 2010-05-14": {
+        "count": 64,
+        "of": 490
+      },
+      "missed on 2010-05-31": {
+        "count": 17,
+        "of": 96
+      },
+      "single_frames_by_eye_distance": {
+        "below 20": {
+          "frames": 11294,
+          "people": 25,
+          "frames_without_a_usable_face": 290,
+          "right_person_is_closest": 0.9328847175491412,
+          "bootstrap_95": [
+            0.9099205062535453,
+            0.9514343601707475
+          ]
+        },
+        "20 to 30": {
+          "frames": 12858,
+          "people": 25,
+          "frames_without_a_usable_face": 334,
+          "right_person_is_closest": 0.9722351843210453,
+          "bootstrap_95": [
+            0.960755896014968,
+            0.9804717509204873
+          ]
+        },
+        "30 to 40": {
+          "frames": 5816,
+          "people": 25,
+          "frames_without_a_usable_face": 27,
+          "right_person_is_closest": 0.9931224209078404,
+          "bootstrap_95": [
+            0.9869053746638984,
+            0.9978099914866014
+          ]
+        },
+        "40 to 60": {
+          "frames": 3827,
+          "people": 25,
+          "frames_without_a_usable_face": 2,
+          "right_person_is_closest": 0.9986934935981187,
+          "bootstrap_95": [
+            0.9968345906158907,
+            1.0
+          ]
+        },
+        "60 and more": {
+          "frames": 1241,
+          "people": 22,
+          "frames_without_a_usable_face": 1,
+          "right_person_is_closest": 0.9991941982272361,
+          "bootstrap_95": [
+            0.9971936225034054,
+            1.0
+          ]
+        }
+      }
+    },
+    "B": {
+      "threshold": 0.312373447,
+      "portal 1, where the threshold was set": {
+        "missed": {
+          "count": 0,
+          "of": 600,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "falsely_present": {
+          "count": 0,
+          "of": 600,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "left_out": {
+          "count": 6,
+          "of": 600,
+          "rate": 0.01,
+          "people_with_any": 2,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.028333333333333332
+          ],
+          "people_with_any_exact_95": [
+            0.009839590018797473,
+            0.2603058421052141
+          ]
+        },
+        "right_person_is_closest": {
+          "count": 600,
+          "of": 600,
+          "rate": 1.0,
+          "people_with_any": 25,
+          "people": 25,
+          "bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "people_with_any_exact_95": [
+            0.8628148284692876,
+            1.0
+          ]
+        },
+        "falsely_present_by_enrolled_walkers_only": 0,
+        "unknown_accepted": {
+          "count": 0,
+          "of": 0,
+          "per_person": []
+        }
+      },
+      "portal 2, all cameras": {
+        "missed": {
+          "count": 0,
+          "of": 586,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "falsely_present": {
+          "count": 0,
+          "of": 600,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "left_out": {
+          "count": 0,
+          "of": 586,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "right_person_is_closest": {
+          "count": 586,
+          "of": 586,
+          "rate": 1.0,
+          "people_with_any": 25,
+          "people": 25,
+          "bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "people_with_any_exact_95": [
+            0.8628148284692876,
+            1.0
+          ]
+        },
+        "falsely_present_by_enrolled_walkers_only": 0,
+        "unknown_accepted": {
+          "count": 0,
+          "of": 95,
+          "per_person": [
+            "0 of 24",
+            "0 of 24",
+            "0 of 23",
+            "0 of 24"
+          ]
+        }
+      },
+      "portal 2, most frontal camera": {
+        "missed": {
+          "count": 0,
+          "of": 200,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "falsely_present": {
+          "count": 0,
+          "of": 200,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "left_out": {
+          "count": 0,
+          "of": 200,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "right_person_is_closest": {
+          "count": 200,
+          "of": 200,
+          "rate": 1.0,
+          "people_with_any": 25,
+          "people": 25,
+          "bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "people_with_any_exact_95": [
+            0.8628148284692876,
+            1.0
+          ]
+        },
+        "falsely_present_by_enrolled_walkers_only": 0,
+        "unknown_accepted": {
+          "count": 0,
+          "of": 32,
+          "per_person": [
+            "0 of 8",
+            "0 of 8",
+            "0 of 8",
+            "0 of 8"
+          ]
+        }
+      },
+      "portal 2, camera 1": {
+        "missed": {
+          "count": 0,
+          "of": 186,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "falsely_present": {
+          "count": 0,
+          "of": 200,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "left_out": {
+          "count": 0,
+          "of": 186,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "right_person_is_closest": {
+          "count": 186,
+          "of": 186,
+          "rate": 1.0,
+          "people_with_any": 25,
+          "people": 25,
+          "bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "people_with_any_exact_95": [
+            0.8628148284692876,
+            1.0
+          ]
+        },
+        "falsely_present_by_enrolled_walkers_only": 0,
+        "unknown_accepted": {
+          "count": 0,
+          "of": 31,
+          "per_person": [
+            "0 of 8",
+            "0 of 8",
+            "0 of 7",
+            "0 of 8"
+          ]
+        }
+      },
+      "portal 2, camera 2": {
+        "missed": {
+          "count": 0,
+          "of": 200,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "falsely_present": {
+          "count": 0,
+          "of": 200,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "left_out": {
+          "count": 0,
+          "of": 200,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "right_person_is_closest": {
+          "count": 200,
+          "of": 200,
+          "rate": 1.0,
+          "people_with_any": 25,
+          "people": 25,
+          "bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "people_with_any_exact_95": [
+            0.8628148284692876,
+            1.0
+          ]
+        },
+        "falsely_present_by_enrolled_walkers_only": 0,
+        "unknown_accepted": {
+          "count": 0,
+          "of": 32,
+          "per_person": [
+            "0 of 8",
+            "0 of 8",
+            "0 of 8",
+            "0 of 8"
+          ]
+        }
+      },
+      "portal 2, camera 3": {
+        "missed": {
+          "count": 0,
+          "of": 200,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "falsely_present": {
+          "count": 0,
+          "of": 200,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "left_out": {
+          "count": 0,
+          "of": 200,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "right_person_is_closest": {
+          "count": 200,
+          "of": 200,
+          "rate": 1.0,
+          "people_with_any": 25,
+          "people": 25,
+          "bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "people_with_any_exact_95": [
+            0.8628148284692876,
+            1.0
+          ]
+        },
+        "falsely_present_by_enrolled_walkers_only": 0,
+        "unknown_accepted": {
+          "count": 0,
+          "of": 32,
+          "per_person": [
+            "0 of 8",
+            "0 of 8",
+            "0 of 8",
+            "0 of 8"
+          ]
+        }
+      },
+      "portal 2, entering": {
+        "missed": {
+          "count": 0,
+          "of": 286,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "falsely_present": {
+          "count": 0,
+          "of": 300,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "left_out": {
+          "count": 0,
+          "of": 286,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "right_person_is_closest": {
+          "count": 286,
+          "of": 286,
+          "rate": 1.0,
+          "people_with_any": 25,
+          "people": 25,
+          "bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "people_with_any_exact_95": [
+            0.8628148284692876,
+            1.0
+          ]
+        },
+        "falsely_present_by_enrolled_walkers_only": 0,
+        "unknown_accepted": {
+          "count": 0,
+          "of": 47,
+          "per_person": [
+            "0 of 12",
+            "0 of 12",
+            "0 of 11",
+            "0 of 12"
+          ]
+        }
+      },
+      "portal 2, leaving": {
+        "missed": {
+          "count": 0,
+          "of": 300,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "falsely_present": {
+          "count": 0,
+          "of": 300,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "left_out": {
+          "count": 0,
+          "of": 300,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "right_person_is_closest": {
+          "count": 300,
+          "of": 300,
+          "rate": 1.0,
+          "people_with_any": 25,
+          "people": 25,
+          "bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "people_with_any_exact_95": [
+            0.8628148284692876,
+            1.0
+          ]
+        },
+        "falsely_present_by_enrolled_walkers_only": 0,
+        "unknown_accepted": {
+          "count": 0,
+          "of": 48,
+          "per_person": [
+            "0 of 12",
+            "0 of 12",
+            "0 of 12",
+            "0 of 12"
+          ]
+        }
+      },
+      "verdicts": {
+        "missed": {
+          "verdict": "not established",
+          "observed_rate_is_above_target": false,
+          "text": "Target of at most 5% missed: not established. The observed rate, 0.0% (0 of 586), was not above the target; 95% bootstrap interval 0.0 to 0.0%."
+        },
+        "falsely_present": {
+          "verdict": "not established",
+          "observed_rate_is_above_target": false,
+          "text": "Target of at most 1% falsely present: not established. The observed rate, 0.0% (0 of 600), was not above the target; 95% bootstrap interval 0.0 to 0.0%. This interval is too narrow, because it draws only the absent people, so the verdict needs caution."
+        }
+      },
+      "missed on 2010-05-14": {
+        "count": 0,
+        "of": 490
+      },
+      "missed on 2010-05-31": {
+        "count": 0,
+        "of": 96
+      },
+      "single_frames_by_eye_distance": {
+        "below 20": {
+          "frames": 11294,
+          "people": 25,
+          "frames_without_a_usable_face": 290,
+          "right_person_is_closest": 0.9682132105542766,
+          "bootstrap_95": [
+            0.9617636163545512,
+            0.9742594235435197
+          ]
+        },
+        "20 to 30": {
+          "frames": 12858,
+          "people": 25,
+          "frames_without_a_usable_face": 334,
+          "right_person_is_closest": 0.9734795458080573,
+          "bootstrap_95": [
+            0.9616876453000639,
+            0.9817813445500667
+          ]
+        },
+        "30 to 40": {
+          "frames": 5816,
+          "people": 25,
+          "frames_without_a_usable_face": 27,
+          "right_person_is_closest": 0.9951856946354883,
+          "bootstrap_95": [
+            0.9896711641502303,
+            0.9988515223473912
+          ]
+        },
+        "40 to 60": {
+          "frames": 3827,
+          "people": 25,
+          "frames_without_a_usable_face": 2,
+          "right_person_is_closest": 0.9994773974392475,
+          "bootstrap_95": [
+            0.998665225100506,
+            1.0
+          ]
+        },
+        "60 and more": {
+          "frames": 1241,
+          "people": 22,
+          "frames_without_a_usable_face": 1,
+          "right_person_is_closest": 0.9991941982272361,
+          "bootstrap_95": [
+            0.9971936225034054,
+            1.0
+          ]
+        }
+      }
+    },
+    "C": {
+      "threshold": 0.400737876,
+      "portal 1, where the threshold was set": {
+        "missed": {
+          "count": 0,
+          "of": 600,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "falsely_present": {
+          "count": 0,
+          "of": 600,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "left_out": {
+          "count": 6,
+          "of": 600,
+          "rate": 0.01,
+          "people_with_any": 1,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.03
+          ],
+          "people_with_any_exact_95": [
+            0.0010121996993108229,
+            0.20351691392241406
+          ]
+        },
+        "right_person_is_closest": {
+          "count": 600,
+          "of": 600,
+          "rate": 1.0,
+          "people_with_any": 25,
+          "people": 25,
+          "bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "people_with_any_exact_95": [
+            0.8628148284692876,
+            1.0
+          ]
+        },
+        "falsely_present_by_enrolled_walkers_only": 0,
+        "unknown_accepted": {
+          "count": 0,
+          "of": 0,
+          "per_person": []
+        }
+      },
+      "portal 2, all cameras": {
+        "missed": {
+          "count": 0,
+          "of": 586,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "falsely_present": {
+          "count": 0,
+          "of": 600,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "left_out": {
+          "count": 0,
+          "of": 586,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "right_person_is_closest": {
+          "count": 586,
+          "of": 586,
+          "rate": 1.0,
+          "people_with_any": 25,
+          "people": 25,
+          "bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "people_with_any_exact_95": [
+            0.8628148284692876,
+            1.0
+          ]
+        },
+        "falsely_present_by_enrolled_walkers_only": 0,
+        "unknown_accepted": {
+          "count": 0,
+          "of": 95,
+          "per_person": [
+            "0 of 24",
+            "0 of 24",
+            "0 of 23",
+            "0 of 24"
+          ]
+        }
+      },
+      "portal 2, most frontal camera": {
+        "missed": {
+          "count": 0,
+          "of": 200,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "falsely_present": {
+          "count": 0,
+          "of": 200,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "left_out": {
+          "count": 0,
+          "of": 200,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "right_person_is_closest": {
+          "count": 200,
+          "of": 200,
+          "rate": 1.0,
+          "people_with_any": 25,
+          "people": 25,
+          "bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "people_with_any_exact_95": [
+            0.8628148284692876,
+            1.0
+          ]
+        },
+        "falsely_present_by_enrolled_walkers_only": 0,
+        "unknown_accepted": {
+          "count": 0,
+          "of": 32,
+          "per_person": [
+            "0 of 8",
+            "0 of 8",
+            "0 of 8",
+            "0 of 8"
+          ]
+        }
+      },
+      "portal 2, camera 1": {
+        "missed": {
+          "count": 0,
+          "of": 186,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "falsely_present": {
+          "count": 0,
+          "of": 200,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "left_out": {
+          "count": 0,
+          "of": 186,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "right_person_is_closest": {
+          "count": 186,
+          "of": 186,
+          "rate": 1.0,
+          "people_with_any": 25,
+          "people": 25,
+          "bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "people_with_any_exact_95": [
+            0.8628148284692876,
+            1.0
+          ]
+        },
+        "falsely_present_by_enrolled_walkers_only": 0,
+        "unknown_accepted": {
+          "count": 0,
+          "of": 31,
+          "per_person": [
+            "0 of 8",
+            "0 of 8",
+            "0 of 7",
+            "0 of 8"
+          ]
+        }
+      },
+      "portal 2, camera 2": {
+        "missed": {
+          "count": 0,
+          "of": 200,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "falsely_present": {
+          "count": 0,
+          "of": 200,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "left_out": {
+          "count": 0,
+          "of": 200,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "right_person_is_closest": {
+          "count": 200,
+          "of": 200,
+          "rate": 1.0,
+          "people_with_any": 25,
+          "people": 25,
+          "bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "people_with_any_exact_95": [
+            0.8628148284692876,
+            1.0
+          ]
+        },
+        "falsely_present_by_enrolled_walkers_only": 0,
+        "unknown_accepted": {
+          "count": 0,
+          "of": 32,
+          "per_person": [
+            "0 of 8",
+            "0 of 8",
+            "0 of 8",
+            "0 of 8"
+          ]
+        }
+      },
+      "portal 2, camera 3": {
+        "missed": {
+          "count": 0,
+          "of": 200,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "falsely_present": {
+          "count": 0,
+          "of": 200,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "left_out": {
+          "count": 0,
+          "of": 200,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "right_person_is_closest": {
+          "count": 200,
+          "of": 200,
+          "rate": 1.0,
+          "people_with_any": 25,
+          "people": 25,
+          "bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "people_with_any_exact_95": [
+            0.8628148284692876,
+            1.0
+          ]
+        },
+        "falsely_present_by_enrolled_walkers_only": 0,
+        "unknown_accepted": {
+          "count": 0,
+          "of": 32,
+          "per_person": [
+            "0 of 8",
+            "0 of 8",
+            "0 of 8",
+            "0 of 8"
+          ]
+        }
+      },
+      "portal 2, entering": {
+        "missed": {
+          "count": 0,
+          "of": 286,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "falsely_present": {
+          "count": 0,
+          "of": 300,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "left_out": {
+          "count": 0,
+          "of": 286,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "right_person_is_closest": {
+          "count": 286,
+          "of": 286,
+          "rate": 1.0,
+          "people_with_any": 25,
+          "people": 25,
+          "bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "people_with_any_exact_95": [
+            0.8628148284692876,
+            1.0
+          ]
+        },
+        "falsely_present_by_enrolled_walkers_only": 0,
+        "unknown_accepted": {
+          "count": 0,
+          "of": 47,
+          "per_person": [
+            "0 of 12",
+            "0 of 12",
+            "0 of 11",
+            "0 of 12"
+          ]
+        }
+      },
+      "portal 2, leaving": {
+        "missed": {
+          "count": 0,
+          "of": 300,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "falsely_present": {
+          "count": 0,
+          "of": 300,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "left_out": {
+          "count": 0,
+          "of": 300,
+          "rate": 0.0,
+          "people_with_any": 0,
+          "people": 25,
+          "bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "people_with_any_exact_95": [
+            0.0,
+            0.13718517153071258
+          ]
+        },
+        "right_person_is_closest": {
+          "count": 300,
+          "of": 300,
+          "rate": 1.0,
+          "people_with_any": 25,
+          "people": 25,
+          "bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "people_with_any_exact_95": [
+            0.8628148284692876,
+            1.0
+          ]
+        },
+        "falsely_present_by_enrolled_walkers_only": 0,
+        "unknown_accepted": {
+          "count": 0,
+          "of": 48,
+          "per_person": [
+            "0 of 12",
+            "0 of 12",
+            "0 of 12",
+            "0 of 12"
+          ]
+        }
+      },
+      "verdicts": {
+        "missed": {
+          "verdict": "not established",
+          "observed_rate_is_above_target": false,
+          "text": "Target of at most 5% missed: not established. The observed rate, 0.0% (0 of 586), was not above the target; 95% bootstrap interval 0.0 to 0.0%."
+        },
+        "falsely_present": {
+          "verdict": "not established",
+          "observed_rate_is_above_target": false,
+          "text": "Target of at most 1% falsely present: not established. The observed rate, 0.0% (0 of 600), was not above the target; 95% bootstrap interval 0.0 to 0.0%. This interval is too narrow, because it draws only the absent people, so the verdict needs caution."
+        }
+      },
+      "missed on 2010-05-14": {
+        "count": 0,
+        "of": 490
+      },
+      "missed on 2010-05-31": {
+        "count": 0,
+        "of": 96
+      },
+      "single_frames_by_eye_distance": {
+        "below 20": {
+          "frames": 11294,
+          "people": 25,
+          "frames_without_a_usable_face": 290,
+          "right_person_is_closest": 0.9720205418806446,
+          "bootstrap_95": [
+            0.9659217008203843,
+            0.9777286696624373
+          ]
+        },
+        "20 to 30": {
+          "frames": 12858,
+          "people": 25,
+          "frames_without_a_usable_face": 334,
+          "right_person_is_closest": 0.9738684087727485,
+          "bootstrap_95": [
+            0.9621983629055259,
+            0.982107715557218
+          ]
+        },
+        "30 to 40": {
+          "frames": 5816,
+          "people": 25,
+          "frames_without_a_usable_face": 27,
+          "right_person_is_closest": 0.9953576341127923,
+          "bootstrap_95": [
+            0.9898407003565262,
+            0.9989916093432165
+          ]
+        },
+        "40 to 60": {
+          "frames": 3827,
+          "people": 25,
+          "frames_without_a_usable_face": 2,
+          "right_person_is_closest": 0.9994773974392475,
+          "bootstrap_95": [
+            0.998665225100506,
+            1.0
+          ]
+        },
+        "60 and more": {
+          "frames": 1241,
+          "people": 22,
+          "frames_without_a_usable_face": 1,
+          "right_person_is_closest": 0.9991941982272361,
+          "bootstrap_95": [
+            0.9971936225034054,
+            1.0
+          ]
+        }
+      }
+    }
+  },
+  "passages_without_a_usable_face": {
+    "portal 1": 0,
+    "portal 2": 0
+  },
+  "differences": {
+    "B minus A": {
+      "missed": {
+        "difference": -0.13822525597269625,
+        "bootstrap_95": [
+          -0.20945945945945946,
+          -0.07691979522184306
+        ]
+      },
+      "falsely_present": {
+        "difference": 0.0,
+        "bootstrap_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "left_out": {
+        "difference": -0.010238907849829351,
+        "bootstrap_95": [
+          -0.03103448275862069,
+          0.0
+        ]
+      },
+      "right_person_is_closest": {
+        "difference": 0.0,
+        "bootstrap_95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "C minus A": {
+      "missed": {
+        "difference": -0.13822525597269625,
+        "bootstrap_95": [
+          -0.20945945945945946,
+          -0.07691979522184306
+        ]
+      },
+      "falsely_present": {
+        "difference": 0.0,
+        "bootstrap_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "left_out": {
+        "difference": -0.010238907849829351,
+        "bootstrap_95": [
+          -0.03103448275862069,
+          0.0
+        ]
+      },
+      "right_person_is_closest": {
+        "difference": 0.0,
+        "bootstrap_95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "C minus B": {
+      "missed": {
+        "difference": 0.0,
+        "bootstrap_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "falsely_present": {
+        "difference": 0.0,
+        "bootstrap_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "left_out": {
+        "difference": 0.0,
+        "bootstrap_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "right_person_is_closest": {
+        "difference": 0.0,
+        "bootstrap_95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "main_comparison_of_A_and_B": {
+    "measure": "missed, B minus A, portal 2, all cameras",
+    "missed": {
+      "difference": -0.13822525597269625,
+      "bootstrap_95": [
+        -0.20945945945945946,
+        -0.07691979522184306
+      ]
+    },
+    "falsely_present": {
+      "difference": 0.0,
+      "bootstrap_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "difference_claimed": true,
+    "text": "Model B missed fewer passages of enrolled people than model A (B minus A: -13.8 points, 95% bootstrap interval -20.9 to -7.7 points). The difference in people falsely present was +0.0 points, 95% bootstrap interval +0.0 to +0.0 points; that interval is too narrow. A model can miss fewer people by accepting more. This applies to these people and doorways only."
+  }
+}

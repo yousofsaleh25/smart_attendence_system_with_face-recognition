@@ -41,11 +41,37 @@ For both results, the exact McNemar test gives p = 0.50 and the conclusion is th
 All numbers are in [`results/comparison.json`](results/comparison.json) (original) and
 [`results/comparison_v2.json`](results/comparison_v2.json) (corrected).
 
-## Planned: two public datasets and a third model
+## Two public datasets and a third model
 
-Easy photos could not separate the models. After that result was known, we planned two more experiments with public data, Pgu-Face
-(beards and sunglasses) and ChokePoint (people walking through a doorway), and a third model, AdaFace. No recognition model has run on these
-data yet. The plan is in [`docs/public_plan.md`](docs/public_plan.md).
+Easy photos could not separate the models. After that result was known, we added two experiments with public data and a third model, C: AdaFace
+IR-101. The plan was fixed and public before any recognition result on these data. All three models are used as released, without training.
+Results of different datasets are never pooled.
+
+**Pgu-Face:** 223 people, one enrolled photo each. Correct, of 223:
+
+| Test photos | A: SENet50 | B: LVFace-B | C: AdaFace | A against B |
+|---|---|---|---|---|
+| Unshaven (main test) | 221 | 221 | 220 | not separated, adjusted p = 1.00 |
+| Unshaven with sunglasses (main test) | 189 | 221 | 220 | B better, adjusted p < 0.0001 |
+| Clean-shaven with sunglasses (descriptive) | 217 | 222 | 222 | no test |
+
+**ChokePoint:** 25 enrolled people walk through a second doorway, with thresholds set at the first one:
+
+| | A | B | C | Target |
+|---|---|---|---|---|
+| Missed passages | 81 of 586 (13.8%, interval 7.7 to 20.9%) | 0 of 586 | 0 of 586 | at most 5% |
+| Verdict on missed | **not met** | not established | not established | |
+| Falsely present | 0 of 600 | 0 of 600 | 0 of 600 | at most 1% |
+| Verdict on falsely present | not established | not established | not established | |
+
+- **Model A always found the right person as the closest one.** All its missed passages were below its threshold.
+- **No error is not proof.** With 25 people, zero errors still allow 13.7% of people to have some. And "falsely present" was hardly tested: enrolled
+  people were always closest to themselves, so only 95 passages of four unknown people could cause such an error.
+- **All three thresholds were set by one pair of people** who look alike to the models. Other people could give other thresholds and other results for A.
+- C is not a transformer and did as well as B. This hints at newer training rather than the transformer design, but does not prove it.
+- Neither dataset shows a classroom or Iraqi students. No model is shown to be ready for real use.
+
+Numbers: [`results/public/`](results/public/). Plan and limits: [`docs/public_plan.md`](docs/public_plan.md).
 
 ## Where to start
 

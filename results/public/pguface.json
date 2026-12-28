@@ -1,0 +1,325 @@
+{
+  "people": 223,
+  "enrolled_photos_without_a_detected_face": 1,
+  "session2_bare": {
+    "photos": 223,
+    "photos_without_a_detected_face": 1,
+    "models": {
+      "A": {
+        "correct": 221,
+        "accuracy": 0.9910313901345291,
+        "bootstrap_95": [
+          0.9775784753363229,
+          1.0
+        ],
+        "exact_binomial_95": [
+          0.9679796101495581,
+          0.9989120082949381
+        ],
+        "accuracy_on_detected_faces": 0.9954954954954955
+      },
+      "B": {
+        "correct": 221,
+        "accuracy": 0.9910313901345291,
+        "bootstrap_95": [
+          0.9775784753363229,
+          1.0
+        ],
+        "exact_binomial_95": [
+          0.9679796101495581,
+          0.9989120082949381
+        ],
+        "accuracy_on_detected_faces": 0.9954954954954955
+      },
+      "C": {
+        "correct": 220,
+        "accuracy": 0.9865470852017937,
+        "bootstrap_95": [
+          0.968609865470852,
+          1.0
+        ],
+        "exact_binomial_95": [
+          0.9611904057665239,
+          0.9972170464860082
+        ],
+        "accuracy_on_detected_faces": 0.990990990990991
+      }
+    },
+    "differences": {
+      "B minus A": {
+        "difference": 0.0,
+        "bootstrap_95": [
+          -0.013452914798206279,
+          0.013452914798206279
+        ]
+      },
+      "C minus A": {
+        "difference": -0.004484304932735426,
+        "bootstrap_95": [
+          -0.013452914798206279,
+          0.0
+        ]
+      },
+      "C minus B": {
+        "difference": -0.004484304932735426,
+        "bootstrap_95": [
+          -0.013452914798206279,
+          0.0
+        ]
+      }
+    },
+    "counts_A_and_B": {
+      "both right": 220,
+      "only A right": 1,
+      "only B right": 1,
+      "both wrong": 1
+    },
+    "main_test": {
+      "exact_mcnemar_p": 1.0,
+      "holm_adjusted_p": 1.0,
+      "difference_claimed": false,
+      "text": "These photos cannot separate the two models (Holm-adjusted exact McNemar p = 1.0000, difference B minus A = +0.0 points, 95% bootstrap interval -1.3 to +1.3 points). This does not show that the models are equal."
+    }
+  },
+  "session2_sunglasses": {
+    "photos": 223,
+    "photos_without_a_detected_face": 1,
+    "models": {
+      "A": {
+        "correct": 189,
+        "accuracy": 0.8475336322869955,
+        "bootstrap_95": [
+          0.7982062780269058,
+          0.8923766816143498
+        ],
+        "exact_binomial_95": [
+          0.793513361848869,
+          0.8920436790304385
+        ],
+        "accuracy_on_detected_faces": 0.8513513513513513
+      },
+      "B": {
+        "correct": 221,
+        "accuracy": 0.9910313901345291,
+        "bootstrap_95": [
+          0.9775784753363229,
+          1.0
+        ],
+        "exact_binomial_95": [
+          0.9679796101495581,
+          0.9989120082949381
+        ],
+        "accuracy_on_detected_faces": 0.9954954954954955
+      },
+      "C": {
+        "correct": 220,
+        "accuracy": 0.9865470852017937,
+        "bootstrap_95": [
+          0.968609865470852,
+          1.0
+        ],
+        "exact_binomial_95": [
+          0.9611904057665239,
+          0.9972170464860082
+        ],
+        "accuracy_on_detected_faces": 0.990990990990991
+      }
+    },
+    "differences": {
+      "B minus A": {
+        "difference": 0.14349775784753363,
+        "bootstrap_95": [
+          0.09865470852017937,
+          0.18845291479820464
+        ]
+      },
+      "C minus A": {
+        "difference": 0.13901345291479822,
+        "bootstrap_95": [
+          0.09417040358744394,
+          0.18834080717488788
+        ]
+      },
+      "C minus B": {
+        "difference": -0.004484304932735426,
+        "bootstrap_95": [
+          -0.013452914798206279,
+          0.0
+        ]
+      }
+    },
+    "counts_A_and_B": {
+      "both right": 189,
+      "only A right": 0,
+      "only B right": 32,
+      "both wrong": 2
+    },
+    "main_test": {
+      "exact_mcnemar_p": 4.656612873077393e-10,
+      "holm_adjusted_p": 9.313225746154785e-10,
+      "difference_claimed": true,
+      "text": "Model B recognised more of these photos than model A (Holm-adjusted exact McNemar p = 0.0000, difference B minus A = +14.3 points, 95% bootstrap interval +9.9 to +18.8 points). This applies to these people and photos only."
+    }
+  },
+  "session1_sunglasses": {
+    "photos": 223,
+    "photos_without_a_detected_face": 1,
+    "models": {
+      "A": {
+        "correct": 217,
+        "accuracy": 0.9730941704035875,
+        "bootstrap_95": [
+          0.9506726457399103,
+          0.9910313901345291
+        ],
+        "exact_binomial_95": [
+          0.9423601959524068,
+          0.9900633888619585
+        ],
+        "accuracy_on_detected_faces": 0.9774774774774775
+      },
+      "B": {
+        "correct": 222,
+        "accuracy": 0.9955156950672646,
+        "bootstrap_95": [
+          0.9865470852017937,
+          1.0
+        ],
+        "exact_binomial_95": [
+          0.975269657385091,
+          0.9998864736733712
+        ],
+        "accuracy_on_detected_faces": 1.0
+      },
+      "C": {
+        "correct": 222,
+        "accuracy": 0.9955156950672646,
+        "bootstrap_95": [
+          0.9865470852017937,
+          1.0
+        ],
+        "exact_binomial_95": [
+          0.975269657385091,
+          0.9998864736733712
+        ],
+        "accuracy_on_detected_faces": 1.0
+      }
+    },
+    "differences": {
+      "B minus A": {
+        "difference": 0.02242152466367713,
+        "bootstrap_95": [
+          0.004484304932735426,
+          0.04484304932735426
+        ]
+      },
+      "C minus A": {
+        "difference": 0.02242152466367713,
+        "bootstrap_95": [
+          0.004484304932735426,
+          0.04484304932735426
+        ]
+      },
+      "C minus B": {
+        "difference": 0.0,
+        "bootstrap_95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "counts_A_and_B": {
+      "both right": 217,
+      "only A right": 0,
+      "only B right": 5,
+      "both wrong": 1
+    }
+  },
+  "longer_gap": {
+    "what": "descriptive, no test and no claim: the dates may be wrong",
+    "people": 39,
+    "session2_bare": {
+      "A": {
+        "correct": 38,
+        "of": 39,
+        "accuracy": 0.9743589743589743,
+        "bootstrap_95": [
+          0.9230769230769231,
+          1.0
+        ],
+        "exact_binomial_95": [
+          0.865236078440502,
+          0.9993510361045181
+        ]
+      },
+      "B": {
+        "correct": 38,
+        "of": 39,
+        "accuracy": 0.9743589743589743,
+        "bootstrap_95": [
+          0.9230769230769231,
+          1.0
+        ],
+        "exact_binomial_95": [
+          0.865236078440502,
+          0.9993510361045181
+        ]
+      },
+      "C": {
+        "correct": 37,
+        "of": 39,
+        "accuracy": 0.9487179487179487,
+        "bootstrap_95": [
+          0.8717948717948718,
+          1.0
+        ],
+        "exact_binomial_95": [
+          0.8267552186263942,
+          0.9937280279043097
+        ]
+      }
+    },
+    "session2_sunglasses": {
+      "A": {
+        "correct": 36,
+        "of": 39,
+        "accuracy": 0.9230769230769231,
+        "bootstrap_95": [
+          0.8205128205128205,
+          1.0
+        ],
+        "exact_binomial_95": [
+          0.7912980787735568,
+          0.9838466996893416
+        ]
+      },
+      "B": {
+        "correct": 39,
+        "of": 39,
+        "accuracy": 1.0,
+        "bootstrap_95": [
+          1.0,
+          1.0
+        ],
+        "exact_binomial_95": [
+          0.9097488990396658,
+          1.0
+        ]
+      },
+      "C": {
+        "correct": 38,
+        "of": 39,
+        "accuracy": 0.9743589743589743,
+        "bootstrap_95": [
+          0.9230769230769231,
+          1.0
+        ],
+        "exact_binomial_95": [
+          0.865236078440502,
+          0.9993510361045181
+        ]
+      }
+    }
+  },
+  "same_wrong_person_in_all_models": []
+}
