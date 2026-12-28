@@ -1,0 +1,60 @@
+{
+  "scores": "not calculated yet",
+  "runs": {
+    "public_A": {
+      "model": "A",
+      "code_sha256": "90a0a0163fe168389f0b4b0954b74269d5e5d4cd6491cf2a6bd3e086e051599b",
+      "commit": "13d14a6b54765423083d92a2ef77a0f2586a7bc6",
+      "finished": true,
+      "sha256": {
+        "chokepoint/frames.csv": "fa7f77ae2ae890bdeb0f3fff081ed550c3fa5da03c09e50530dea776b4bf81bd",
+        "chokepoint/portal1.csv": "4d27820e325365b2fe254062ee900febb0c00dd4c156896b75fe3a67f5a94ead",
+        "chokepoint/portal2.csv": "2a8c663ebe94723205d85157e81b6da36bec590c1e68976a1b01ad16f44aeb1f",
+        "chokepoint/threshold.json": "32c4617c52c8fe1544152899fe5909c9c0542c2fdd84bd7a5358edfdb850d143",
+        "pguface/session1_sunglasses.csv": "fa6f6568281e41193452c2fc1b4022dfb693f768109023b4e7c53e8068817302",
+        "pguface/session2_bare.csv": "307b1d2585506621c52eb28fd3e430a816422c88c5812600707938742e6a394f",
+        "pguface/session2_sunglasses.csv": "a74256ce918e6ddacda4c6da434b98539ebd434a8e3364cad6ae2c7676bd1bc3"
+      }
+    },
+    "public_B": {
+      "model": "B",
+      "code_sha256": "90a0a0163fe168389f0b4b0954b74269d5e5d4cd6491cf2a6bd3e086e051599b",
+      "commit": "13d14a6b54765423083d92a2ef77a0f2586a7bc6",
+      "finished": true,
+      "sha256": {
+        "chokepoint/frames.csv": "4ba19b638cdcccb2b192d6d9167046172a82d87c833703d66b984acd0c5aa616",
+        "chokepoint/portal1.csv": "c1f374b89141aaa88340f778d2c073aa94e74f46b568d799546c794bc607ad8b",
+        "chokepoint/portal2.csv": "81f44593df2c694832756608255568c56610f4d6d61dd3df9851ee0e7c22beb9",
+        "chokepoint/threshold.json": "bfa782ac5a64981e803cac43785b4ab90fdcfa348a6599f7b85ab70b3e98c273",
+        "pguface/session1_sunglasses.csv": "17b66ea3a2f3f69dcfcd12c7a27c150e97b0527dba7c7bdeb6bfe81e3439bcdc",
+        "pguface/session2_bare.csv": "671db43f6c8e06df582e383560df527d6c3e054414db877b5ef2560286b34589",
+        "pguface/session2_sunglasses.csv": "fe14ea41a6dec6cdaf28f3c517a9315c057e4d4cf475b8cd4ea0d58d8693b1ff"
+      }
+    },
+    "public_C": {
+      "model": "C",
+      "code_sha256": "90a0a0163fe168389f0b4b0954b74269d5e5d4cd6491cf2a6bd3e086e051599b",
+      "commit": "13d14a6b54765423083d92a2ef77a0f2586a7bc6",
+      "finished": true,
+      "sha256": {
+        "chokepoint/frames.csv": "31b0530d0b71b9fd42b6744c5f8ffd96323f7eae819b1bd635ab140e58dfddf1",
+        "chokepoint/portal1.csv": "51aefc971fb416e30a35501cb368ec7be28985fa6725e1c632c8011e44ccd3a8",
+        "chokepoint/portal2.csv": "a3fe8fabf346b61f1340c1937ad68d7046c4fb91de005a52d839ab9e761c7063",
+        "chokepoint/threshold.json": "1bacc27a6c154a7585bf0eea4e90f0d75a8c447432805b6578739915703d4ca2",
+        "pguface/session1_sunglasses.csv": "82d8efd3687f1f910c13fdd08874886aa5bc7b7befa9c8ebdfe06caa7efc1d3a",
+        "pguface/session2_bare.csv": "fb7b84929e93704fcde20e098cfb7e218497c4630677868c9e84b6f9cc8a5f94",
+        "pguface/session2_sunglasses.csv": "7c835f4407249e669767aa2a72b43aa7c60dda2f93bb7c0e015852020d6e4ddf"
+      }
+    },
+    "students_C": {
+      "model": "C",
+      "code_sha256": "c160f2491c75458959c993c961975274f405bc23bcfc37b753d3979cb4f86b21",
+      "commit": "13d14a6b54765423083d92a2ef77a0f2586a7bc6",
+      "finished": true,
+      "sha256": {
+        "students.csv": "1081c5deae0072a4c3bdc997b50dec40e133c6402ee82522185a9d141d424861",
+        "students_v2.csv": "4e0b1f6d563cccbfe4da0e60e68aa567f3a7c2adcac3eb355ab327b054488e48"
+      }
+    }
+  }
+}
