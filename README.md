@@ -64,10 +64,25 @@ Results of different datasets are never pooled.
 | Falsely present | 0 of 600 | 0 of 600 | 0 of 600 | at most 1% |
 | Verdict on falsely present | not established | not established | not established | |
 
+**The size of A's missed rate depends on one pair of people.** 0012 and 0026 look alike to all three models, and they alone set all three
+thresholds. This check was added on 2026-12-29, **after the results were known**. It is descriptive and changes no verdict. It removes people,
+sets the thresholds again at the first doorway, and counts again at the second. Missed passages:
+
+| People removed | A | B | C | B minus A, 95% interval |
+|---|---|---|---|---|
+| Nobody (the result above) | 81 of 586 (13.8%) | 0 of 586 | 0 of 586 | −13.8 points (−20.9 to −7.7) |
+| 0012 | 7 of 564 (1.2%) | 0 of 564 | 0 of 564 | −1.2 points (−2.3 to −0.4) |
+| 0026 | 5 of 563 (0.9%) | 0 of 563 | 0 of 563 | −0.9 points (−1.6 to −0.2) |
+| Both | 5 of 541 (0.9%) | 0 of 541 | 0 of 541 | −0.9 points (−1.7 to −0.2) |
+
+The direction of the difference stays: A misses more than B. But its size, and A's "not met", depend on this pair. Without either person, A's
+observed rate is below the 5% target. If any other single person is removed, A misses 12.3 to 15.1%, B nobody, and C one passage.
+
 - **Model A always found the right person as the closest one.** All its missed passages were below its threshold.
 - **No error is not proof.** With 25 people, zero errors still allow 13.7% of people to have some. And "falsely present" was hardly tested: enrolled
   people were always closest to themselves, so only 95 passages of four unknown people could cause such an error.
-- **All three thresholds were set by one pair of people** who look alike to the models. Other people could give other thresholds and other results for A.
+- **Over all thresholds at the second doorway,** B and C each have a range of thresholds with no error of any kind. A has none: a threshold that
+  accepts no unknown person misses at least 7 passages. Such thresholds are chosen on the test data, so they are not results.
 - C is not a transformer and did as well as B. This hints at newer training rather than the transformer design, but does not prove it.
 - Neither dataset shows a classroom or Iraqi students. No model is shown to be ready for real use.
 

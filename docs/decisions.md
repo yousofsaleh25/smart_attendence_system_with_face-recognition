@@ -206,8 +206,9 @@ Important choices, with the date and the reason. Newest last.
 - For the same reason, "falsely present" was tested at portal 2 only by the 95 passages of the four unknown people. The left-out rate says more:
   A 6 of 586, B and C 0 of 586.
 - The sentence of the script gives the p-value of the sunglasses test as 0.0000. This is rounding: the adjusted value is 0.0000000009.
-- **Other repeated people (addition 5):** the list is empty. Close to it: photos of 021 and 029 are confused with each other by two or three models, in both
-  directions. Nobody was removed.
+- **Other repeated people (addition 5):** the list is empty. Close to it are 021 and 029 *(corrected on 2026-12-29)*. In the unshaven photos, A and C
+  take 021 for 029, and B and C take 029 for 021. With sunglasses, A takes 021 for 029, and C takes 029 for 021. The cause is not known.
+  Nobody was removed.
 
 ### Sensitivity analysis, added on 2026-12-29 after the results were known
 
@@ -215,3 +216,10 @@ Important choices, with the date and the reason. Newest last.
   changes no result, threshold, verdict or conclusion. This note was committed before it was calculated.
 - **Reason:** the size of model A's missed rate at ChokePoint appears to depend on the pair 0012 and 0026. The analysis removes these people,
   and then each other person in turn, and shows all thresholds. It uses only the saved scores. See the last section of `docs/public_plan.md`.
+- **Result:** without 0012, A misses 7 of 564 passages (1.2%), without 0026 5 of 563 (0.9%), and without both 5 of 541 (0.9%). B and C miss none in
+  these three cases. B minus A stays below zero, and its interval excludes zero. So the direction stays, but the size of the difference and A's
+  "not met" depend on this pair.
+- **Not expected:** when any one of the other 23 people is removed, C misses 1 passage, because its margin is very small: threshold 0.4007, lowest similarity of
+  an enrolled person 0.4016. A misses 12.3 to 15.1% in these cases, and B none.
+- **Checks:** with nobody removed, the script must give the official numbers, or it stops. `tests/recount_sensitivity.py` shares no code with it, was written
+  before the results were seen, and agreed on all 4,268 comparisons.

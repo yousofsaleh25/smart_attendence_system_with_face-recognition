@@ -193,6 +193,14 @@ $py scripts/score_public.py public --score                 # once
 python tests/recount_public.py results/public $d/runs/public_public $d/public/chokepoint/extracted/groundtruth/groundtruth $d/public/pguface/longer_gap.txt
 ```
 
+The sensitivity analysis was added after the results were known. It reads the saved scores and runs no model:
+
+```bash
+$py tests/test_sensitivity.py
+$py scripts/sensitivity_chokepoint.py                      # results/public/chokepoint_sensitivity.json
+python tests/recount_sensitivity.py results/public/chokepoint_sensitivity.json $d/runs/public_public    # separate check
+```
+
 ## 9. Scoring both models
 
 `scripts/compare.py` scores both models together. The practice photos may be scored at any time:
