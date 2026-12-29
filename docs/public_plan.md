@@ -90,7 +90,8 @@ decision. A *session* is one sequence seen by one camera: the people who walk in
 Also reported: how often the right person is the most similar one, without any threshold.
 
 **Threshold rule.** For each model, the lowest threshold at which, at portal 1, at most 1% of left-out passages are accepted **and**
-at most 1% of enrolled people are falsely present. It is saved before any image of portal 2 is used, and never changed.
+at most 1% of enrolled people are falsely present. It is saved before any image of portal 2 is used *(corrected on 2026-12-29, see
+"Correction about the threshold and portal 2" below)*, and never changed.
 
 **Targets, set by the user:** at most 5% missed and at most 1% falsely present. *(Changed on 2026-12-27, before any result.)* A target is
 **"not met"** only if the whole 95% bootstrap interval of the rate is above it. Otherwise it is **"not established"**, because these
@@ -203,3 +204,9 @@ The mistake was found after scoring, while the numbers of the paper were checked
 
 The section on the sensitivity analysis called the first recount "independent". That was too strong: it was made by a second session of the same AI
 assistant that wrote the code of this study. The user approved this correction. **No result changes.**
+
+## Correction about the threshold and portal 2, 2026-12-29, after all results were known
+
+The threshold rule says that the threshold is saved "before any image of portal 2 is used". That is not exact. The face detector had already run on the
+images of portal 2, with fixed settings, on 2026-12-27. No recognition model had run on them when this plan was approved, and for each model the threshold was saved before this model
+ran on any image of portal 2. The user approved this correction. **No threshold and no result changes.**

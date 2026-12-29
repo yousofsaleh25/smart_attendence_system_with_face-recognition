@@ -246,3 +246,30 @@ Important choices, with the date and the reason. Newest last.
 
 - `docs/public_plan.md` called the recount that led to the sensitivity analysis "independent". It was made by a second session of the same AI assistant. The
   user approved the correction. No result changes.
+
+### More example images, a figure of the steps, and shorter statements in the paper, 2026-12-29
+
+This replaces the entry "One figure with examples of the test data" above. No recognition model ran on these images, and no result changes.
+
+- **The user asked for examples from each dataset.** The paper now shows both men in Fig. 1 of the Pgu-Face article, and four example frames from
+  ChokePoint's own page: P1E, P1L, P2E and P2L. All were already published by the authors of the datasets, and none was chosen by a result. The paper does not say
+  who the people are, give their numbers or say how a model did on them.
+- **Students:** no photo and no frame of the student videos is shown. A chart made from `splits/photos_v1.csv` shows one square for each photo, with its fold.
+- **If the publisher refuses the ChokePoint frames,** a switch in the paper's source puts the earlier drawing of the doorways in their place. It was tested.
+- **A figure of the steps from a photo to a decision.** On 2026-12-29 the face detector ran once on two of the printed Pgu-Face photos, with the code and settings
+  of the study, and found one face in each. This is an illustration and not a result, so it is not in `results/`. Embeddings and similarity are drawn as symbols.
+- **No image is in this repository.**
+- **The statements at the end of the paper were shortened.** These details are no longer in the paper, or only in short form:
+  - The user states that the people visible in the background of the student videos also gave consent. As for the students, written confirmation by the collector of the
+    data is awaited.
+  - The student data that are not public are the photos, videos, face crops, embeddings and trained models.
+  - The licences of the weights and datasets are in `docs/licences.md`, and the search for consent statements is in `docs/public_data.md`.
+  - Use of the AI assistant (Claude Code, Anthropic): besides writing the code, running the experiments, proposing many rules and drafting the plans and the text, it
+    searched the literature. The user set the targets and approved the plans, the correction after scoring and the sensitivity analysis. A second session of the same assistant made the recount
+    that led to that analysis. The assistant was not shown the student photos or face crops. It was shown 20 frames of the student videos during preparation, small samples of the two
+    public datasets, and the example images of the paper.
+
+### Correction about the threshold and portal 2, 2026-12-29
+
+- `docs/public_plan.md` said that the threshold is saved "before any image of portal 2 is used". The face detector had already run on these images, and no recognition
+  model had when the plan was approved. The user approved the correction. No threshold and no result changes.

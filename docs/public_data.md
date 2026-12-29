@@ -17,9 +17,16 @@ Checked on 2026-12-27 and, for Pgu-Face, 2026-12-28. Numbers come from `scripts/
 record and the full paper for Pgu-Face. None mentions consent or ethics approval. The ChokePoint paper thanks "all the volunteers who
 participated in the recording". The paper must say that no consent statement was found.
 
-Nobody tries to find out who the people are. *(Corrected on 2026-12-29.)* The paper shows four photos of one man from Pgu-Face. They are cropped from
-Fig. 1 of the dataset's own article, which printed them under CC BY 4.0. It shows no other person of either dataset, and no ChokePoint image. An
-earlier version of this file said that the paper shows none of their faces. The photos are not in this repository.
+Nobody tries to find out who the people are.
+
+**Images in the paper.** *(Corrected twice on 2026-12-29.)* The paper shows only images that the authors of the datasets had already published as examples:
+
+- **Pgu-Face:** the eight photos in Fig. 1 of the dataset's article, two men in four conditions, cropped, CC BY 4.0. Two of these photos also
+  appear in the figure of the steps, with the face box, the five points and the face crops that our code made.
+- **ChokePoint:** four example frames from the [dataset's own page](https://arma.sourceforge.net/chokepoint/), not cropped, for non-commercial use.
+
+It does not say who these people are, give their numbers or say how a model did on them. Sources and terms are in `docs/licences.md`. The images are not in
+this repository. Earlier versions of this file said first that the paper shows none of the faces, and then that it shows one man and no ChokePoint image.
 
 ## ChokePoint
 

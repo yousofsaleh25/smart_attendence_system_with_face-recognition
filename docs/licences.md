@@ -195,8 +195,30 @@ Creative Commons licence:
 
 > Licensee may not use or distribute the Licensed Material or any derivative work for commercial purposes
 
-We follow both: non-commercial research, with the citation and a reference to NICTA. No image is redistributed. The arXiv version of the paper gives
+> If Licensee alters the content of the Licensed Material or creates any derivative work, Licensee must include in the altered Licensed Material or
+> derivative work prominent notices to ensure that any recipients know that they are not receiving the original Licensed Material.
+
+> This original license notice must be retained in all copies or derivatives of the Licensed Material.
+
+> All rights not expressly granted to the Licensee are reserved by NICTA.
+
+We follow both: non-commercial research, with the citation and a reference to NICTA. The dataset is not redistributed. The arXiv version of the paper gives
 the pages as 74-81.
+
+**Four example frames in the paper.** *(Added on 2026-12-29. An earlier version of this section said that no image is redistributed.)* They come from the
+section "Example" of the dataset's own page, not from the dataset. Each has 240 x 180 pixels and is shown whole and unchanged.
+
+| Label on the page | File, under `https://arma.sourceforge.net/chokepoint/figures/` | SHA-256, first 16 digits |
+|---|---|---|
+| P1E - Camera 1 | `00000500.jpg` | `827299cbe66c8418` |
+| P1L - Camera 1 | `00003627.jpg` | `01f937c6aa7df62d` |
+| P2E - Camera 2 | `00001167.jpg` | `a6994449ee0d4104` |
+| P2L - Camera 2 | `00002875.jpg` | `cea2b4fbc762711b` |
+
+The page gives no separate terms for these frames, so we apply the terms above. The caption names NICTA and the publication, says "non-commercial use only" and
+links to the terms. **Open points:** the terms do not say whether a commercial publisher may print a frame, or whether a link is enough
+to retain the licence notice. If the frames may not be printed, or the publisher refuses, one switch
+in the paper's source puts a drawing in their place.
 
 ## Pgu-Face (public experiment 1)
 
@@ -215,8 +237,10 @@ Elsevier Inc.":
 
 > This is an open access article under the CC BY license (http://creativecommons.org/licenses/by/4.0/).
 
-Its Fig. 1 shows two men in the four conditions ("Example image's of two subject's in the four different countenance"). Our paper reproduces the
-four photos of the first man, cropped and not changed in any other way, with credit, the licence and a link to it. We found no statement on consent in the
+Its Fig. 1 shows two men in the four conditions ("Example image's of two subject's in the four different countenance"). Our paper reproduces
+all eight photos *(updated on 2026-12-29: first only the four of the first man)*, cropped and not changed in any other way, with credit, the licence and a link to
+it. The figure of the steps repeats two of them, with the face box and points drawn on them and with the face crops. The file is `gr1.jpg` of PMC5024140, SHA-256
+`c83be25e76eb4f00...`. We found no statement on consent in the
 article or in its two supplementary files, which are conflict-of-interest forms. The licence covers copyright, not consent.
 
 ## MIT text shared by LVFace, AdaFace, keras-vggface and facenet-pytorch
