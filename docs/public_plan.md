@@ -135,8 +135,9 @@ photos of one person are missed because of a wrong rotation mark in the files.
 **ChokePoint.**
 - 29 people are few, and only 25 can be enrolled. Six of the 29 are women.
 - It was recorded in 2010 at doorways, one person at a time, with cameras above the door. A classroom has many faces at once.
-- **People and days are mixed up.** Four enrolled people and unknown person 0002 were filmed at portal 2 on 31 May, the others on 14
-  May. Person 0002 has 4 walks and the other unknown people 8 each.
+- **People and days are mixed up.** *(Corrected on 2026-12-29, see the last section.)* Four enrolled people were filmed at portal 2 only on 31
+  May. Unknown person 0002 was filmed there on both days: 4 walks leaving on 14 May and 4 entering on 31 May. Everyone else was filmed
+  there only on 14 May. Each of the four unknown people has 8 walks.
 - Labels say which frames belong to a passage. A real system must find that out itself, so it would do worse.
 - The stills and the portal 1 videos are from the same day, so the threshold is set on same-day data and tested on later data.
 - For people who are falsely present, the bootstrap draws the absent people only, not the walkers. This interval is too narrow.
@@ -190,3 +191,10 @@ independent recount, model A's missed rate falls from 13.8% to about 1% without 
    accepted. Also the lowest similarity of an enrolled person's passage to this person, and the highest similarity of an unknown person's
    passage, and of a left-out person's passage, to anyone else. A threshold read from portal 2 is not a result, because it was not set
    on other data.
+
+## Correction of one limit, 2026-12-29, after all results were known
+
+The limit "People and days are mixed up" said that unknown person 0002 was filmed at portal 2 only on 31 May and has 4 walks. That was wrong. The
+labels show 8 walks: 4 leaving on 14 May and 4 entering on 31 May. The four enrolled people of 31 May, 0003, 0015, 0021 and 0022, were filmed there
+only on that day. **No result changes:** the code always read the walks from the labels, and all 24 passages of person 0002 were already scored.
+The mistake was found after scoring, while the numbers of the paper were checked. The user approved this correction.

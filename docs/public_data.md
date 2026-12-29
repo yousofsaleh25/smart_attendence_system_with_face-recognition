@@ -41,8 +41,10 @@ Nobody tries to find out who the people are. The paper shows none of their faces
 
 **Unusual things in the labels**
 
-- **The people of 31 May are 0002, 0003, 0015, 0021 and 0022.** At portal 2 they were filmed only on that day. Person 0002, one of
-  the four unknown people, entered four times and was never filmed leaving.
+- **The people of 31 May are 0002, 0003, 0015, 0021 and 0022.** *(Corrected on 2026-12-29.)* The four enrolled people, 0003,
+  0015, 0021 and 0022, were filmed at portal 2 only on that day. Person 0002, one of the four unknown people, was filmed there on both days:
+  4 walks leaving on 14 May and 4 entering on 31 May. An earlier version said that 0002 was filmed only on 31 May and never leaving. This was
+  found after scoring. All 24 passages of 0002 were already scored, and no result changes.
 - **15 passages have no label.** 14 are in one place: camera 1 of P2E_S1, take 1. That folder also holds fewer images than the other
   two cameras. The last is person 0012 in P2E_S2, camera 1.
 - **A stray label:** person 0004 is labelled in frame 0 of P1L_S1_C3, about 3,600 frames before the walk. Person 0025 has a gap of about 100

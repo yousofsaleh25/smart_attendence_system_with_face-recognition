@@ -223,3 +223,10 @@ Important choices, with the date and the reason. Newest last.
   an enrolled person 0.4016. A misses 12.3 to 15.1% in these cases, and B none.
 - **Checks:** with nobody removed, the script must give the official numbers, or it stops. `tests/recount_sensitivity.py` shares no code with it, was written
   before the results were seen, and agreed on all 4,268 comparisons.
+
+### Correction about person 0002, 2026-12-29
+
+- **Two documents described person 0002 of ChokePoint wrongly.** `docs/public_plan.md` and `docs/public_data.md` said that this unknown person was filmed at
+  portal 2 only on 31 May, with 4 walks. The labels show 8 walks: 4 leaving on 14 May and 4 entering on 31 May.
+- **Found after scoring,** while the numbers of the paper were checked. All 24 passages of person 0002 were already scored, so no result, threshold,
+  verdict or conclusion changes. `results/public_data.json` was right. The user approved the correction.
