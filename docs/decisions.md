@@ -208,3 +208,10 @@ Important choices, with the date and the reason. Newest last.
 - The sentence of the script gives the p-value of the sunglasses test as 0.0000. This is rounding: the adjusted value is 0.0000000009.
 - **Other repeated people (addition 5):** the list is empty. Close to it: photos of 021 and 029 are confused with each other by two or three models, in both
   directions. Nobody was removed.
+
+### Sensitivity analysis, added on 2026-12-29 after the results were known
+
+- **The user approved the results of 2026-12-28 and asked for one extra analysis.** It was added after the results were known, is descriptive, and
+  changes no result, threshold, verdict or conclusion. This note was committed before it was calculated.
+- **Reason:** the size of model A's missed rate at ChokePoint appears to depend on the pair 0012 and 0026. The analysis removes these people,
+  and then each other person in turn, and shows all thresholds. It uses only the saved scores. See the last section of `docs/public_plan.md`.

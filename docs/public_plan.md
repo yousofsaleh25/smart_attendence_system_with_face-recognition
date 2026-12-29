@@ -171,3 +171,22 @@ Made before any detection or recognition on Pgu-Face. Points 1 to 3 correct the 
 3. **The two main tests are "unshaven" and "unshaven with sunglasses".** Every claim about another day is removed.
 4. **Longer gap:** 39 people, reported separately.
 5. **Other repeated people:** a list of photos where all models choose the same wrong person.
+
+## Sensitivity analysis, added on 2026-12-29 after all results were known
+
+**Everything above was scored on 2026-12-28. This analysis was added afterwards, because of what the results showed. It is descriptive. It
+changes no result, threshold, verdict or conclusion above.** This note was committed before the analysis was calculated.
+
+**Why.** All three thresholds were set by one pair of people, 0012 and 0026, who look alike to the models. The user reported that in an
+independent recount, model A's missed rate falls from 13.8% to about 1% without either of them, while B and C still miss nobody.
+
+**What.** `scripts/sensitivity_chokepoint.py` reads only the saved scores. No model runs. It writes `results/public/chokepoint_sensitivity.json`.
+
+1. **People removed:** 0012, then 0026, then both, then each other enrolled person in turn. A removed person leaves both the enrolled list and
+   the walks, at both portals. The threshold is set again on portal 1 with the same rule. For portal 2, all cameras: threshold, missed, falsely
+   present, left out and unknown accepted, for each model. For the first three cases also the difference in missed passages, B minus A, with
+   the same bootstrap over whole people. No verdict and no test.
+2. **All thresholds:** for each model at portal 2, the missed passages against the left-out passages accepted, and against the unknown passages
+   accepted. Also the lowest similarity of an enrolled person's passage to this person, and the highest similarity of an unknown person's
+   passage, and of a left-out person's passage, to anyone else. A threshold read from portal 2 is not a result, because it was not set
+   on other data.
