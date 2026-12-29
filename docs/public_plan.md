@@ -135,7 +135,7 @@ photos of one person are missed because of a wrong rotation mark in the files.
 **ChokePoint.**
 - 29 people are few, and only 25 can be enrolled. Six of the 29 are women.
 - It was recorded in 2010 at doorways, one person at a time, with cameras above the door. A classroom has many faces at once.
-- **People and days are mixed up.** *(Corrected on 2026-12-29, see the last section.)* Four enrolled people were filmed at portal 2 only on 31
+- **People and days are mixed up.** *(Corrected on 2026-12-29, see "Correction of one limit" below.)* Four enrolled people were filmed at portal 2 only on 31
   May. Unknown person 0002 was filmed there on both days: 4 walks leaving on 14 May and 4 entering on 31 May. Everyone else was filmed
   there only on 14 May. Each of the four unknown people has 8 walks.
 - Labels say which frames belong to a passage. A real system must find that out itself, so it would do worse.
@@ -178,8 +178,8 @@ Made before any detection or recognition on Pgu-Face. Points 1 to 3 correct the 
 **Everything above was scored on 2026-12-28. This analysis was added afterwards, because of what the results showed. It is descriptive. It
 changes no result, threshold, verdict or conclusion above.** This note was committed before the analysis was calculated.
 
-**Why.** All three thresholds were set by one pair of people, 0012 and 0026, who look alike to the models. The user reported that in an
-independent recount, model A's missed rate falls from 13.8% to about 1% without either of them, while B and C still miss nobody.
+**Why.** All three thresholds were set by one pair of people, 0012 and 0026, who look alike to the models. The user reported that in a
+recount *(corrected on 2026-12-29, see "Correction of one word" below)*, model A's missed rate falls from 13.8% to about 1% without either of them, while B and C still miss nobody.
 
 **What.** `scripts/sensitivity_chokepoint.py` reads only the saved scores. No model runs. It writes `results/public/chokepoint_sensitivity.json`.
 
@@ -198,3 +198,8 @@ The limit "People and days are mixed up" said that unknown person 0002 was filme
 labels show 8 walks: 4 leaving on 14 May and 4 entering on 31 May. The four enrolled people of 31 May, 0003, 0015, 0021 and 0022, were filmed there
 only on that day. **No result changes:** the code always read the walks from the labels, and all 24 passages of person 0002 were already scored.
 The mistake was found after scoring, while the numbers of the paper were checked. The user approved this correction.
+
+## Correction of one word, 2026-12-29, after all results were known
+
+The section on the sensitivity analysis called the first recount "independent". That was too strong: it was made by a second session of the same AI
+assistant that wrote the code of this study. The user approved this correction. **No result changes.**

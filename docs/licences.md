@@ -210,6 +210,15 @@ Citations: the dataset, S. R. Salari and H. Rostami, Pgu-Face: a dataset of part
 doi 10.17632/znpyrgbfdr.1; and the paper, S. R. Salari and H. Rostami, Pgu-Face: A dataset of partially covered facial images, Data in Brief 9,
 288-291, 2016, doi 10.1016/j.dib.2016.09.002.
 
+**The article,** read on 2026-12-29 in PubMed Central (PMC5024140). Its licence is printed on the first page, with "© 2016 The Authors. Published by
+Elsevier Inc.":
+
+> This is an open access article under the CC BY license (http://creativecommons.org/licenses/by/4.0/).
+
+Its Fig. 1 shows two men in the four conditions ("Example image's of two subject's in the four different countenance"). Our paper reproduces the
+four photos of the first man, cropped and not changed in any other way, with credit, the licence and a link to it. We found no statement on consent in the
+article or in its two supplementary files, which are conflict-of-interest forms. The licence covers copyright, not consent.
+
 ## MIT text shared by LVFace, AdaFace, keras-vggface and facenet-pytorch
 
 The wording after the copyright line is identical in all four files.

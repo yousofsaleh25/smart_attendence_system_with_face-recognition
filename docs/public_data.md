@@ -17,7 +17,9 @@ Checked on 2026-12-27 and, for Pgu-Face, 2026-12-28. Numbers come from `scripts/
 record and the full paper for Pgu-Face. None mentions consent or ethics approval. The ChokePoint paper thanks "all the volunteers who
 participated in the recording". The paper must say that no consent statement was found.
 
-Nobody tries to find out who the people are. The paper shows none of their faces.
+Nobody tries to find out who the people are. *(Corrected on 2026-12-29.)* The paper shows four photos of one man from Pgu-Face. They are cropped from
+Fig. 1 of the dataset's own article, which printed them under CC BY 4.0. It shows no other person of either dataset, and no ChokePoint image. An
+earlier version of this file said that the paper shows none of their faces. The photos are not in this repository.
 
 ## ChokePoint
 

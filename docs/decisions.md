@@ -230,3 +230,19 @@ Important choices, with the date and the reason. Newest last.
   portal 2 only on 31 May, with 4 walks. The labels show 8 walks: 4 leaving on 14 May and 4 entering on 31 May.
 - **Found after scoring,** while the numbers of the paper were checked. All 24 passages of person 0002 were already scored, so no result, threshold,
   verdict or conclusion changes. `results/public_data.json` was right. The user approved the correction.
+
+### One figure with examples of the test data, 2026-12-29
+
+- **The user asked for a figure that shows readers what the test data look like.** Part (a) shows one man from Pgu-Face in the four conditions. Part (b) is
+  a line drawing of ChokePoint's two doorways.
+- **Only photos that the dataset's article already prints are used,** from its Fig. 1, under CC BY 4.0 (`docs/licences.md`). The first man shown there was
+  taken, not chosen by any result. The paper does not give his number in the dataset or say how the models did on him. The photos were only cropped.
+- **Not shown:** any student photo, any frame of the student videos and any ChokePoint image. The first two protect the students' privacy. For
+  ChokePoint, a drawing explains the setting without showing anyone.
+- **No image is in this repository.** The article's figure was downloaded from PubMed Central's service for automated access and is kept outside it.
+- **Corrected because of this:** `docs/public_data.md` said that the paper shows none of the faces. No model ran, and no result changes.
+
+### Correction about the first recount, 2026-12-29
+
+- `docs/public_plan.md` called the recount that led to the sensitivity analysis "independent". It was made by a second session of the same AI assistant. The
+  user approved the correction. No result changes.
